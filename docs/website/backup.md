@@ -48,7 +48,7 @@ The Local Backups feature provides per-website backup and restore capabilities f
 │    /v1/backup/schedule  backup_credentials.go           │
 │                                                         │
 │  In-memory: backupRunStatuses (sync.Map)                │
-│  Disk: /opt/kiwipanel/backups/{websiteID}/              │
+│  Disk: /var/lib/kiwipanel/backups/websites/{websiteID}/              │
 │  Config: /etc/kiwipanel/backup_schedules.json           │
 │  Creds: /etc/kiwipanel/mysql.cnf                        │
 └─────────────────────────────────────────────────────────┘
@@ -149,7 +149,7 @@ The 7-step workflow is implemented in `executeBackup()`. Each step reports progr
 ### Step 1: `prepare`
 
 - Acquires per-website lock (see [§11](#11-concurrency--locking))
-- Creates staging directory: `/opt/kiwipanel/backups/{websiteID}/.staging/`
+- Creates staging directory: `/var/lib/kiwipanel/backups/websites/{websiteID}/.staging/`
 - Calculates website directory size via `filepath.Walk`
 - Checks available disk space — requires **2.5× the website size** (see [§13](#13-disk-space-requirements))
 - Fails fast with `ErrInsufficientDisk` if not enough space
@@ -209,7 +209,7 @@ Implemented in `executeRestore()`. The restore has 7 steps plus a finalize:
 
 ### Step 2: `restore_extract`
 
-- Creates restore staging dir: `/opt/kiwipanel/backups/{websiteID}/.restore_staging/`
+- Creates restore staging dir: `/var/lib/kiwipanel/backups/websites/{websiteID}/.restore_staging/`
 - Extracts archive: `tar -xzf {archive} -C {staging}`
 
 ### Step 3: `restore_validate`
@@ -220,7 +220,7 @@ Implemented in `executeRestore()`. The restore has 7 steps plus a finalize:
 
 ### Step 4: `restore_safety_backup` (**HARD STOP on failure**)
 
-- Creates a safety backup of the current live website: `/opt/kiwipanel/backups/{websiteID}/.pre_restore_{timestamp}/`
+- Creates a safety backup of the current live website: `/var/lib/kiwipanel/backups/websites/{websiteID}/.pre_restore_{timestamp}/`
 - Uses `rsync -a` to copy `website_root/` → `{safetyDir}/files/`
 - If this step fails, the entire restore aborts with `"HARD STOP"` — this ensures you can always roll back
 
@@ -265,42 +265,19 @@ The panel stores schedule config in the `backup_jobs` table and converts it to a
 | `weekly` | `02:00` | `0 2 * * 0` (Sunday) |
 | `monthly` | `02:00` | `0 2 1 * *` (1st of month) |
 
-### Agent-Side Scheduler
+### Scheduler (panel-side, since 2026-10-19)
 
-The agent maintains its own scheduler (`BackupScheduler`) with:
+Scheduled backups are started by the **panel**, not the agent. `business.Service.StartScheduler` checks every minute (first check 30 s after start) and `RunDueSchedules` starts each enabled, due job:
 
-- A ticker that fires every **60 seconds** to check for due backups
-- Schedule entries persisted to `/etc/kiwipanel/backup_schedules.json`
-- Each entry tracks `next_run` (RFC 3339) and `last_run`
-- Default schedule time is **2:00 AM** server time
+1. The job is claimed first: `next_run_at` moves to the next scheduled time and `last_run_at` is stamped, so a panel restart in the middle never runs it twice. A run missed while the panel was stopped runs once at the next check.
+2. The website's own folder and Linux user are resolved (`websiteBackupRoot`: the Linux user's home, never the client home).
+3. The backup starts through `TriggerBackup` with trigger `scheduled` (background, throttled mode): a `backup_runs` row, a `created` event by `system`, the page listing with a "Scheduled" badge, and retention after it completes.
 
-**JSON persistence format** (`/etc/kiwipanel/backup_schedules.json`):
-
-```json
-[
-  {
-    "website_id": 1,
-    "website_root": "/home/user/web/example.com",
-    "linux_user": "user_1",
-    "database_name": "wp_example",
-    "databases": ["wp_example"],
-    "frequency": "daily",
-    "retain_count": 7,
-    "callback_url": "http://unix/internal/backups/callback",
-    "next_run": "2026-04-18T02:00:00Z",
-    "last_run": "2026-04-17T02:00:00Z",
-    "enabled": true
-  }
-]
-```
-
-When a schedule is due, the scheduler calls `executeBackup()` directly (in a goroutine) and then advances `next_run` using `calculateNextRun()`.
-
----
+The agent has no scheduler and no `/v1/backup/schedule/*` endpoints; at start it deletes the old `/etc/kiwipanel/backup_schedules.json`. Before 2026-10-19 the agent ran schedules alone: those runs had no row or event, never appeared on the page, and were never removed by retention.
 
 ## 8. Retention Policy
 
-Retention is **count-based**, not time-based. After each successful backup, `cleanupOldBackups()` runs:
+Retention is **count-based**, not time-based, and applies to **scheduled** backups only. After each successful scheduled backup, `cleanupOldBackups()` runs (manual backups are kept until deleted):
 
 1. Counts all completed `backup_runs` for the job
 2. If `count > retention_count`, calculates `excess = count - retention_count`
@@ -337,7 +314,7 @@ GET /websites/{websiteID}/backups?limit=20&offset=0
       "trigger_type": "manual",
       "status": "completed",
       "current_step": "finalize",
-      "local_path": "/opt/kiwipanel/backups/42/backup_42_20260417_020000.tar.gz",
+      "local_path": "/var/lib/kiwipanel/backups/websites/42/backup_42_20260417_020000.tar.gz",
       "total_size": 104857600,
       "file_checksum": "a1b2c3d4e5f6...",
       "started_at": "2026-04-17T02:00:00Z",
@@ -597,7 +574,7 @@ Available space is checked via `syscall.Statfs`. If `available < requiredSpace`,
 After each backup completes, `checkDiskUsageAlert()` calculates the disk usage percentage. If it exceeds **85%**, a warning is logged:
 
 ```
-WARN disk usage above 85%  path=/opt/kiwipanel/backups  used_percent=87.3%
+WARN disk usage above 85%  path=/var/lib/kiwipanel/backups/websites  used_percent=87.3%
 ```
 
 ---
@@ -638,7 +615,7 @@ The `--defaults-extra-file` flag is always passed as the **first** argument to `
 ### Backup Directories
 
 ```
-/opt/kiwipanel/backups/                   # backupBaseDir
+/var/lib/kiwipanel/backups/websites/                   # backupBaseDir
 ├── {websiteID}/                           # per-website directory
 │   ├── backup_{id}_{YYYYMMDD_HHMMSS}.tar.gz       # archive
 │   ├── backup_{id}_{YYYYMMDD_HHMMSS}.tar.gz.meta.json  # metadata sidecar
@@ -783,15 +760,15 @@ pending → cancelled (not yet implemented)
 
 3. **Set retention_count wisely** — for daily backups, 7 keeps a week of history. For weekly, 4 keeps a month.
 
-4. **Monitor disk usage** — the 85% alert only logs; set up external monitoring on `/opt/kiwipanel/backups/`.
+4. **Monitor disk usage** — the 85% alert only logs; set up external monitoring on `/var/lib/kiwipanel/backups/websites/`.
 
 5. **Check metadata.json** — to quickly verify a backup without extracting it, read the `.meta.json` sidecar for size, checksum, and included steps.
 
 6. **Manual urgent backups before risky changes** — manual backups use urgent (un-throttled) mode for faster completion.
 
-7. **Clean up safety backups** — periodically remove `/opt/kiwipanel/backups/{id}/.pre_restore_*` directories.
+7. **Clean up safety backups** — periodically remove `/var/lib/kiwipanel/backups/websites/{id}/.pre_restore_*` directories.
 
-8. **Verify checksums** — `sha256sum /opt/kiwipanel/backups/42/backup_42_*.tar.gz` and compare with `metadata.json`.
+8. **Verify checksums** — `sha256sum /var/lib/kiwipanel/backups/websites/42/backup_42_*.tar.gz` and compare with `metadata.json`.
 
 ---
 
@@ -820,7 +797,7 @@ pending → cancelled (not yet implemented)
 ### Restore fails with "HARD STOP"
 
 **Cause:** Cannot create the safety backup directory or rsync the current files.
-**Fix:** Check disk space and permissions on `/opt/kiwipanel/backups/{websiteID}/`. The restore was safely aborted — no data was modified.
+**Fix:** Check disk space and permissions on `/var/lib/kiwipanel/backups/websites/{websiteID}/`. The restore was safely aborted — no data was modified.
 
 ### SHA-256 mismatch on restore
 
@@ -835,7 +812,7 @@ pending → cancelled (not yet implemented)
 ### Callbacks returning errors
 
 **Cause:** Panel process restarted or callback URL unreachable.
-**Fix:** Check panel logs for "backups callback" errors. The backup likely completed on disk even if the callback failed — check `/opt/kiwipanel/backups/{id}/` for recent archives.
+**Fix:** Check panel logs for "backups callback" errors. The backup likely completed on disk even if the callback failed — check `/var/lib/kiwipanel/backups/websites/{id}/` for recent archives.
 
 ---
 
@@ -850,7 +827,7 @@ The agent code uses several **Linux-only** features:
 | `ionice` / `nice` | `backup_throttle.go` | `ionice` doesn't exist on macOS. Background mode commands will fail. |
 | `syscall.Statfs_t` | `backup_throttle.go` | Works on macOS but field names differ slightly. Currently compiles. |
 | `mysqldump` / `mysql` | `backup.go`, `backup_restore.go` | Requires MySQL client binaries installed. |
-| `/opt/kiwipanel/backups/` | `backup.go` | Path doesn't exist by default; create it or override. |
+| `/var/lib/kiwipanel/backups/websites/` | `backup.go` | Path doesn't exist by default; create it or override. |
 | `/etc/kiwipanel/mysql.cnf` | `backup_credentials.go` | Must be created manually for testing. |
 | Unix socket (agent) | `route.go` | Works on macOS. |
 

@@ -32,7 +32,7 @@ export default defineConfig({
           { text: "Greeting", link: "/features/greeting" },
           { text: "Security Check", link: "/features/security" },
           { text: "Firewall", link: "/features/firewall" },
-          { text: "Filemanager", link: "/features/filemanager" },
+          { text: "File Manager", link: "/features/filemanager" },
           { text: "PHP Global Setting", link: "/features/phpmanage" },
           { text: "PHP Security", link: "/features/phpsecurity" },
           { text: "Opcache", link: "/features/opcache" },
