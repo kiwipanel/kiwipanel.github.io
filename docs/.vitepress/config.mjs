@@ -31,6 +31,7 @@ export default defineConfig({
         items: [
           { text: "Greeting", link: "/features/greeting" },
           { text: "Security Check", link: "/features/security" },
+          { text: "Backup and Restore", link: "/features/backup-restore" },
           { text: "Firewall", link: "/features/firewall" },
           { text: "File Manager", link: "/features/filemanager" },
           { text: "PHP Global Setting", link: "/features/phpmanage" },
