@@ -4,48 +4,73 @@ layout: home
 
 hero:
   name: "KiwiPanel"
-  tagline: A lightweight OpenLiteSpeed stack panel
+  tagline: A lightweight panel for OpenLiteSpeed, MariaDB and PHP, on your own server
   actions:
     - theme: brand
-      text: Introduction
-      link: /introduction/about
-    - theme: alt
       text: Install
       link: /introduction/install
     - theme: alt
-      text: Github
+      text: Your panel at your domain
+      link: /introduction/domain
+    - theme: alt
+      text: GitHub
       link: https://github.com/kiwipanel/install
+
 features:
   - title: 🧩 Made for WordPress & PHP
     details: >
-      Run WordPress and PHP sites using OpenLiteSpeed, MariaDB,
-      and PHP with clean and safe defaults.
+      Run WordPress and PHP sites on OpenLiteSpeed, MariaDB and
+      LiteSpeed PHP, with safe PHP defaults that keep WordPress working.
+    link: /website/create
+    linkText: Create a website
 
-  - title: ⚡ Simple & Lightweight
+  - title: 🔀 Your apps behind OpenLiteSpeed
     details: >
-      Built with Golang. It runs fast on small VPS servers with low memory. You can install KiwiPanel
-      on a VPS with 512MB RAM.
+      Put a Node.js, Python or Go app behind a domain with HTTPS and
+      WebSockets, or forward just one path of a site to a backend.
+    link: /website/proxy
+    linkText: Reverse proxy
 
-  - title: 🛡️ Safe by Default
+  - title: 🔒 The panel at your own domain
     details: >
-      Helps you set up SSL, firewall, and basic security
-      without breaking your websites.
+      Open the panel at https://panel.example.com/ with a free Let's Encrypt
+      certificate that renews itself. The IP address keeps working too.
+    link: /introduction/domain
+    linkText: Set it up
 
-  - title: 🌱 Source-available
+  - title: 💾 Backups you can restore
     details: >
-      License: Source-available. Free for personal use. See <a href="https://github.com/kiwipanel/install" target="_blank">GitHub</a>
+      Website and database backups, on a schedule or on demand, restores with
+      an undo, and encrypted copies off the server (S3, SFTP, Dropbox).
+    link: /features/backup-restore.html
+    linkText: Backups and restore
 
-  - title: 🔓 No Lock-In
+  - title: 🛡️ Safe by default
     details: >
-      Remove KiwiPanel at any time. Your WordPress and PHP sites
-      will keep working as normal.
+      Each website runs as its own Linux user. Firewall, Fail2Ban, SSH keys,
+      sandboxed website terminals and SSL, set up without breaking your sites.
+    link: /php-security
+    linkText: PHP security
 
-  - title: 👀 Clear Server Setup
+  - title: 🔄 Updates with a way back
     details: >
-      Uses standard Linux config files and services, so you
-      always know what is happening on your server.
+      Update OpenLiteSpeed, PHP and the system from the panel. OpenLiteSpeed
+      updates check your websites afterwards and roll back on failure.
+    link: /operators/component-updates
+    linkText: Controlled PHP updates
+
+  - title: ⚡ Simple & lightweight
+    details: >
+      Built with Go. It runs fast on small VPS servers with little memory:
+      512 MB of RAM is enough.
+
+  - title: 👀 Clear server setup
+    details: >
+      Standard Linux config files and services, so you always know what is
+      happening on your server.
+
 ---
-####
+
 <center>
-     <small>Last update: 28 Aug 2026. By Vuong and contributors.</small>
+  <small>Last update: 31 Oct 2026. By Vuong and contributors.</small>
 </center>

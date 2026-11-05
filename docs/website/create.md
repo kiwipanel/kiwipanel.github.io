@@ -1,190 +1,178 @@
+---
+title: Creating a Website
+description: Create a PHP, reverse proxy or static website in KiwiPanel, with its domain, owner and optional database, and follow its provisioning step by step.
+---
+
 # Creating a Website
 
-KiwiPanel makes it easy to create and provision websites. The creation process follows a simple 3-step flow: **fill in the form → review → confirm**. Everything else — Linux user, directories, web server config, and optional database — is set up automatically.
+Creating a website takes three screens: **fill in the form**, **review**, **confirm**. KiwiPanel then sets up everything on the server: an isolated Linux user, the website's folders, the OpenLiteSpeed configuration and, if you asked for one, a MariaDB database.
 
-## Quick Start
+## Quick start
 
-1. Navigate to **Websites** in the sidebar
-2. Click the **Create Website** button
-3. Fill in the form and click **Create Website**
-4. Review the configuration summary
-5. Click **Confirm & Create** to provision the website
+1. **Websites** in the sidebar → **Create Website**.
+2. Fill in the form and press **Review & Continue**.
+3. Check the **Review Website Configuration** page and press **Confirm & Create**.
+4. Follow the provisioning page until it says **Finished**.
 
-The entire process takes just a few seconds.
-
-## Step 1: Fill in the Form
+## Step 1: the form
 
 ### Owner
 
-Choose who owns this website:
+Every website belongs to a **client** account, which owns its files and counts it against the client's plan.
 
-- **Admin users** can select any existing user from the dropdown, or create a new client on the fly
-- **Client users** are automatically assigned as the owner (no dropdown shown)
+- **Administrators** choose an existing client, or create one with **Create New Client**: a username (3 to 32 characters: lowercase letters, numbers and underscores), an email, a plan, and a password. Leave the password blank and a strong one is generated. The new client's password is shown **once**, in that dialog: copy it before closing.
+- **Clients** create websites for themselves; there is no owner choice.
 
-::: tip Create a client on the fly
-Select **"✨ + Create new client"** from the owner dropdown. KiwiPanel will auto-generate a username and strong password. The credentials are shown **once** on the success page — make sure to copy them before leaving.
+::: info An administrator cannot own a website
+Websites live in a client's home folder on the server, which administrator accounts do not have. Pick or create a client for each website.
 :::
 
-### Primary Domain
+### Primary domain
 
-Enter the main domain for this website (e.g., `example.com`). Do **not** include `http://` or `www`.
+The main domain of the website, such as `example.com`, without `http://`. It becomes the website's name in the panel, the domain in the OpenLiteSpeed configuration, and the basis of the website's folder and database names.
 
-This domain becomes:
-- The website's identity in the panel
-- The primary domain in the web server configuration
-- The basis for auto-generated directory names and database names
+Refused, with a message on the form:
 
-### Domain Aliases (Optional)
+- An IP address, a name without a dot, or a top-level domain shorter than two letters.
+- Anything but ASCII letters, digits, dots and hyphens.
+- A domain already used by another website on this server, as its primary domain or an alias.
+- [The panel's own address](./proxy.md#the-panel-s-own-address), when one is set under **Settings → Server → Identity**.
 
-Add additional domains that should also point to this website. Common use cases:
+### Domain aliases (optional)
 
-- `www.example.com` alongside `example.com`
-- A staging domain like `staging.example.com`
-- An old domain that should serve the same content
+Other names that serve the same website, such as `www.example.com` or an old domain. **Add Domain Alias** adds one, ✕ removes it. Up to 20 aliases; each follows the primary domain's rules.
 
-Click **Add Domain Alias** to add more, or click the ✕ button to remove one.
+### Website type
 
-### Website Type
+The type is chosen once: to change it later, delete the website and create it again.
 
-Choose one of the three supported website types:
+| Type | Best for | What it sets up |
+|---|---|---|
+| **PHP Application** | WordPress, Laravel, any PHP app | LiteSpeed's own PHP handler (`lsphp`) with the version you choose |
+| **Reverse Proxy** | Node.js, Python, Go, or any HTTP application | OpenLiteSpeed forwarding every request to your application. See [Reverse Proxy](./proxy.md). |
+| **Static Site** | HTML, CSS and JavaScript, generated sites, documentation | Files served as they are, no server-side code |
 
-| Type | Best for | What it does |
-|------|----------|-------------|
-| **PHP Application** | WordPress, Laravel, custom PHP apps | Sets up PHP-FPM with your chosen PHP version |
-| **Reverse Proxy** | Node.js, Python, Go, or any backend app | Forwards traffic to your backend application |
-| **Static Site** | HTML/CSS/JS, JAMstack, documentation | Serves static files only — no server-side processing |
+#### PHP Application
 
-#### PHP Application Options
+| Field | Default | Notes |
+|---|---|---|
+| **PHP Version** | The server's default | Only installed versions are listed. |
+| **Memory Limit** | `256M` | |
+| **Max Execution Time** | `300` seconds | |
+| **Upload Max Size** | `64M` | |
 
-When you select **PHP Application**, you can configure:
+Every PHP website starts with the server's PHP security settings: `open_basedir` limited to the owner's home folder, and the **Standard** list of disabled functions, which keeps WordPress working. All of it can be changed later on the website's **PHP** tab.
 
-- **PHP Version** — Choose from the installed PHP versions on your server (e.g., 8.1, 8.2, 8.3). The default version is pre-selected.
-- **Memory Limit** — Maximum memory per PHP process (default: 256M)
-- **Max Execution Time** — Maximum script runtime in seconds (default: 300)
-- **Upload Max Size** — Maximum file upload size (default: 64 MB)
+#### Reverse Proxy
 
-::: tip
-You can change all PHP settings later from the website's settings page. These are just the initial values.
+| Field | Example | Notes |
+|---|---|---|
+| **Backend URL / Address** | `127.0.0.1:3000` | A **host and port only**: a path, a query or port `0` is refused. Your application receives each visitor's own path. |
+| **Backend Protocol** | `http` | `http` for an application on this server; OpenLiteSpeed handles HTTPS for visitors. |
+| **Enable WebSocket Support** | on | For live updates, chat, Socket.IO. Needs an `http` backend. |
+
+The backend can be on this server (`127.0.0.1`, `localhost`) or on your private network. Refused: this server's own web server (ports 80 and 443), KiwiPanel itself (port 8443), and cloud metadata addresses. The full rules, response headers, timeouts and what to expect when your application is down are on the [Reverse Proxy](./proxy.md) page.
+
+::: tip Your application does not need to be running yet
+KiwiPanel checks the backend's address, not whether it answers. Until the application listens, visitors get a **503**; it starts working the moment the application is up, with nothing to save.
 :::
 
-#### Reverse Proxy Options
+#### Static Site
 
-When you select **Reverse Proxy**, configure:
+| Field | Default | Notes |
+|---|---|---|
+| **Document Root Subdirectory** | `public_html` | Where your files go, inside the website's folder. |
+| **Index Files** | `index.html, index.htm` | Tried in order for a folder's address. |
 
-- **Backend URL** — The address of your backend application (e.g., `127.0.0.1:3000` or `localhost:8080`)
-- **Backend Protocol** — HTTP or HTTPS, depending on what your backend expects
-- **WebSocket Support** — Enable if your app uses WebSockets (e.g., real-time chat, live updates)
-- **Preserve Host Header** — Forward the original host header to your backend
+### Database (optional)
 
-::: warning
-Make sure your backend application is already running and accessible at the specified address before creating the website.
+Tick **Create a database** to create a MariaDB database with the website.
+
+- **Database name** and **user** are worked out by the server from the owner and the primary domain. The form shows them as a read-only preview, and the review page works them out again.
+- **Character set** `utf8mb4`, **collation** `utf8mb4_unicode_ci` by default.
+- **Password**: generated. It is shown once when provisioning finishes, and can be revealed again from the website's **Database** tab.
+
+::: info Who sees this step
+Administrators always see it, because they can give the website to any client. A client sees it only when their plan allows at least one database. The owner's plan is checked again on the review page, so a website for an owner whose plan has no databases is refused there.
 :::
 
-#### Static Site Options
+## Step 2: review
 
-When you select **Static Site**, you can optionally configure:
+**Review Website Configuration** lists the owner, the type and its settings, the domains, the Linux user and the folders, and the database. Everything is checked again here (domain availability, the owner's plan, the backend for a proxy site). If anything fails, you are sent back to the form with the reason, and **nothing has been created**.
 
-- **Document Root Subdirectory** — Where your static files live within the website directory (default: `public_html`)
-- **Index Files** — Default index files to serve (default: `index.html, index.htm`)
-
-### Database (Optional)
-
-Toggle **Create a database** to provision a MariaDB database along with the website:
-
-- **Database Name** — Auto-generated from the domain (e.g., `example_com_db`), or enter a custom name
-- **Database User** — Auto-generated from the domain (e.g., `example_com_usr`), or enter a custom name
-- **Password** — Always auto-generated securely (shown once on the success page)
-
-The database uses `utf8mb4` encoding by default.
-
-## Step 2: Review Configuration
-
-After submitting the form, you'll see a **review page** summarizing everything:
-
-- Website name, owner, and server
-- Website type and configuration details
-- Primary domain and any aliases
-- Directory structure preview (Linux user, document root)
-- Database settings (if enabled)
-
-This is your chance to double-check everything before provisioning.
-
-::: info Directory Structure
-KiwiPanel automatically creates an isolated Linux user for each website. The directory structure looks like:
+The website's folders:
 
 ```
-/home/{owner}/
-  └── {linux_user}/
-      ├── public_html/    ← Document root (your website files go here)
-      ├── logs/           ← Access and error logs
-      └── tmp/            ← Temporary files
+/home/<owner>/
+└── <website user>/
+    ├── public_html/    ← document root: your website's files
+    ├── logs/           ← access and error logs
+    └── tmp/            ← temporary files
 ```
+
+## Step 3: confirm and provisioning
+
+**Confirm & Create** starts provisioning. The page follows each step as it runs:
+
+| Step | What happens |
+|---|---|
+| Reserving website record | The website is recorded in KiwiPanel. |
+| Checking client home directory | The owner's home folder is in place. |
+| Registering website user · Creating system account | The website's own Linux user. |
+| Creating website directories | `public_html`, `logs`, `tmp`, with their owners and modes. |
+| Saving proxy backend | Reverse proxy sites only. |
+| Configuring web server (vhost) | The OpenLiteSpeed configuration, checked by OpenLiteSpeed before it is used. |
+| Recording website paths · Linking web server | The panel's records. |
+| Assigning PHP version | PHP sites only. |
+| Creating database | When you asked for one. |
+| Reloading web server · Verifying website | OpenLiteSpeed reloads; the website is checked. |
+| Finished | |
+
+### If provisioning fails
+
+The page says why, and what was written is undone.
+
+| Message | Meaning |
+|---|---|
+| **OpenLiteSpeed refused the website's configuration, so nothing was changed on the server. It said: …** | OpenLiteSpeed's own reason, with the file and line. Check the setting it names, then delete the website and create it again. |
+| **The server's existing OpenLiteSpeed configuration is already broken (another virtual host fails validation)** | Another website's configuration is invalid, so no website can be added. Run `kiwipanel repair vhosts` on the server, then try again. |
+| **The operation could not be completed. Cause: …** | Another failure, named by its cause. Delete the website to undo it, then create it again. |
+
+## After creation
+
+- **Point the DNS.** An `A` record (and `AAAA` for IPv6) for each domain and alias, pointing at the server's address.
+- **Enable HTTPS.** On the website's **SSL** tab, issue a free Let's Encrypt certificate once the DNS points here, then switch **Force HTTPS** on.
+- **Upload files** (PHP and static sites) with the **Files** tab or by SFTP as the website user.
+- **Proxy sites:** start your application on the backend address; change it later on **Settings → Proxy Backend** ([Reverse Proxy](./proxy.md)).
+- **PHP sites:** PHP version and settings on the **PHP** tab.
+
+::: warning Save the passwords
+A new client's password is shown once, in the **Create New Client** dialog. The database password is shown once when provisioning finishes, and can be revealed again from the website's **Database** tab.
 :::
 
-## Step 3: Confirm & Create
+## Deleting a website
 
-Click **Confirm & Create** to start provisioning. KiwiPanel runs these steps automatically:
+**Websites** → the website → **Delete**, then type the website's name to confirm.
 
-1. **Creating website record** — Saves the website to the database
-2. **Setting up Linux user** — Creates an isolated system user
-3. **Provisioning directories** — Creates the document root and supporting directories
-4. **Configuring web server** — Generates and applies the OpenLiteSpeed configuration
-5. **Creating database** — Provisions the MariaDB database (if enabled)
-
-You can watch the progress in real-time on the success page.
-
-## After Creation
-
-Once the website is created, you'll see:
-
-- **Website information** — Domain, owner, Linux user, and document root
-- **Generated credentials** (if applicable) — Client account username/password and database credentials
-
-::: warning Save your credentials!
-If you created a new client or a database, the generated passwords are shown **only once**. Copy them before leaving the page — they cannot be retrieved later.
-:::
-
-### Next Steps
-
-After creating your website, you can:
-
-- **Upload files** via SFTP using the Linux user credentials, or use the built-in File Manager
-- **Point your DNS** — Create an A record pointing your domain to your server's IP address
-- **Install SSL** — Set up a free Let's Encrypt certificate for HTTPS
-- **Install an app** — Deploy WordPress or other applications
-- **Manage settings** — Adjust PHP version, memory limits, or web server configuration
-
-## Deleting a Website
-
-To delete a website:
-
-1. Go to **Websites** and find the website you want to remove
-2. Click on the website to open its detail page
-3. Click the **Delete** button and confirm
+- The website's files, settings, and all of its databases with their users are removed.
+- **A backup of each database is taken first** and always kept. If a backup fails, no database is dropped. To bring the data back, create the website again under the same owner and domain, then use **Restore…** on its **Database** tab.
+- **Also delete its backups on the server** (administrators, unticked by default) removes the website's archives and backups too. Left unticked, they stay listed on the **Backups** page under **Leftovers**, where they can be deleted later.
 
 ::: danger
-Deleting a website permanently removes:
-- The website record and domain configuration
-- The Linux user and all website files on disk
-- The web server configuration
-- PHP-FPM pool configuration (for PHP sites)
-
-This action **cannot be undone**. Make sure to back up any files you need before deleting.
+Deleting a website cannot be undone, apart from the database backups described above. Download any files you need first.
 :::
 
 ## Troubleshooting
 
-### Domain not resolving
+| Symptom | Likely cause |
+|---|---|
+| The domain shows a default KiwiPanel page | The DNS points here but the website was not created for that name (check the spelling, or add it as an alias). |
+| The domain does not open at all | The DNS does not point at this server yet. Changes usually apply within minutes, sometimes hours. |
+| A reverse proxy site answers **503** | Your application is not listening on the backend address. |
+| A reverse proxy site hangs, then **500** after about 5 minutes | Your application accepted the connection and never answered. See [Reverse Proxy](./proxy.md#when-the-backend-is-down-or-slow). |
+| "A website for this domain already exists" | The domain or alias belongs to another website on this server. |
+| "… is KiwiPanel's own address on this server" | That hostname is the panel's address; use another name. |
 
-Make sure your DNS A record points to your server's IP address. DNS changes can take up to 24–48 hours to propagate, though it's usually much faster.
+## Related
 
-### "502 Bad Gateway" on reverse proxy sites
-
-Your backend application is not running or not accessible at the configured address. Check that:
-- Your application is started and listening on the correct port
-- The backend URL in the website settings matches your application's address
-- No firewall rules are blocking the connection
-
-### Website shows default page instead of your content
-
-Upload your files to the **document root** directory shown on the website detail page (usually `public_html/`). Make sure your main page is named `index.html` or `index.php`.
+- [Reverse Proxy](./proxy.md): proxy websites and path rules in full.

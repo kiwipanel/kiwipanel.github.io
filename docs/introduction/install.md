@@ -1,8 +1,13 @@
+---
+title: Installation
+description: Install KiwiPanel on a fresh Linux server, open the panel for the first time, and give it its own domain with a trusted certificate.
+---
+
 # Installation
 
-### Linux Distributions
+## Supported Linux distributions
 
-KiwiPanel supports non-EOL Linux distributions officially supported by OpenLiteSpeed.
+KiwiPanel supports the non-EOL Linux distributions that OpenLiteSpeed officially supports:
 
 - Debian 12, 13
 - Ubuntu LTS 22.04, 24.04
@@ -10,88 +15,123 @@ KiwiPanel supports non-EOL Linux distributions officially supported by OpenLiteS
 - AlmaLinux 9, 10
 - RHEL 9 and compatible derivatives
 
-CentOS Stream and EOL distributions are not supported.
-
-### Windows and Mac Distributions: Not Supported
+CentOS Stream, AlmaLinux 8, Rocky Linux 8 and EOL distributions are not supported. Windows and macOS are not supported.
 
 ## Prerequisites
 
-- Fresh VPS with supported OSs.
-- Minimum >=512MB RAM
-- Minimum >=1GB disk space
+- A fresh VPS with one of the distributions above
+- At least 512 MB of RAM
+- At least 1 GB of free disk space
 - Root access
 
 ## Install
 
-If you are installing Kiwipanel on Debian or the distro that does not have `curl` by default, run this command first:
+On Debian, or any distribution without `curl`, install it first:
+
 ```bash
 sudo apt update && sudo apt install curl
 ```
+
 **Quick install (advanced users):**
+
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/kiwipanel/install/main/install)
 ```
-**Recommended (review before install):**
+
+**Recommended (review the script before running it):**
+
 ```bash
 curl -sLO https://raw.githubusercontent.com/kiwipanel/install/main/install
 chmod +x install
 sudo bash install
 ```
-## Successul Installation
 
-If the installation is successful, visit http://YOUR_SERVER_IP (<b style = "color: red">**NOT** https </b>), you will see the following information:
+When it finishes, the installer prints the panel's address with your **passcode**, the administrator's username and password, and a rescue token. **Save them now**: the password and the rescue token are shown only once.
+
+## Successful installation
+
+Visit `http://YOUR_SERVER_IP` (plain **http**, not https). You should see the following page:
 
 ![An image](/static/running.png)
 
-## 🔐 Self-Signed SSL (Initial Access)
+::: tip Hide this page from visitors
+Anyone who opens your server's IP address sees this page, and it names KiwiPanel. To show a stock LiteSpeed, Nginx or Apache page instead, run `kiwipanel mask ols`. See [Masking the server's default page](../features/masking.md).
+:::
 
-KiwiPanel automatically generates a self-signed SSL certificate after installation to secure the admin panel.
+## Opening the panel (self-signed certificate)
 
-- **Port:** `8443`
-- **SSL Path:** `/etc/kiwipanel/ssl/`
-- **Validity:** 10 years
-- **Issued for:** Server IP address
+The installer generates a self-signed certificate for the panel:
 
-### Access the Panel
+| | |
+|---|---|
+| **Port** | `8443` |
+| **Certificate** | `/opt/kiwipanel/ssl/panel/` |
+| **Valid for** | 10 years |
+| **Issued for** | The server's IP address |
 
+Open:
+
+```
 https://YOUR_SERVER_IP:8443/PASSCODE
+```
 
-> ⚠️ Browser warnings are expected because the certificate is self-signed.  
-> Click **Advanced → Continue** to proceed.
+::: warning A browser warning is expected
+The certificate is self-signed, so the browser warns you. The connection is still encrypted. Click **Advanced → Continue** to proceed.
+
+To get rid of the warning for good, give the panel [its own domain](./domain.md).
+:::
 
 ![An image](/static/ssl_warning.png)
 
-Then you will see a "warning" from the browser. That is expected because we are using a self-sign certificate. Hit the "Proceed to YOUR_SERVER_IP (unsafe)" button.
+In Chrome, click **Proceed to YOUR_SERVER_IP (unsafe)**:
 
 ![An image](/static/ssl_click.png)
 
-This is the warning on **Firefox**. You can ignore it and proceed to the panel by clicking on "Advanced..." button and then on "Accept the Risk and Continue".
+In Firefox, click **Advanced…**, then **Accept the Risk and Continue**:
 
 ![An image](/static/ssl_warning_firefox.png)
 
-### Caveat:
+### Which address to use
 
--❌ Accessing to  https://YOUR_SERVER_IP, you get refusal because there is not self-sign certificate for the IP.
-
--✅ You should use http://YOUR_SERVER_IP.
-
--❌ Accessing to http://YOUR_SERVER_IP:8443 is not recommended because it is not secure. You will see a "warning" from the browser or might be a blank depending on the browser. 
+| Address | What you get |
+|---|---|
+| ✅ `https://YOUR_SERVER_IP:8443/PASSCODE` | The panel's sign-in page. |
+| ❌ `https://YOUR_SERVER_IP:8443` | **404 Not Found**, by design: the panel only opens with its passcode. |
+| ❌ `http://YOUR_SERVER_IP:8443` | *"Client sent an HTTP request to an HTTPS server"*, or a blank page: port 8443 speaks HTTPS only. |
+| `http://YOUR_SERVER_IP` | OpenLiteSpeed's default page (above): the web server for your websites, not the panel. You can [mask it](../features/masking.md). |
+| `https://YOUR_SERVER_IP` | The same default page, after a certificate warning. |
 
 ![An image](/static/https.png)
 
--❌ Accessing to  https://YOUR_SERVER_IP:8443, you get 404 Not Found. It means the webpanel is properly configured. That is expected by design.
+::: tip Use your own domain
+After installation you can open the panel at `https://panel.example.com/PASSCODE`, with a free Let's Encrypt certificate and no port number. It takes a DNS record and one click. See [The Panel at Your Own Domain](./domain.md). The IP address above keeps working either way.
+:::
 
--✅ You should use https://YOUR_SERVER_IP:8443/PASSCODE instead.
+## Firewall
 
-### Firewall
+The installer opens these ports:
 
-- Port `8443` is used for the admin panel
-- Port `443` is opened for future Let’s Encrypt SSL certificates
+| Port | Used for |
+|---|---|
+| SSH (`22`, or your custom SSH port) | Server administration |
+| `80` | Websites over HTTP, and Let's Encrypt's certificate checks |
+| `443` | Websites over HTTPS, and the panel at its own domain |
+| `8443` | The panel at the IP address |
 
-### Log
+::: warning Keep port 80 open
+Let's Encrypt checks domains over port 80, for your websites' certificates and for the panel's own domain, at issuance and at every renewal.
+:::
 
-Type the command `cat /opt/kiwipanel/logs/install.log` to see the installation log in case you encounter any issues.
+## Installation log
 
-## Next Step
+If the installation runs into problems, read its log:
 
-In the future, you might assign a domain and enable **Let’s Encrypt SSL** to replace the self-signed certificate. But for now, you can use the self-signed certificate for accessing to your admin panel, which is totally safe and normal given that we can assign a ssl certificate to a domain only, not IP.
+```bash
+cat /opt/kiwipanel/logs/install.log
+```
+
+## Next steps
+
+- [Give the panel its own domain](./domain.md): a trusted certificate, no browser warning, no port number.
+- [Create your first website](../websites/create-website.md).
+- [Mask the server's default page](../features/masking.md), so the bare IP address no longer shows KiwiPanel's page.

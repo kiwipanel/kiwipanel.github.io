@@ -21,6 +21,7 @@ export default defineConfig({
         items: [
           { text: "Introduction", link: "/introduction/about" },
           { text: "Install", link: "/introduction/install" },
+          { text: "Domain & IP", link: "/introduction/domain" },
           { text: "CLI & Web", link: "/introduction/web" },
           { text: "Locations", link: "/introduction/locations" },
         ],
@@ -31,7 +32,9 @@ export default defineConfig({
         items: [
           { text: "Greeting", link: "/features/greeting" },
           { text: "Security Check", link: "/features/security" },
+           { text: "Masking", link: "/features/masking" },
           { text: "Backup and Restore", link: "/features/backup-restore" },
+            { text: "Restoring Off-Server", link: "/features/restore-off-server" },
           { text: "Firewall", link: "/features/firewall" },
           { text: "File Manager", link: "/features/filemanager" },
           { text: "PHP Global Setting", link: "/features/phpmanage" },
@@ -47,6 +50,7 @@ export default defineConfig({
           { text: "Global Logs", link: "/features/log" },
           { text: "Update", link: "/features/update" },
           { text: "Update PHP", link: "/features/update-php" },
+          { text: "Update OpenLiteSpeed", link: "/features/update-ols" },
           { text: "Reset Password", link: "/features/resetpassword.md" },
         ],
       },
@@ -55,6 +59,7 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: "Create A Website", link: "/website/create" },
+          { text: "One click Wordpress", link: "/website/create_wordpress" },
           { text: "Terminal", link: "/website/terminal" },
           { text: "Logs", link: "/website/log" },
           { text: "Download File", link: "/website/download" },
@@ -100,7 +105,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: "github", link: "https://github.com/kiwipanel/kiwipanel" },
+      { icon: "github", link: "https://github.com/kiwipanel/install" },
     ],
   },
 });

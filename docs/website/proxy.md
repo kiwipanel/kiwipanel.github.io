@@ -1,171 +1,178 @@
 ---
-title: Proxy Sites
-description: Create and manage reverse-proxy websites in KiwiPanel
+title: Reverse Proxy
+description: Put a Node.js, Python, Go or any HTTP application behind OpenLiteSpeed, for a whole website or for one path, with HTTPS, WebSockets and the checks KiwiPanel applies to every backend.
 ---
 
-# Proxy Sites
+# Reverse Proxy
 
-A **proxy site** is a whole-site reverse proxy served by OpenLiteSpeed / LiteSpeed Web Server (LSWS). Every request that hits the virtual host is forwarded to a backend application — there is no PHP runtime, no document-root file serving, and no per-path routing. If you need to proxy only a sub-path on a PHP site.
+KiwiPanel can put an application that speaks HTTP (Node.js, Python, Go, Ruby, a container, another server) behind OpenLiteSpeed. OpenLiteSpeed answers the visitor, handles HTTPS with your website's certificate, and forwards each request to the application, which KiwiPanel calls the **backend**.
 
-KiwiPanel supports three site types — **php**, **proxy**, and **static**. This page covers the **proxy** type exclusively. 
+There are two kinds, and they suit different jobs:
 
-::: info Source paths are not links
-Source-code paths referenced throughout this page (templates, handlers, schema, etc.) are shown as plain text rather than clickable links because they live outside the `docs/` root and VitePress cannot resolve those paths at build time. Browse them directly in the repository.
+| | Whole-site proxy | Path-scoped rule |
+|---|---|---|
+| What it forwards | Every request of the website | Only requests under one path, such as `/api` |
+| Where you set it up | **Websites → Create**, website type **Reverse Proxy** | **Websites → (your site) → Reverse Proxy** tab of a PHP or static site |
+| Typical backend | Your own app on this server: `127.0.0.1:3000` | A service on another server with a public address |
+| Backend on this server (`127.0.0.1`) or your LAN | ✅ Allowed | ❌ Refused |
+| Who can change it | The website's owner and administrators | Administrators only |
+| WebSockets | ✅ With an `http` backend | ✅ With an `http` backend |
+
+::: tip Let OpenLiteSpeed handle HTTPS
+Issue the website's free Let's Encrypt certificate on its **SSL** tab and keep the backend on plain `http` over `127.0.0.1`. Visitors get HTTPS, your app needs no certificate of its own, and WebSockets work (they need an `http` backend).
 :::
 
-## When to use a Proxy Site
+## Whole-site proxy
 
-Use a proxy site when your application handles its own HTTP and you just need LSWS to terminate TLS and forward traffic. Common examples:
+### Creating one
 
-- A **Node.js / Deno / Bun** app listening on `127.0.0.1:3000`
-- A **Go** or **Python** (Gunicorn / Uvicorn) server on a local port
-- A **Docker** container exposing an HTTP port on the host network or `172.17.0.x`
-- A backend microservice on a private RFC 1918 address like `10.0.0.5:8080`
+1. **Websites → Create**, choose the website type **Reverse Proxy**.
+2. Enter the domain, the **backend** as a host and port (`127.0.0.1:3000`) and its scheme (`http` or `https`).
+3. Tick **Enable WebSocket Support** if your app uses WebSockets (Socket.IO, live reload, chat). It needs `http`.
+4. Create. KiwiPanel writes the vhost and maps the domain. If OpenLiteSpeed refuses the configuration, the creation page shows OpenLiteSpeed's own reason and nothing is left behind.
 
-::: tip Loopback is allowed
-Unlike the strict SSRF check used for per-path, whole-site proxy backends use `internal/modules/websites/domain/ssrf.go:196` (`ResolveBackendForLocalProxy`) which **allows** loopback (`127.0.0.0/8`, `::1`) and RFC 1918 addresses. Only link-local (`169.254.x.x` — cloud metadata!), multicast, and broadcast ranges are rejected.
+The website type is fixed at creation: to turn a proxy site into a PHP site, delete it and create it again. A proxy site has the **Proxy Backend** card under **Settings**, plus the **SSL**, **Files** and **Database** tabs; PHP and rewrite settings do not apply to it.
+
+### The Proxy Backend card
+
+**Websites → (your site) → Settings → Proxy Backend** changes the backend, its scheme, WebSockets and the response headers.
+
+When you save:
+
+- KiwiPanel checks the backend and resolves its address (see [Allowed backend addresses](#allowed-backend-addresses)), then rewrites the vhost.
+- The website **keeps its certificate and its Force HTTPS setting**.
+- If OpenLiteSpeed refuses the new configuration, the save is undone completely, the site keeps working as before, and the card says **"Not saved: OpenLiteSpeed refused the new configuration (…). Your settings were not changed."**
+
+### What the backend may be
+
+The backend is a **host and port only**:
+
+| Entered | Result |
+|---|---|
+| `127.0.0.1:3000` | ✅ |
+| `app.internal:8080` | ✅ (the name is resolved when you save) |
+| `127.0.0.1:3000/api` | ❌ "proxy backend must be a host and port only (the site's paths are forwarded as they are)" |
+| `127.0.0.1:3000?x=1`, `…#frag` | ❌ the same |
+| `127.0.0.1:0` | ❌ "port 0 is not a listening port" |
+| `user:pass@host:3000` | ❌ credentials are never accepted in the backend |
+
+OpenLiteSpeed forwards each request's own path: a visitor's `/shop/cart` reaches the backend as `/shop/cart`. A path in the backend would not be prefixed, so KiwiPanel refuses it rather than ignore it silently.
+
+### HTTPS for visitors
+
+On the website's **SSL** tab, issue a Let's Encrypt certificate, then switch **Force HTTPS** on. Plain `http://` requests get a `301` to `https://`, except Let's Encrypt's own `/.well-known/acme-challenge/` path, so renewals keep working.
+
+::: info How Force HTTPS works on a proxy site
+OpenLiteSpeed ignores rewrite rules inside a proxy context, so KiwiPanel writes the redirect as a vhost-level rule. It is stored with the site and survives every Proxy Backend save.
 :::
 
-## Creating a Proxy Site
+### WebSockets
 
-1. Navigate to **Websites → New** (`/websites/new`).
-2. Select **Site Type = proxy**.
-3. Fill in the form fields:
+Tick **WebSocket support** (on the card, or **Enable WebSocket Support** in the wizard). KiwiPanel then writes OpenLiteSpeed's own WebSocket proxy, a vhost-level `websocket` block, which forwards only the upgrade requests and leaves ordinary requests to the proxy.
 
-| Field | Description |
-|-------|-------------|
-| **Domain** | Primary domain for the virtual host, e.g. `app.example.com`. |
-| **Backend URL** | Full URL including scheme, e.g. `http://127.0.0.1:3000`. |
-| **Preserve Host** | Toggle on to send `X-Forwarded-Host: $host` so the backend sees the public hostname. |
-| **Custom Request Headers** | Optional. One `Key: Value` per line. Injected into every proxied request. |
+::: warning WebSockets need an `http` backend
+OpenLiteSpeed's WebSocket proxy connects to a plain address only. With an `https` backend the save is refused: **"WebSockets need an http backend: OpenLiteSpeed cannot proxy WebSockets to an https backend"**. Use `http` over `127.0.0.1`; visitors still get `wss://` through your certificate.
 
-::: info
-The **path** is locked to `/` — you cannot proxy only a sub-path from this form. Per-path proxying is a separate feature available on PHP sites.
-
-4. Click **Create**. KiwiPanel writes a row to `website_proxy_config`, renders the LSWS vhconf from `kiwipanel/templates/lsws/vhconf_proxy.tmpl`, and gracefully reloads LSWS.
-
-## Editing the Backend
-
-After creation, visit **Websites → {site} → Settings** (`/websites/{id}/setting`). The **Proxy Backend** card shows:
-
-- A read-only summary of the current backend URL, resolved IP, and preserve-host state.
-- Editable fields: backend URL, preserve-host toggle, custom request headers textarea.
-
-::: warning
-Saving regenerates the LSWS vhconf and triggers an automatic graceful reload. The site will briefly serve stale connections from the old worker while the new config takes effect.
+Before 31 October 2026 the switch wrote a setting that OpenLiteSpeed ignores: the handshake was answered and no message ever reached the backend. Websites created before then get the working block at their next Proxy Backend save.
 :::
 
-## Validation rules
+### Response headers
 
-- **Backend URL** must be a valid `http` or `https` URL with a non-empty host.
-- **Path** is always `/` (whole-site proxy). 
-- **Hostname resolution** uses `internal/modules/websites/domain/ssrf.go:196` (`ResolveBackendForLocalProxy`) — public IPs and loopback (`127.0.0.0/8`, `::1`) are allowed; link-local, multicast, and broadcast are rejected. The resolved IP is persisted and re-verified at apply time as a DNS-rebinding mitigation.
-- **Header names** must match the RFC 7230 token grammar (alphanumerics plus ``! # $ % & ' * + - . ^ _ ` | ~``). No spaces or colons in the name portion.
-- **Reserved headers** are rejected: `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, `X-Forwarded-For`, `Connection`, `Content-Length`, `Transfer-Encoding`. See `internal/modules/websites/domain/proxy_config.go:32` (`reservedProxyHeaderNames`).
-- **Duplicate header names** are deduped case-insensitively (the map key is the canonical form).
-- Maximum **32 custom headers**, each name ≤ 128 chars, each value ≤ 1024 chars, total ≤ 8 KiB.
+The headers box sets **response headers sent to visitors**, such as `X-Frame-Options: SAMEORIGIN`. It never adds a header to the request your backend receives, and it expands no variable: a value is written exactly as typed.
 
-## Generated LSWS vhconf
+Header names that usually carry secrets (`Authorization`, `Cookie`, `X-Api-Key`, names containing `token`, `secret`, `password`, …) are refused, because every visitor would receive them.
 
-When a proxy site is created or updated, KiwiPanel renders `kiwipanel/templates/lsws/vhconf_proxy.tmpl` into the virtual host configuration directory.
+### What your backend receives
 
-::: details Click to expand — example rendered vhconf
+OpenLiteSpeed passes the visitor's request as it came, plus:
 
-```nginx{7,10,21}
-# KiwiPanel-managed VirtualHost (PROXY): app.example.com
-# Generated at: 2026-04-24T13:30:00+07:00
-# WARNING: Do not edit manually — changes will be overwritten
+| Header | Value |
+|---|---|
+| `Host` | The domain the visitor asked for |
+| `X-Forwarded-Host` | The same |
+| `X-Forwarded-For` | The visitor's address, appended to any value already present (not added for a visitor at `127.0.0.1`) |
+| `X-Forwarded-Proto` | `https`, on HTTPS requests |
 
-docRoot /home/user1/domains/app.example.com/public_html
-enableGzip 1
+Behind Cloudflare's proxy, OpenLiteSpeed trusts Cloudflare's addresses by itself, so the address it appends is the real visitor's. A forged `X-Forwarded-For` from an ordinary visitor does not change it.
 
-# Whole-site reverse proxy upstream
-extprocessor kp_proxy_app.example.com {
-  type                    proxy
-  address                 http://127.0.0.1:3000
-  maxConns                100
-  initTimeout             60
-  retryTimeout            0
-  respBuffer              0
-  autoStart               0
-  pcKeepAliveTimeout      60
-}
+### When the backend is down or slow
 
-# URL context — entire site forwarded to upstream
-context / {
-  type                    proxy
-  handler                 kp_proxy_app.example.com
-  addDefaultCharset       off
-  extraHeaders            <<<END_extraHeaders
-X-Forwarded-Host $host
-X-Forwarded-Proto $scheme
-X-Forwarded-For $remote_addr
-X-Custom-Header: my-value
-END_extraHeaders
-}
-```
+| Backend state | What visitors get |
+|---|---|
+| Not listening (connection refused) | **503** at once. The site recovers by itself when the backend is back; nothing needs saving. |
+| Accepts the connection but never answers | The visitor waits up to **300 seconds**, then gets a **500**. OpenLiteSpeed logs nothing at its default log level. |
+| Slow but answering | Served when the answer comes. |
 
-:::
+The 300 seconds are OpenLiteSpeed's server-wide connection timeout; no per-website setting shortens it. Make your application answer, or fail fast, rather than hold connections open.
 
-Key blocks:
+## Path-scoped rules
 
-- **`extprocessor`** — defines the upstream with the resolved IP (not hostname) to mitigate DNS rebinding.
-- **`context /`** — forwards all traffic to the upstream. WebSocket support and extra headers are injected here.
-- An **ACME challenge context** at `/.well-known/acme-challenge/` is rendered _before_ `context /` so Let's Encrypt validation is never intercepted by the backend.
+On a PHP or static website, the **Reverse Proxy** tab forwards one path to a backend, for example `/api` to a service on another server, while the rest of the site is served as usual.
 
-## What proxy sites do NOT have
+### Who can change rules
 
-Several sidebar tabs and settings cards are hidden for proxy-type sites:
+**Administrators only** add or change rules: a rule makes the server connect to an address, which is why it is not left to website owners. Owners can see the rules on their sites and delete them. Adding, changing and deleting also require a plan with **Reverse Proxy** allowed; reading does not.
 
-- **PHP** tab and PHP version / extension cards
-- **Reverse Proxy Rules** tab (that feature is for per-path proxying on PHP sites)
-- **Rewrite Rules** tab
-- **.htaccess Convert** tab
+### The fields
 
-The tab-hiding logic lives in `html/template/themes/backend/layouts/website_tabs.html`. The settings page strips PHP/runtime cards via the site-type guard in `internal/modules/websites/transport/http/setting.go`.
+| Field | Example | Notes |
+|---|---|---|
+| **Path** | `/api` | Must start with `/`. `/` alone is refused: for a whole site, create a [whole-site proxy](#whole-site-proxy) instead. |
+| **Backend** | `http://203.0.113.10:8080` | Scheme, host and port only (no path, query or fragment; port 0 refused). Must resolve to a public address, see [below](#allowed-backend-addresses). |
+| **Connection timeout** | `10` | 1 to 300 seconds. Stored; OpenLiteSpeed's proxy has no per-backend connection timeout to apply it to. |
+| **Read timeout** | `60` | 1 to 3600 seconds. Written as how long OpenLiteSpeed waits for the backend's first answer; a backend that accepts and never answers is still held for the server-wide 300 seconds. |
+| **Health check path** | `/healthz` | Optional, starts with `/`. |
+| **Rule enabled** | on | A disabled rule stays listed and is not written into the vhost. |
+| **WebSocket support** | off | Needs an `http` backend, as for whole-site proxies. |
 
-::: info
-Proxy sites still have access to **Domains**, **SSL**, **Logs**, **Backups**, and **Activity** tabs — everything that doesn't assume a PHP runtime.
-:::
+### Health
 
-## Security notes
+Every 60 seconds KiwiPanel checks each enabled rule's backend: a `GET` of the health check path when one is set (any answer below 500 counts as healthy), otherwise a plain TCP connection. The table shows **healthy**, **unhealthy**, **pending** (not checked yet) or **disabled**. The check only informs you: an unhealthy rule keeps forwarding, and visitors get OpenLiteSpeed's error page until the backend is fixed.
 
-::: danger
-- **Never expose a backend** that relies solely on network-level ACLs (e.g. "only accessible from localhost") without also enabling a TLS listener or authentication on the backend itself. LSWS will faithfully forward any request it receives.
-- **`preserve_host = on`** means the backend sees the public hostname in `X-Forwarded-Host`, not `127.0.0.1`. If your backend uses the Host header for routing or access control, this matters.
-- **Custom headers can leak secrets** if mis-templated. Avoid putting raw API keys in the headers textarea — use environment variables in your app instead.
-- The resolved IP is persisted and re-checked at vhconf apply time. If the IP changes between save and apply, the operation is rejected with `ErrSSRFRebind` to prevent DNS-rebinding attacks.
-:::
+## Allowed backend addresses
 
-## Database storage
+A proxy makes the server connect wherever the backend says, so KiwiPanel resolves the backend when you save and checks the address it gets. The two kinds have different rules, chosen for what each is for:
 
-Proxy configuration is persisted in the `website_proxy_config` table — one row per website. Key columns:
+| Address | Whole-site proxy | Path-scoped rule |
+|---|---|---|
+| Loopback: `127.0.0.1`, `::1`, `localhost` | ✅ (an app on this server is the usual case) | ❌ |
+| Private networks: `10/8`, `172.16/12`, `192.168/16`, `fc00::/7`, carrier-grade NAT `100.64/10` | ✅ (a backend on your LAN) | ❌ |
+| Public addresses | ✅ | ✅ |
+| Link-local `169.254/16`, `fe80::/10`, which includes cloud metadata `169.254.169.254` | ❌ | ❌ |
+| The cloud metadata services inside allowed ranges: AWS `fd00:ec2::254`, Alibaba `100.100.100.200` | ❌ | ❌ |
+| Multicast, reserved, unspecified (`0.0.0.0`, `::`) | ❌ | ❌ |
+| A name that does not resolve | ❌ | ❌ |
 
-| Column | Type | Notes |
-|--------|------|-------|
-| `website_id` | `INTEGER` | FK to `websites.id` |
-| `backend` | `TEXT` | Full backend URL |
-| `resolved_ip` | `TEXT` | IP returned by `ResolveBackendForLocalProxy` at save time |
-| `path` | `TEXT` | Always `/` |
-| `headers_json` | `TEXT` | JSON object of custom headers |
-| `preserve_host` | `BOOLEAN` | |
-| `websocket_enabled` | `BOOLEAN` | |
-| `connect_timeout` | `INTEGER` | Seconds |
-| `read_timeout` | `INTEGER` | Seconds |
-| `health_check_path` | `TEXT` | Optional health endpoint |
+### Never the server itself
 
-Schema source: `internal/infra/db/migrations/schema.sql`. The table is auto-created by `ensureRuntimeColumns()` (in `internal/infra/db/connect.go`) on panel startup if missing.
+A backend that is this server's own web server would make the site ask itself for every request. These are refused for both kinds, at loopback and at the server's own addresses:
+
+| Backend | Message |
+|---|---|
+| Port **80** or **443** | "… is OpenLiteSpeed on this server; use the port your application listens on" |
+| KiwiPanel's own port (**8443** by default) | "… is KiwiPanel itself; the panel's own address is set under Settings → Server → Identity, not as a website" |
+
+To reach KiwiPanel at a domain, use the [panel's own address](#the-panel-s-own-address), never a proxy website.
+
+### The address is checked again, and the vhost holds the address
+
+- KiwiPanel writes the **vetted IP address**, never the hostname, into the vhost. A backend name whose DNS later changes to a forbidden address cannot redirect the proxy there.
+- Every time the vhost is written again, the name is resolved again and every answer is checked again. The stored address is kept while DNS still returns it, so backends behind a CDN or round-robin DNS keep working.
+- Because OpenLiteSpeed connects to an IP address, it sends no TLS server name (SNI) to an `https` backend and **does not verify the backend's certificate**. An `https` backend that serves several names on one address may refuse the connection; use `http` on a trusted network, or a backend with one name per address.
+
+## The panel's own address
+
+KiwiPanel itself can be reached at a domain with a trusted certificate, set under **Settings → Server → Identity → Panel address** by the root administrator. It is built like a whole-site proxy, a reserved vhost in front of the panel, but it is **not a website**: it never appears in the website list, no website can use its hostname, and the website routes cannot change it. `https://<server IP>:8443/` keeps working whatever happens to the domain.
 
 ## Troubleshooting
 
-- **Site returns 503** → The backend is not reachable from the LSWS worker process. Verify the app is listening on the configured address/port, check firewall rules, and confirm the LSWS user can reach loopback.
-
-- **`CSRF token invalid or missing` on save** → Your session has expired or the page has been open too long. Reload the page and retry.
-
-- **`SQL logic error: table website_proxy_config has no column named path`** → The database schema is outdated. Restart the panel — `ensureRuntimeColumns()` will add the missing column automatically.
-
-- **Backend rejected with `loopback not allowed`** → You may be hitting the strict SSRF validator (`ResolveBackend`) instead of the loopback-friendly variant (`ResolveBackendForLocalProxy`). This is a bug — please report it.
-
-- **Headers field shows `Header name invalid`** → Header names must be RFC 7230 tokens: alphanumerics plus ``! # $ % & ' * + - . ^ _ ` | ~``. No spaces or colons in the name. Colons are only used as the name/value separator.
-
-- **`resolved IP changed since validation`** → DNS rebinding protection triggered. The hostname resolved to a different IP between save and vhconf apply. Re-save to capture the new IP, or use a literal IP in the backend URL.
+| Symptom | Likely cause |
+|---|---|
+| **503** at once | The backend is not listening: start it, or check the port. |
+| The page hangs, then **500** after about 5 minutes | The backend accepted the connection and never answered. |
+| WebSocket connects then closes at once | A site saved before 31 October 2026: save its Proxy Backend card once (with an `http` backend). |
+| "WebSockets need an http backend" | Switch the backend to `http`, or WebSockets off. |
+| "proxy backend must be a host and port only" | Remove the path from the backend; your app receives the visitor's path anyway. |
+| "the site would proxy to itself" | The backend points at port 80, 443 or the panel's port on this server. |
+| "Not saved: OpenLiteSpeed refused the new configuration" | Nothing changed. The message quotes OpenLiteSpeed's reason; fix the value it names. |
+| Path rule refused for `127.0.0.1` | Path rules accept public backends only. For an app on this server, use a whole-site proxy on its own domain or subdomain. |
