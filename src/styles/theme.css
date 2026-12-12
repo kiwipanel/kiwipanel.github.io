@@ -1,0 +1,800 @@
+/*
+ * KiwiPanel docs theme.
+ * Colours, fonts and shapes come from the KiwiPanel web kit (templates/official/css/kiwipanel.css,
+ * the look of demo.kiwipanel.org): Figtree, ink text, KiwiPanel blue, soft grey-blue surfaces and
+ * thin lines, in a plain docs layout. Light by default, with the kit's dark theme.
+ * This file is unlayered, so it wins over Starlight's layered defaults.
+ */
+
+/* ---------- Fonts (self-hosted, SIL Open Font License, see /fonts/*.txt) ---------- */
+@font-face {
+	font-family: 'Figtree';
+	font-style: normal;
+	font-weight: 300 900;
+	font-display: swap;
+	src: url('/fonts/figtree-latin-ext-wght-normal.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Figtree';
+	font-style: normal;
+	font-weight: 300 900;
+	font-display: swap;
+	src: url('/fonts/figtree-latin-wght-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Geist Mono';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/geist-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+/* ---------- Light (default) ---------- */
+:root,
+::backdrop,
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--kp-ink: #10151c;
+	--kp-text: #374151;
+	--kp-muted: #4a5565;
+	--kp-muted-2: #646a73;
+	--kp-blue: #0b6bcb;
+	--kp-blue-dark: #0958a8;
+	--kp-blue-soft: #eef5fd;
+	--kp-blue-ring: #b8d4f2;
+	--kp-green: #13734a;
+	--kp-green-soft: #e6f4ec;
+	--kp-amber: #9a6700;
+	--kp-amber-soft: #fdf4e3;
+	--kp-red: #c0362c;
+	--kp-red-soft: #fdecea;
+	--kp-soft: #f4f7fb;
+	--kp-soft-2: #f9fafb;
+	--kp-surface: #ffffff;
+	--kp-line: #e3e8ef;
+	--kp-line-2: #edf0f4;
+	--kp-line-3: #c8d2df;
+	--kp-shadow: 0 1px 2px rgba(22, 21, 18, 0.04), 0 6px 20px -6px rgba(22, 21, 18, 0.1);
+
+
+	--sl-color-white: var(--kp-ink);
+	--sl-color-gray-1: #1f2937;
+	--sl-color-gray-2: var(--kp-text);
+	--sl-color-gray-3: var(--kp-muted);
+	--sl-color-gray-4: var(--kp-muted-2);
+	--sl-color-gray-5: var(--kp-line);
+	--sl-color-gray-6: var(--kp-soft);
+	--sl-color-gray-7: var(--kp-soft-2);
+	--sl-color-black: var(--kp-surface);
+
+	--sl-color-accent-low: var(--kp-blue-soft);
+	--sl-color-accent: var(--kp-blue);
+	--sl-color-accent-high: var(--kp-blue-dark);
+
+	--sl-color-text: var(--kp-text);
+	--sl-color-text-accent: var(--kp-blue);
+	--sl-color-text-invert: #ffffff;
+	--sl-color-bg: var(--kp-surface);
+	--sl-color-bg-nav: rgba(255, 255, 255, 0.92);
+	--sl-color-bg-sidebar: var(--kp-soft-2);
+	--sl-color-bg-inline-code: var(--kp-soft);
+	--sl-color-bg-accent: var(--kp-blue);
+	--sl-color-hairline-light: var(--kp-line-2);
+	--sl-color-hairline: var(--kp-line);
+	--sl-color-hairline-shade: var(--kp-line);
+	--sl-color-backdrop-overlay: rgba(16, 21, 28, 0.45);
+
+	--sl-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--sl-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	--sl-text-body: 1rem;
+	--sl-nav-height: 4rem;
+	--sl-content-width: 48rem;
+}
+
+/* ---------- Dark (the kit's dark theme) ---------- */
+:root[data-theme='dark'],
+[data-theme='dark'] ::backdrop {
+	--kp-ink: #e9eef5;
+	--kp-text: #c5cdd8;
+	--kp-muted: #a5afbd;
+	--kp-muted-2: #8b96a6;
+	--kp-blue: #6aa9ff;
+	--kp-blue-dark: #2b7fe0;
+	--kp-blue-soft: #132841;
+	--kp-blue-ring: #24476f;
+	--kp-green: #56d295;
+	--kp-green-soft: #12301f;
+	--kp-amber: #f0c674;
+	--kp-amber-soft: #2e2511;
+	--kp-red: #ff8a80;
+	--kp-red-soft: #36191a;
+	--kp-soft: #151d29;
+	--kp-soft-2: #0e151f;
+	--kp-surface: #0a0f16;
+	--kp-line: #253041;
+	--kp-line-2: #1c2533;
+	--kp-line-3: #3a475b;
+	--kp-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px -6px rgba(0, 0, 0, 0.5);
+
+
+	--sl-color-gray-1: #dfe5ee;
+	--sl-color-text-invert: #0a0f16;
+	--sl-color-bg-nav: rgba(10, 15, 22, 0.86);
+	--sl-color-bg-accent: var(--kp-blue-dark);
+	--sl-color-backdrop-overlay: rgba(0, 0, 0, 0.6);
+}
+
+html {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Header (white bar, like the panel's top bar) ---------- */
+header.header {
+	background-color: var(--sl-color-bg-nav);
+	backdrop-filter: saturate(1.4) blur(8px);
+	border-bottom: 1px solid var(--kp-line);
+}
+
+site-search button[data-open-modal] {
+	height: 2.5rem;
+	border: 1px solid var(--kp-line);
+	border-radius: 8px;
+	background-color: var(--kp-surface);
+	color: var(--kp-muted-2);
+	font-size: 0.9375rem;
+	padding-inline: 0.75rem 0.5rem;
+	box-shadow: none;
+}
+site-search button[data-open-modal]:hover {
+	border-color: var(--kp-line-3);
+	color: var(--kp-text);
+}
+site-search button[data-open-modal] kbd {
+	background-color: var(--kp-soft);
+	border: 1px solid var(--kp-line);
+	border-radius: 6px;
+	font-family: var(--__sl-font);
+	font-size: 0.75rem;
+	color: var(--kp-muted-2);
+	padding-inline: 0.375rem;
+}
+site-search button[data-open-modal] kbd kbd {
+	background: none;
+	border: 0;
+	padding: 0;
+}
+@media (max-width: 49.99rem) {
+	site-search button[data-open-modal] {
+		border: 0;
+		background: transparent;
+		width: 2.5rem;
+		padding: 0;
+		justify-content: center;
+		color: var(--kp-ink);
+	}
+	site-search button[data-open-modal] > svg {
+		font-size: 1.25rem;
+	}
+}
+
+starlight-theme-select label {
+	color: var(--kp-muted);
+}
+
+/* Phones: keep the light/dark button in the header (the other header links live in the menu) */
+@media (max-width: 49.99rem) {
+	header.header .right-group {
+		display: flex !important;
+		align-items: center;
+	}
+	header.header .right-group .social-icons {
+		display: none;
+	}
+}
+
+/* Phone menu button */
+starlight-menu-button button {
+	background-color: var(--kp-surface);
+	color: var(--kp-ink);
+	border: 1px solid var(--kp-line);
+	box-shadow: none;
+}
+
+/* ---------- Side menu: a plain, light docs menu ---------- */
+.sidebar-pane {
+	background-color: var(--kp-soft-2);
+	border-inline-end: 1px solid var(--kp-line);
+}
+.sidebar-content {
+	padding-top: 1.25rem;
+}
+.sidebar-content summary .group-label .large {
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--kp-ink);
+}
+.sidebar-content summary .caret {
+	color: var(--kp-muted-2);
+}
+.sidebar-content ul ul {
+	border-inline-start: 0;
+	margin-inline-start: 0;
+}
+.sidebar-content ul ul li {
+	border-inline-start: 0;
+	padding-inline-start: 0;
+}
+.sidebar-content a {
+	font-size: 0.9375rem;
+	color: var(--kp-muted);
+	border-radius: 6px;
+	padding: 0.3125rem 0.75rem;
+}
+.sidebar-content a:hover,
+.sidebar-content a:focus-visible {
+	color: var(--kp-ink);
+	background-color: var(--kp-soft);
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+	color: var(--kp-blue);
+	background-color: var(--kp-blue-soft);
+	font-weight: 600;
+}
+.sidebar-content a[aria-current='page'] span {
+	color: inherit;
+}
+
+/* ---------- Right-hand "On this page" ---------- */
+.right-sidebar {
+	border-inline-start: 1px solid var(--kp-line);
+}
+.right-sidebar-panel h2 {
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--kp-muted-2);
+}
+starlight-toc a {
+	color: var(--kp-muted);
+	font-size: 0.875rem;
+}
+starlight-toc a:hover {
+	color: var(--kp-ink);
+}
+starlight-toc a[aria-current='true'],
+starlight-toc a[aria-current='true']:hover,
+starlight-toc a[aria-current='true']:focus {
+	color: var(--kp-blue);
+	font-weight: 600;
+}
+
+/* Phone "On this page" bar */
+mobile-starlight-toc nav {
+	background-color: var(--kp-surface);
+	border-top-color: var(--kp-line);
+}
+mobile-starlight-toc summary {
+	border-bottom-color: var(--kp-line);
+}
+mobile-starlight-toc .toggle {
+	border: 1px solid var(--kp-line);
+	border-radius: 8px;
+	background-color: var(--kp-surface);
+	color: var(--kp-text);
+}
+mobile-starlight-toc details[open] .toggle {
+	border-color: var(--kp-blue);
+	color: var(--kp-blue);
+}
+mobile-starlight-toc .dropdown {
+	border: 1px solid var(--kp-line);
+	border-radius: 10px;
+	background-color: var(--kp-surface);
+	box-shadow: var(--kp-shadow);
+}
+
+/* ---------- Page title and text ---------- */
+.content-panel + .content-panel {
+	border-top-color: var(--kp-line);
+}
+h1#_top {
+	font-size: clamp(2rem, 3.2vw, 2.5rem);
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	line-height: 1.15;
+	color: var(--kp-ink);
+}
+main {
+	color: var(--kp-text);
+}
+.sl-markdown-content {
+	font-size: 1rem;
+	line-height: 1.7;
+}
+.sl-markdown-content :is(h2, h3, h4, h5):not(:where(.not-content *)) {
+	color: var(--kp-ink);
+	font-weight: 650;
+}
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	font-size: 1.5rem;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+}
+/* The rule under a section heading spans the whole text column */
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:where(.kp-card *)) {
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--kp-line);
+}
+.sl-markdown-content h3:not(:where(.not-content *)) {
+	font-size: 1.1875rem;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+}
+.sl-markdown-content h4:not(:where(.not-content *)) {
+	font-size: 1rem;
+}
+.sl-markdown-content strong {
+	color: var(--kp-ink);
+	font-weight: 650;
+}
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--kp-blue);
+	text-decoration-color: color-mix(in srgb, var(--kp-blue) 35%, transparent);
+	text-underline-offset: 3px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	color: var(--kp-blue-dark);
+	text-decoration-color: currentColor;
+}
+/* Nothing in a page may push it wider than the screen: long words, paths and
+   web addresses wrap, and plain <pre> blocks scroll inside themselves. */
+.sl-markdown-content {
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+	overflow-wrap: anywhere;
+}
+.sl-markdown-content pre:not(:where(.expressive-code *)) {
+	max-width: 100%;
+	overflow-x: auto;
+}
+.sl-markdown-content code:not(:where(.not-content *)) {
+	font-size: 0.85em;
+	background-color: var(--kp-soft);
+	border: 1px solid var(--kp-line);
+	border-radius: 5px;
+	color: var(--kp-ink);
+	padding: 0.1rem 0.35rem;
+}
+.sl-markdown-content hr {
+	border-color: var(--kp-line);
+}
+.sl-markdown-content blockquote {
+	border-inline-start: 3px solid var(--kp-line-3);
+	color: var(--kp-muted);
+}
+.sl-markdown-content img {
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--kp-line);
+	border-radius: 10px;
+}
+
+/* Task-list ticks in the roadmap */
+.sl-markdown-content input[type='checkbox'] {
+	accent-color: var(--kp-green);
+}
+
+/* ---------- Tables (like the panel's: small uppercase headings, thin rows) ---------- */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	display: block;
+	overflow-x: auto;
+	width: fit-content;
+	max-width: 100%;
+	border: 1px solid var(--kp-line);
+	border-radius: 10px;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	border: 0;
+	border-bottom: 1px solid var(--kp-line);
+	padding: 0.625rem 1rem;
+	vertical-align: top;
+}
+.sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+	border-bottom: 0;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+	background-color: var(--kp-soft-2);
+	color: var(--kp-muted-2);
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	text-align: start;
+	white-space: nowrap;
+}
+
+/* ---------- Collapsible blocks ---------- */
+.sl-markdown-content details:not(:where(.not-content *)) {
+	background-color: var(--kp-surface);
+	border: 1px solid var(--kp-line);
+	border-radius: 10px;
+	padding: 0.75rem 1.125rem;
+}
+.sl-markdown-content details:not(:where(.not-content *)) > summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--kp-ink);
+}
+.sl-markdown-content details[open]:not(:where(.not-content *)) > summary {
+	margin-bottom: 0.75rem;
+}
+
+/* ---------- Notes, tips, warnings (flat, tinted, like the panel's alerts) ---------- */
+.starlight-aside {
+	border: 1px solid var(--__kp-aside-line);
+	border-inline-start: 4px solid var(--__kp-aside);
+	border-radius: 10px;
+	background-color: var(--__kp-aside-bg);
+	padding: 0.875rem 1.125rem;
+	color: var(--kp-text);
+}
+.starlight-aside--note {
+	--__kp-aside: var(--kp-blue);
+	--__kp-aside-bg: var(--kp-blue-soft);
+	--__kp-aside-line: var(--kp-blue-ring);
+	--sl-color-asides-text-accent: var(--kp-blue-dark);
+}
+.starlight-aside--tip {
+	--__kp-aside: var(--kp-green);
+	--__kp-aside-bg: var(--kp-green-soft);
+	--__kp-aside-line: color-mix(in srgb, var(--kp-green) 30%, transparent);
+	--sl-color-asides-text-accent: var(--kp-green);
+}
+.starlight-aside--caution {
+	--__kp-aside: var(--kp-amber);
+	--__kp-aside-bg: var(--kp-amber-soft);
+	--__kp-aside-line: color-mix(in srgb, var(--kp-amber) 30%, transparent);
+	--sl-color-asides-text-accent: var(--kp-amber);
+}
+.starlight-aside--danger {
+	--__kp-aside: var(--kp-red);
+	--__kp-aside-bg: var(--kp-red-soft);
+	--__kp-aside-line: color-mix(in srgb, var(--kp-red) 30%, transparent);
+	--sl-color-asides-text-accent: var(--kp-red);
+}
+[data-theme='dark'] .starlight-aside--note {
+	--sl-color-asides-text-accent: var(--kp-blue);
+}
+.starlight-aside__title {
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+.starlight-aside__icon {
+	color: var(--__kp-aside);
+}
+.starlight-aside__content {
+	font-size: 0.9375rem;
+	line-height: 1.65;
+}
+.starlight-aside__content code:not(:where(.not-content *)) {
+	background-color: color-mix(in srgb, var(--kp-surface) 70%, transparent);
+}
+
+/* ---------- Code blocks ---------- */
+.expressive-code pre,
+.expressive-code code,
+.sl-markdown-content code {
+	font-variant-ligatures: none;
+}
+
+/* ---------- Buttons (panel style: solid blue, outlined secondary) ---------- */
+.sl-link-button {
+	border-radius: 8px;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+	padding: 0.625rem 1.125rem;
+}
+.sl-link-button.primary {
+	background-color: var(--kp-blue-dark);
+	border-color: var(--kp-blue-dark);
+	color: #fff;
+}
+.sl-link-button.primary:hover {
+	background-color: var(--kp-blue);
+	border-color: var(--kp-blue);
+	color: #fff;
+}
+.sl-link-button.secondary {
+	background-color: var(--kp-surface);
+	border: 1px solid var(--kp-line-3);
+	color: var(--kp-ink);
+}
+.sl-link-button.secondary:hover {
+	border-color: var(--kp-blue);
+	color: var(--kp-blue);
+}
+.sl-markdown-content .kp-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+.sl-markdown-content .kp-actions > * {
+	margin: 0 !important;
+}
+
+/* ---------- Home page: welcome header ---------- */
+.hero {
+	padding-block: 3rem 2.5rem;
+}
+.hero h1#_top {
+	font-size: clamp(2.75rem, 6vw, 4rem);
+	font-weight: 750;
+	letter-spacing: -0.035em;
+	line-height: 1.05;
+	color: var(--kp-blue);
+}
+.hero .tagline {
+	font-size: clamp(1.125rem, 2vw, 1.375rem);
+	line-height: 1.5;
+	color: var(--kp-muted);
+	max-width: 36rem;
+}
+.hero .sl-flex.actions {
+	gap: 0.75rem;
+}
+
+/* ---------- Home page: feature cards ---------- */
+.sl-markdown-content .kp-lead {
+	font-size: 1.1875rem;
+	line-height: 1.6;
+	color: var(--kp-muted);
+	max-width: 40rem;
+}
+.sl-markdown-content .kp-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: 1rem;
+	margin-top: 2rem;
+}
+.sl-markdown-content .kp-card {
+	display: flex;
+	flex-direction: column;
+	margin: 0 !important;
+	padding: 1.25rem 1.25rem 1.125rem;
+	background-color: var(--kp-surface);
+	border: 1px solid var(--kp-line);
+	border-radius: 12px;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sl-markdown-content .kp-card:hover {
+	border-color: var(--kp-line-3);
+	box-shadow: var(--kp-shadow);
+}
+.sl-markdown-content .kp-card > * {
+	margin: 0 !important;
+}
+.sl-markdown-content .kp-card > .sl-heading-wrapper {
+	margin-bottom: 0.5rem !important;
+	padding: 0 !important;
+	font-size: 1.0625rem !important;
+	line-height: 1.35;
+	--sl-anchor-icon-space: 0px;
+}
+.sl-markdown-content .kp-card .sl-heading-wrapper > h2 {
+	margin: 0 !important;
+}
+.sl-markdown-content .kp-card h2:not(:where(.not-content *)) {
+	font-size: 1.0625rem;
+	line-height: 1.35;
+	letter-spacing: 0;
+	border: 0;
+	padding: 0;
+	margin: 0 0 0.5rem;
+}
+.sl-markdown-content .kp-card p {
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: var(--kp-muted);
+}
+/* The "Read more →" line sits at the bottom of each card */
+.sl-markdown-content .kp-card p:last-child:not(:first-of-type):has(> a:only-child) {
+	margin-top: auto;
+	padding-top: 0.875rem;
+}
+.sl-markdown-content .kp-card a {
+	font-weight: 600;
+	text-decoration: none;
+}
+.sl-markdown-content .kp-card .sl-anchor-link {
+	display: none;
+}
+.sl-markdown-content .kp-updated {
+	margin-top: 2.5rem;
+	text-align: center;
+	font-size: 0.8125rem;
+	color: var(--kp-muted-2);
+}
+
+/* ---------- Bottom of page: edit link, date, previous / next ---------- */
+.meta {
+	color: var(--kp-muted-2);
+	font-size: 0.875rem;
+}
+.pagination-links a {
+	border: 1px solid var(--kp-line);
+	border-radius: 10px;
+	box-shadow: none;
+	color: var(--kp-muted-2);
+	font-size: 0.8125rem;
+}
+.pagination-links a:hover {
+	border-color: var(--kp-blue);
+}
+.pagination-links .link-title {
+	color: var(--kp-ink);
+	font-size: 1rem;
+	font-weight: 600;
+}
+.pagination-links a:hover .link-title {
+	color: var(--kp-blue);
+}
+
+/* ======================================================================
+ * Polish from the KiwiPanel website (nat.hoithao.net, same web kit):
+ * pill buttons with a soft blue glow, two-tone hero heading, rounder
+ * cards drawn with an inset ring, dark terminal-style code boxes.
+ * ==================================================================== */
+
+/* Pill buttons */
+.sl-link-button {
+	border-radius: 999px;
+	padding: 0.625rem 1.25rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	border: 0;
+	transition: background-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+.sl-link-button.primary {
+	background-color: var(--kp-blue-dark);
+	color: #fff;
+	box-shadow: 0 8px 20px -8px rgba(11, 107, 203, 0.6);
+}
+:root[data-theme='light'] .sl-link-button.primary,
+:root:not([data-theme]) .sl-link-button.primary {
+	background-color: #0b6bcb;
+}
+.sl-link-button.primary:hover {
+	background-color: #0958a8;
+	color: #fff;
+	box-shadow: 0 10px 24px -8px rgba(11, 107, 203, 0.7);
+}
+.sl-link-button.secondary {
+	background-color: var(--kp-surface);
+	color: var(--kp-ink);
+	box-shadow: inset 0 0 0 1px var(--kp-line);
+}
+.sl-link-button.secondary:hover {
+	color: var(--kp-blue);
+	box-shadow: inset 0 0 0 1px var(--kp-line-3);
+}
+
+/* Home: two-tone heading (ink name, softer grey tagline) on a faint blue wash */
+.hero {
+	position: relative;
+	padding-block: 3.5rem 3rem;
+}
+.hero::before {
+	content: '';
+	position: absolute;
+	inset: -2rem 0 0 25%;
+	background: radial-gradient(40% 55% at 60% 15%, color-mix(in srgb, var(--kp-blue) 10%, transparent), transparent 70%);
+	pointer-events: none;
+	z-index: -1;
+}
+.hero h1#_top {
+	color: var(--kp-ink);
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	line-height: 1;
+}
+.hero .tagline {
+	font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+	font-weight: 400;
+	line-height: 1.35;
+	letter-spacing: -0.015em;
+	color: var(--kp-muted);
+	max-width: 34rem;
+}
+
+/* Cards: rounder, drawn with an inset ring, soft lift on hover */
+.sl-markdown-content .kp-card {
+	border: 0;
+	border-radius: 16px;
+	box-shadow: inset 0 0 0 1px var(--kp-line);
+	padding: 1.5rem 1.5rem 1.375rem;
+}
+.sl-markdown-content .kp-card:hover {
+	box-shadow: inset 0 0 0 1px var(--kp-line), 0 1px 2px rgba(22, 21, 18, 0.04), 0 6px 20px -6px rgba(22, 21, 18, 0.1);
+}
+.sl-markdown-content .kp-card h2:not(:where(.not-content *)) {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+/* Notes, tables and collapsible blocks share the rounder shape */
+.starlight-aside {
+	border-radius: 14px;
+}
+.sl-markdown-content table:not(:where(.not-content *)),
+.sl-markdown-content details:not(:where(.not-content *)) {
+	border-radius: 14px;
+}
+
+/* Headings: tighter, like the site */
+h1#_top {
+	font-weight: 600;
+	letter-spacing: -0.035em;
+}
+.sl-markdown-content :is(h2, h3):not(:where(.not-content *)) {
+	font-weight: 600;
+}
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	letter-spacing: -0.025em;
+}
+
+/* Small labels in mono, like the site's tags */
+.release-bar .badge,
+.right-sidebar-panel h2 {
+	font-family: var(--__sl-font-mono);
+}
+
+/* Terminal-style code boxes: window dots in red, yellow and green */
+.expressive-code .frame.is-terminal .header::before {
+	opacity: 1;
+	width: 2.75rem;
+	height: 0.625rem;
+	-webkit-mask-image: none;
+	mask-image: none;
+	background-color: transparent;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ff5f57'/%3E%3Ccircle cx='22' cy='5' r='5' fill='%23febc2e'/%3E%3Ccircle cx='39' cy='5' r='5' fill='%2328c840'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+.expressive-code .frame {
+	box-shadow: 0 1px 1px rgba(2, 10, 30, 0.06), 0 10px 24px -14px rgba(2, 10, 30, 0.35);
+	border-radius: 16px;
+}
+
+/* ---------- Introduction: comparison with other free panels ---------- */
+/* Seven columns of sentences: give each column room and let the table scroll sideways. */
+.sl-markdown-content .kp-compare table:not(:where(.not-content *)) td {
+	min-width: 13rem;
+}
+.sl-markdown-content .kp-compare table:not(:where(.not-content *)) td:first-child {
+	min-width: 0;
+	white-space: nowrap;
+}
+/* KiwiPanel's column stands out, as on the demo site */
+.sl-markdown-content .kp-compare table:not(:where(.not-content *)) :is(th, td):nth-child(2) {
+	background-color: color-mix(in srgb, var(--kp-blue) 6%, transparent);
+}
+.sl-markdown-content .kp-compare table:not(:where(.not-content *)) th:nth-child(2) {
+	color: var(--kp-blue);
+}

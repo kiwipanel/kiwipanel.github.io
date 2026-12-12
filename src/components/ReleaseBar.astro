@@ -1,0 +1,50 @@
+---
+/* Notice strip shown at the top of every page (replaces Starlight's Banner slot). */
+---
+
+<nav class="release-bar" aria-label="Release" data-pagefind-ignore>
+	<span class="badge">Pre-alpha</span>
+	<span class="text">KiwiPanel is not ready for production servers yet.</span>
+	<a href="/roadmap/">See the roadmap →</a>
+</nav>
+
+<style>
+	.release-bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 6px 10px;
+		padding: 8px 16px;
+		background-color: var(--kp-blue-soft);
+		border-bottom: 1px solid var(--kp-blue-ring);
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--kp-text);
+		text-align: center;
+	}
+	.badge {
+		font-size: 0.6875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--kp-blue-dark);
+		background-color: var(--kp-surface);
+		border: 1px solid var(--kp-blue-ring);
+		border-radius: 999px;
+		padding: 2px 8px;
+	}
+	a {
+		color: var(--kp-blue-dark);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	:global([data-theme='dark']) .badge,
+	:global([data-theme='dark']) a {
+		color: var(--kp-blue);
+	}
+</style>

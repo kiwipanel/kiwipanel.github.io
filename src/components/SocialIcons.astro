@@ -1,0 +1,42 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import config from 'virtual:starlight/user-config';
+
+const links = config.social ?? [];
+---
+
+<a class="nav-link" href="/">Home</a>
+<a class="nav-link" href="/introduction/install/">Install</a>
+{
+	links.map(({ label, href, icon }) => (
+		<a href={href} rel="me" class="social sl-flex" aria-label={label} title={label}>
+			<Icon name={icon} />
+		</a>
+	))
+}
+
+<style>
+	.nav-link {
+		display: flex;
+		align-items: center;
+		height: 2rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	.nav-link + .nav-link {
+		margin-inline-start: 0.25rem;
+	}
+	.nav-link:hover {
+		color: var(--sl-color-white);
+	}
+	.social {
+		color: var(--sl-color-text-accent);
+		padding: 0.5em;
+		margin: -0.5em;
+	}
+	.social:hover {
+		opacity: 0.66;
+	}
+</style>

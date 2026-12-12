@@ -1,0 +1,57 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { Icon } from '@astrojs/starlight/components';
+import CodeGroupTabs from './CodeGroupTabs.astro';
+---
+
+<CodeGroupTabs />
+
+<Default />
+<footer class="site-footer" data-pagefind-ignore>
+	<p>Copyright © 2026 Kiwipanel. By Vuong and contributors.</p>
+	<div class="links">
+		<a href="https://github.com/kiwipanel/install"><Icon name="github" size="1rem" />Source code</a>
+		<span aria-hidden="true">·</span>
+		<a href="https://github.com/kiwipanel/kiwipanel.github.io">Docs on GitHub</a>
+	</div>
+</footer>
+
+<script>
+	// The phone "On this page" bar names the current section from the start
+	// ("Overview" at the top), before any scrolling updates it.
+	document.querySelectorAll('mobile-starlight-toc').forEach((toc) => {
+		const current = toc.querySelector('.display-current');
+		const first = toc.querySelector('.dropdown a');
+		if (current && first && !current.textContent?.trim()) current.textContent = first.textContent?.trim() ?? '';
+	});
+</script>
+
+<style>
+	.site-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 20px;
+		margin-top: 3rem !important;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--kp-line);
+		font-size: 0.875rem;
+		color: var(--kp-muted-2);
+	}
+	.links {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--kp-muted);
+		text-decoration: none;
+	}
+	.links a:hover {
+		color: var(--kp-blue);
+	}
+</style>

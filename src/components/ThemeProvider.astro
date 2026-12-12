@@ -1,0 +1,11 @@
+{/* Light is the default theme, like the KiwiPanel panel; a saved choice ("light", "dark" or "auto") overrides it. */}
+<script is:inline>
+	(() => {
+		const stored = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		let theme = stored || 'light';
+		if (theme === 'auto') {
+			theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		}
+		document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+	})();
+</script>

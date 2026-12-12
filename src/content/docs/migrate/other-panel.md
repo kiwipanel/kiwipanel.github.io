@@ -1,0 +1,136 @@
+---
+title: "From Another Panel"
+description: "Import websites from aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, Virtualmin, WPTangToc OLS or a hand-built nginx or Apache server, checked against the old site before they open."
+lastUpdated: 2026-12-12
+---
+
+**Migrate › From another panel** brings websites from a server that does not run KiwiPanel: one website, or several one after another. This server connects to the old server over SSH, exports each website there, brings it back, imports it as a new website of a client you choose, compares it with what the old server answered, and opens it. Each website gets a report of what is left for you to do.
+
+Nothing on this server is changed, and nothing on the old server is changed except a temporary folder that is removed at the end. The old website keeps running until you point DNS here.
+
+From another KiwiPanel server, use [Import a website](/migrate/import-website/) or [Move a server here](/migrate/move-server-here/) instead.
+
+## Which servers it reads
+
+| Old server | Notes |
+|---|---|
+| aaPanel | Give its database login when asked. |
+| CloudPanel | Reverse-proxy, Node.js and Python sites are listed but not ticked. |
+| CyberPanel | |
+| FastPanel | |
+| HestiaCP | |
+| Virtualmin | Apache or nginx, sub-servers and alias servers. A disabled server is listed but not ticked. |
+| WPTangToc OLS | |
+| nginx or Apache set up by hand | Websites are found from the web server's configuration. A website it misses can be given by hand. |
+
+The old server must be Linux on x86_64 or aarch64. cPanel, Plesk and DirectAdmin are not read yet (see the [roadmap](/roadmap/)).
+
+## Quick start
+
+1. Open **Migrate › From another panel**.
+2. Fill in the old server's address, **Port** (22) and **User** (root is simplest).
+3. Under **Sign in with**, choose **This server's key** (run the command shown once on the old server, as that user) or **A password**.
+4. If the old server's MySQL root needs a password (aaPanel, or MySQL set up by hand), tick **The old server's database needs a login** and give it.
+5. Press **Check its host key**. On the old server, compare it with `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, tick **This is the old server's key**, then **Connect**.
+6. The old server's websites are listed, ticked. Untick what should not come, and choose the **Client here** for each (or one for every website).
+7. Type the number of websites and press **Import the websites**.
+8. When each website is **Imported**, open its **Report** and do its next steps. Then point DNS here.
+
+## Signing in to the old server
+
+- **This server's key**: the command adds this server's key to `~/.ssh/authorized_keys` on a line of its own. Remove that line after the move.
+- **A password**: held in this server's memory for this connection only, never stored. For a user other than root it is also given to `sudo`. Many servers refuse a password for root: use the key then. Change the password after the move.
+- A user other than root needs `sudo`.
+- The host key is checked before anything is sent. A login that fails a few times may get this server banned by the old server's fail2ban: unban it there.
+
+## What happens to each website
+
+One website at a time:
+
+1. **Exported** on the old server, by KiwiPanel's exporter, copied into a root-only folder there. The export is encrypted to a key only this server holds, and sent in pieces, so the old server needs little free space.
+2. **Brought** here and checked.
+3. **Reviewed**: a website KiwiPanel cannot import (below) is skipped, with the reason.
+4. **Imported**: the website is made with the usual rules for a new website (the client's plan needs room), closed behind KiwiPanel's own password, and its files and databases are put in.
+5. **Checked**: the pages the old server answered during the export are asked again here and compared.
+6. **Opened**, unless a private file or folder (a `.env`, a backup of `wp-config.php`, an SQL dump) can be read from the web. Then it stays **Kept closed** until you fix it and press **Check again**.
+
+A website that fails or is refused is skipped, and the rest go on. While a batch runs, no move or other import starts, and a KiwiPanel update waits.
+
+- **Stop after this website** lets the current website finish and starts no other.
+- **Start the rest** connects again and goes on, after a stop or a panel restart.
+- **Try the failed ones again** imports again the websites that failed and left nothing here.
+- When the old server's database server stops answering, or the connection is lost for long, the batch pauses with the website waiting, instead of failing it.
+
+## What comes over
+
+- The website's **document folder**. Files and folders beside it (an app's code outside `public_html`, a `.env` in the home folder) stay on the old server: the report names them, and you copy them beside `public_html` yourself.
+- Its **databases**, each with a **new name and password** here. WordPress's `wp-config.php` is rewritten for them; another application's configuration (`.env` or similar) is yours to change.
+- Its other domain names, its PHP version where it is installed here (else the closest), and its **rewrite rules** in `.htaccess`. A WordPress website gets WordPress's own rewrite rules.
+- **Dot files and folders** (`.env`, `.git`, `.svn`, `.hg`, `.ht…`) are refused on the website from the moment it is made.
+- Folders the old server protected with a password stay closed (403) here: set their users again on the website's password protection page.
+
+It never brings mail, mailboxes, the DNS zone, the old web server's own settings (kept as text in the report, never applied), a proxy website's backend program, cron jobs, or a certificate. Issue the certificate on the website's **SSL** tab once the domain points here; Force HTTPS stays off until then.
+
+The old server's cron jobs are listed: those of no website on this page, and each website's own on its **Cron jobs** tab, under **Jobs on the old server**, with **Add as a job** (cron jobs come with v0.9.52). Turn each off on the old server once the domain points here, or it runs twice.
+
+## Websites that cannot come
+
+The review refuses, and nothing is made, when:
+
+- the website is served from a folder inside its own folder with the rest of its code beside it;
+- it holds more files and folders than a backup can hold;
+- the client's plan has no room for the website or its databases;
+- it is a proxy to an address with a path, or a proxy behind a password;
+- the old server protects a folder whose name KiwiPanel cannot protect.
+
+PostgreSQL databases are named in the report, never brought.
+
+## The report
+
+Each imported website is listed under **Imported from other panels**, marked **Open** or **Kept closed**, and judged **Matches the old server**, **Small differences** or **Needs your attention**. Its **Report** gives:
+
+- **Next steps**, in order. The usual ones: fix a private file that can be read; give the application its new database login (a page that answers 500 often means it still names the old one); change WordPress's address when it names another one (the WordPress page offers **Change the address**); copy what sat beside the document folder; add the old web server's redirects and proxies again on the **Rewrite rules** and **Reverse proxy** pages; install missing PHP extensions (see [PHP Version Management](/features/phpmanage/)).
+- **DNS**: each record the domain needs here, with what to change, add, remove or keep.
+- **What matched the old server**, and **For your information**.
+
+The check cannot prove mail, DNS, cron jobs running, logged-in pages, forms and payments, outgoing calls, or anything that needs the domain to point here. Try those yourself.
+
+**Check again** runs the check again after you fixed something; a kept-closed website opens once it passes. **Discard** removes a kept-closed website with its files and databases.
+
+## When this server cannot connect
+
+Open **Can't connect from here? Run the exporter there yourself and bring its bundle** (for example, when the old server's SSH lets in only your own address):
+
+1. **Make a key for this import**. Only this server can open a bundle made for it, for 7 days, and the key is removed when its import ends.
+2. On the old server, as root, with `kiwipanel-export` copied there, run the commands shown (`./kiwipanel-export list`, then `./kiwipanel-export export <domain> --to <key> --out /root`).
+3. Upload the `.kpbundle` file (up to 50 GB), or copy it as root into the folder shown (`/var/lib/kiwipanel/backups/.import/drop`), for example with `scp`, and press **Look again**.
+4. Check the review, type the domain and press **Import**.
+
+A website the old server does not list can be given by hand under **A website it does not list: give it by hand**: its domain, document root, other names, the user its PHP runs as, and its databases.
+
+## A compromised old server
+
+An import from another panel never carries a database password or a certificate, so ticking **The old server may have been compromised** changes nothing it does. The website's files still come from the old server: check them before you rely on them.
+
+## Who can do this
+
+Only the root administrator.
+
+## Troubleshooting
+
+| You see | What to do |
+|---|---|
+| The connection is refused or times out | Check the address and port, the old server's firewall, and its fail2ban (unban this server there). |
+| "only Linux servers can be exported", or "built for x86_64 and aarch64 only" | Use the manual export on a supported machine, or move the website by hand. |
+| A password login fails for root | Many servers refuse it. Use **This server's key**. |
+| The batch pauses: "the database server went away" or "did not answer" | Start the old server's database server, or give its login when connecting again, then **Start the rest**. |
+| A website is **Kept closed** | Open its **Report**, fix the first step, then **Check again**. |
+| A page answers 500 here | The application's configuration still names the old database login: give it the new one (the report shows it). |
+| A website was skipped: "a website for … already exists here" | A website here already has that domain. It is never touched. If it is in **Recently deleted**, restore it there or delete it permanently there first. |
+| A website the old server does not list | Give it by hand (see above). |
+| The bundle is refused after 7 days | Its key has expired: make a new key and export again. |
+
+## Related
+
+- [Migrate](/migrate/)
+- [Import a website](/migrate/import-website/)

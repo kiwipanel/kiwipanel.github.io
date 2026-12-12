@@ -1,0 +1,103 @@
+---
+/*
+ * Turns each <div class="code-group"> (VitePress "::: code-group") into tabs:
+ * one tab per code block, named after the block's title; only the chosen block shows.
+ * Without JavaScript the blocks simply stay stacked with their titles.
+ */
+---
+
+<script>
+	document.querySelectorAll<HTMLElement>('.code-group').forEach((group, g) => {
+		const blocks = Array.from(group.querySelectorAll<HTMLElement>(':scope > .expressive-code'));
+		if (blocks.length < 2) return;
+
+		const list = document.createElement('div');
+		list.className = 'code-group-tabs';
+		list.setAttribute('role', 'tablist');
+
+		const tabs = blocks.map((block, i) => {
+			const title = block.querySelector('.title')?.textContent?.trim() || `Tab ${i + 1}`;
+			const tab = document.createElement('button');
+			tab.type = 'button';
+			tab.textContent = title;
+			tab.id = `code-group-${g}-tab-${i}`;
+			tab.setAttribute('role', 'tab');
+			block.id = `code-group-${g}-panel-${i}`;
+			block.setAttribute('role', 'tabpanel');
+			block.setAttribute('aria-labelledby', tab.id);
+			tab.setAttribute('aria-controls', block.id);
+			list.append(tab);
+			return tab;
+		});
+
+		const select = (index: number, focus = false) => {
+			tabs.forEach((tab, i) => {
+				const on = i === index;
+				tab.setAttribute('aria-selected', String(on));
+				tab.tabIndex = on ? 0 : -1;
+				blocks[i].hidden = !on;
+			});
+			if (focus) tabs[index].focus();
+		};
+
+		tabs.forEach((tab, i) => {
+			tab.addEventListener('click', () => select(i));
+			tab.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+				if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+			});
+		});
+
+		group.classList.add('is-tabbed');
+		group.prepend(list);
+		select(0);
+	});
+</script>
+
+<style is:global>
+	.code-group.is-tabbed .code-group-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		padding: 0 0.5rem;
+		border: 1px solid #24324a;
+		border-bottom: 0;
+		border-radius: 16px 16px 0 0;
+		background-color: #131c2e;
+	}
+	.code-group-tabs button {
+		margin: 0;
+		padding: 0.625rem 0.75rem 0.5rem;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: none;
+		color: #7d8aa0;
+		font: 500 0.75rem/1.2 var(--__sl-font-mono);
+		cursor: pointer;
+	}
+	.code-group-tabs button:hover {
+		color: #d7e0ee;
+	}
+	.code-group-tabs button[aria-selected='true'] {
+		color: #ffffff;
+		border-bottom-color: #6aa9ff;
+	}
+	.code-group .expressive-code[hidden] {
+		display: none !important;
+	}
+	/* The tab row replaces each block's own title bar */
+	.code-group.is-tabbed .expressive-code {
+		margin-top: 0 !important;
+	}
+	.code-group.is-tabbed .expressive-code .frame.has-title .header {
+		display: none;
+	}
+	.code-group.is-tabbed .expressive-code .frame pre {
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+	}
+	.code-group.is-tabbed .expressive-code .frame {
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+	}
+</style>
