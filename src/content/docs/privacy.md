@@ -25,10 +25,14 @@ panel shows, such as google.com/device, with a short code), and you choose to al
 
 ### What KiwiPanel can reach
 
-| Google permission | What it allows | What KiwiPanel uses it for |
-|---|---|---|
-| See, edit, create and delete only the specific Google Drive files you use with this app (`drive.file`) | the files and folders KiwiPanel itself creates in your Drive, and nothing else | storing your server's backups in one folder, listing them, reading them back to check them, and deleting old ones under the retention you set |
-| Your email address (`email`) and your Google account ID (`openid`) | your email address and a number identifying your account | showing which account holds your backups, and recognising that account when you sign in again |
+KiwiPanel asks for one Google permission: **"See, edit, create and delete only the specific Google Drive files you
+use with this app"** (`drive.file`). It allows:
+
+- the files and folders KiwiPanel itself creates in your Drive, and nothing else: KiwiPanel uses them to store your
+  server's backups in one folder, list them, check them, and delete old ones under the retention you set;
+- your Drive's account information (your email address, an ID Google gives your account, and your storage use):
+  KiwiPanel uses it to show which account holds your backups, recognise that account when you sign in again, and
+  tell you when Drive is nearly full.
 
 KiwiPanel **cannot** see, open or change any other file in your Drive, your Gmail, your contacts or anything else in
 your Google account.
