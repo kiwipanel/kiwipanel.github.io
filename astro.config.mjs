@@ -139,6 +139,7 @@ export default defineConfig({
 					true,
 				),
 				group('Roadmap', [['Roadmap', 'roadmap']]),
+				group('About', [['Privacy policy', 'privacy']]),
 			],
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
 			// Fonts (Figtree, Geist Mono) and colours come from the KiwiPanel web kit, see theme.css.
