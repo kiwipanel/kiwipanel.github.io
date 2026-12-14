@@ -1,7 +1,7 @@
 ---
 title: "Off-Server Copies and Places"
-description: "Keep an encrypted copy of every backup at up to three places you own (an S3 bucket, an SFTP folder, or a Dropbox, pCloud, Koofr or Box folder), and read what the Off-server copies page says about them."
-lastUpdated: 2026-12-12
+description: "Keep an encrypted copy of every backup at up to three places you own (an S3 bucket, an SFTP folder, or a Dropbox, pCloud, Koofr, Box or Google Drive folder), and read what the Off-server copies page says about them."
+lastUpdated: 2026-12-14
 ---
 
 **Backups › Off-server copies** keeps a copy of this server's backups somewhere else, so losing the disk or the VPS does not lose the backups. Each storage you add is a **place**. Every copy is encrypted with your [backup decryption key](/backups/decryption-key/) before it leaves the server.
@@ -26,7 +26,7 @@ The cards are in three groups:
 
 - **Cloud storage (S3-compatible)**: a bucket and an access key.
 - **Your own server (SFTP)**: an SSH login.
-- **Cloud drives**: your own Dropbox, pCloud, Koofr or Box account.
+- **Cloud drives**: your own Dropbox, pCloud, Koofr, Box or Google Drive account.
 
 Each card shows its steps, a link to the provider's console and pricing, and the fields to fill in. A card marked **Not tested by KiwiPanel yet** should work; run **Test connection** and a restore test before relying on it.
 
@@ -112,6 +112,28 @@ Each uses rclone's own app, which reaches your whole account. KiwiPanel writes o
 
 No rclone needed. At Koofr, open **Preferences**, then **Passwords**, and generate an app password named KiwiPanel. Fill in the **Email** you sign in with, that **App password**, and a folder. Never use your Koofr account password. The password is sent only to Koofr itself.
 
+### Google Drive
+
+Not in a release yet: it comes once Google has verified KiwiPanel's app. A build without KiwiPanel's Google app says "Google Drive is not available in this build" on the card.
+
+No rclone and nothing to paste. KiwiPanel signs in with a short code:
+
+1. On the **Google Drive** card, click **Sign in with Google**. The card shows an address and a code.
+2. On any phone or computer, open that address and type the code exactly as shown (it is case-sensitive). Sign in to the Google account that will hold the copies and press **Allow**.
+3. Within seconds the card says **Signed in as** your address. Choose a name for KiwiPanel's folder (`KiwiPanel` by default), then **Test connection** and **Save place**.
+
+The code is valid for about 30 minutes; **Cancel** stops waiting. If you refuse on Google's page, nothing is saved.
+
+- **Only its own files.** KiwiPanel asks for one permission, `drive.file`: it sees and changes only the files it creates, never the rest of your Drive. KiwiPanel makes its folder at the first **Save place** and keeps it by its ID, so renaming or moving it in Drive later is fine. A folder you make yourself in Drive is invisible to KiwiPanel.
+- **Files you add yourself are invisible too.** A file you upload into KiwiPanel's folder at drive.google.com is never seen, copied, counted or deleted by KiwiPanel. That includes a backup you downloaded and upload again: KiwiPanel cannot see it, so put it back from Drive's trash instead when you can (a file restored from the trash, or moved back, keeps working).
+- **This server's folder** (named after the server's ID, such as `srv-k3xadm7pqz`) must stay where KiwiPanel made it. Before every copy run KiwiPanel looks for it, and uploads nothing while it is in Drive's trash, moved out of KiwiPanel's folder, or there twice (two folders of that name, of which KiwiPanel would read only one). The place's card says which, and what to do: restore it from the trash, move it back, or delete the newer of the two. KiwiPanel never makes a second folder quietly, which would leave the copies in the first one unseen.
+- **Space.** Google's free 15 GB is shared with Gmail and Google Photos. A backup larger than the free space is not uploaded and is named on the place's card. A Google Workspace account with pooled storage may not tell its free space; then nothing is refused for it.
+- **Checking without downloading.** Google Drive keeps a SHA-256 of every file. KiwiPanel compares it with the encrypted copy's own record instead of downloading the copy, and the place's card says **Proven by Google Drive's checksum (no download)**. This trusts Google's record of the bytes; bringing a copy back still downloads it and checks it in full.
+- **One Google account, every server.** Every KiwiPanel server signed in to the same Google account can see and delete every other one's copies there. Removing KiwiPanel at <https://myaccount.google.com/connections> stops all of them at once. Nothing is deleted: signing in again (on the card's **Edit**, **Sign in again**) brings back access to every backup already there. To keep servers apart, use one Google account per server.
+- **Another account.** Signing a place in to a different Google account makes it a new place; the page asks first, naming both addresses. The backups in the first account stay there.
+- **Removing the place** in KiwiPanel calls nothing at Google and deletes nothing in your Drive.
+- A Google Workspace administrator can block KiwiPanel; the card then says so.
+
 ### Test connection
 
 **Test connection** tests the form as shown, saved or not. It writes a test file with a name nothing else has, reads it back, overwrites it and deletes it, then says in plain words what to fix. The provider's own message is under its details.
@@ -135,7 +157,7 @@ Each place has its own card under **Places**:
 - A copy at a place is never overwritten. Deleting a backup on this server never deletes its copy.
 - The first copy to a new place reaches back only as many days as **First copy reaches back** says. A backup older than a place keeps copies is not copied there.
 - A backup that would take more than about 20 hours to upload at the place's speed is not started; the place's card names it. Raise the **Speed limit** on **Backups › Settings**.
-- For Dropbox, pCloud, Koofr and Box, a backup larger than the free space there is not uploaded and is named on the card.
+- For Dropbox, pCloud, Koofr, Box and Google Drive, a backup larger than the free space there is not uploaded and is named on the card.
 
 A failing place is tried again later by itself: the card shows **Next attempt**, and **Copy now** tries at once.
 
@@ -146,6 +168,7 @@ Moving to a new server? Use **Migrate › Move this server away** instead of **C
 - **After upload**: every KiwiPanel copy is downloaded and compared with its record.
 - **Every week**: the newest copy of each website, database and KiwiPanel that was not checked yet.
 - **Check now** downloads the newest copy of each again at every place, even when already checked, and compares it. Nothing is changed. Your provider may charge for the download.
+- **Google Drive** is the exception: its copies are checked by Drive's own SHA-256 of the stored file, with no download (see [Google Drive](#google-drive)).
 
 A copy that does not match is a check failure. While one stands, KiwiPanel deletes nothing at that place. "Checked" means the place still holds exactly what was uploaded; that your key opens it is proven when you bring one back.
 
@@ -175,6 +198,7 @@ Each place's badge says how that place is doing:
 - **up to date**: its last copy ran well.
 - **catching up**: its first copy is running, or backups are still waiting for it.
 - **retrying**: its last copy runs failed; the next attempt is named.
+- **copies missing**: copies KiwiPanel uploaded there are gone, and KiwiPanel did not delete them; the line names the first ones. Someone removed them at the place: if it has a trash (Google Drive, Dropbox, Box), restore them from there within 30 days. Copies KiwiPanel's own retention would have deleted soon anyway are not counted. The warning goes once the copies are back, or after 30 days.
 - **falling behind**: backups left this server in the last 7 days before reaching it. Raise the speed limit, or keep more backups on this server.
 - **failing**: it needs you. The line says why: a refused login, a copy that failed its check, a backup too large or too slow, no copy run for more than a day.
 - **paused**.
@@ -203,10 +227,17 @@ Each place's badge says how that place is doing:
 | The Dropbox sign-in no longer works | Run `rclone authorize "dropbox"` again and paste the new token. |
 | pCloud refused this sign-in | Choose the other region and test again; if both fail, sign in again with rclone. |
 | Box refused the sign-in | Run `rclone authorize "box"` again and paste the new token. Use it for this server only. |
+| Google no longer accepts this sign-in | KiwiPanel was removed at myaccount.google.com/connections, or the sign-in went unused for six months. **Edit** the place and **Sign in again** with the same Google account: the backups there come back. |
+| Your Drive has two folders named KiwiPanel | Rename or delete one at drive.google.com, or choose another folder name. |
+| This server's folder … is in Google Drive's trash | Restore it from Drive's trash; KiwiPanel then sees its copies again. To start over instead, delete it from the trash for good. |
+| This server's folder … is no longer in KiwiPanel's folder | It was moved elsewhere in your Drive. Search Drive for its name and move it back into KiwiPanel's folder. |
+| Google Drive holds 2 folders named … in KiwiPanel's folder | Keep the older one, which holds the copies made before, and delete the newer one at drive.google.com. KiwiPanel then copies again what the older one lacks. |
+| You did not allow KiwiPanel to store files in your Drive | Sign in again and tick the Drive permission on Google's page. |
 | Koofr refused this email and app password | Check the email, or make a new app password at Koofr. |
-| Your Dropbox (pCloud, Koofr, Box) is full | Free space there, or choose a larger place. |
+| Your Dropbox (pCloud, Koofr, Box, Google Drive) is full | Free space there, or choose a larger place. |
 | **+ Add a place** is greyed out | Confirm the backup decryption key first, or remove a place: 3 is the most. |
 | A place's last copy says "nothing copied: no backup decryption key is confirmed" | Confirm the key on the first card. |
+| A place's badge says **copies missing** | Copies were deleted at the place by someone else. Restore them from the provider's trash if it has one; otherwise the next backups are copied as usual. |
 | Many copies failed their check | Run **Check now**. Old copies are kept until it is resolved. |
 
 ## Related

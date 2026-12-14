@@ -16,8 +16,6 @@ Comes with the release after v0.9.51.
 4. Under **What is sent**, check the switches and the hour of the daily list, then **Save**.
 5. Optionally, set up the **Heartbeat** with an outside monitor, so you hear about it when the whole server is down.
 
-![The Notifications page: Open alerts (nothing is open), a Telegram channel marked Working with Send a test, Edit and Remove, the What is sent switches, and the Heartbeat card with its ping and failure addresses](/static/notifications.png)
-
 ## How often you hear from it
 
 - **Once when a problem starts.** A new problem waits **10 minutes** before it is sent, so a service that restarts by itself, or a server settling after a reboot, never reaches you.
@@ -37,6 +35,8 @@ When several problems are open at once, one message carries them all, the most s
 | **Webhook** | Choose the **Format**: **ntfy**, **Slack**, **Discord** or **Generic JSON**, and paste the **Address**. An optional **Header** and **Header value** are sent with each call (for a token). |
 
 Each channel has a **Name** and an **On** switch. The list shows each channel's state: **Off**, **Working**, the number of failed sends or of messages waiting, or **Stopped working** with the reason.
+
+![The Notifications page: one open alert, Fail2Ban keeps dying, not sent yet because it waits 10 minutes; under Channels a Telegram channel marked Working, with Send a test, Edit and Remove; below, the What is sent switches and the Heartbeat card](/static/notifications.png)
 
 Things to know:
 

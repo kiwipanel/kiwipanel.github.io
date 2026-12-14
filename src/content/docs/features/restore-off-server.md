@@ -1,10 +1,10 @@
 ---
 title: "Recovering Off-Server Copies"
 description: "Open, check and restore your encrypted off-server copies on any computer, with the backup key file, your login to the place, and standard tools (age, rclone, OpenSSL). What to keep, how copies are laid out, and how to bring one back while the server still runs."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-14
 ---
 
-When off-server copies are on, every website backup, database backup and KiwiPanel copy is also kept at your places: an S3-compatible bucket, an SFTP folder, or a folder in Dropbox, pCloud, Koofr or Box. Each copy is encrypted with [age](https://age-encryption.org) to your **backup decryption key** before it leaves the server.
+When off-server copies are on, every website backup, database backup and KiwiPanel copy is also kept at your places: an S3-compatible bucket, an SFTP folder, or a folder in Dropbox, pCloud, Koofr, Box or Google Drive. Each copy is encrypted with [age](https://age-encryption.org) to your **backup decryption key** before it leaves the server.
 
 This page opens those copies on **any computer**, with **nothing from the server**: no KiwiPanel, no database, no file from the server. If the server still runs, [bring the copy back from the panel](#bring-a-copy-back-while-the-server-still-runs) instead.
 
@@ -17,7 +17,7 @@ Box as a place comes with the release after v0.9.51.
 | | Where it comes from |
 |---|---|
 | **The backup key file** | The file you downloaded when the key was confirmed on **Backups › Off-server copies**, or after a key change. The installer showed the key itself at the end of the install. The server keeps only the key's public half, never the key. |
-| **Access to the place** | A new **read-only** access key for a bucket, your own login for an SFTP folder, a new sign-in for Dropbox, pCloud or Box, or a new app password for Koofr. The key file holds no login on purpose. |
+| **Access to the place** | A new **read-only** access key for a bucket, your own login for an SFTP folder, a new sign-in for Dropbox, pCloud or Box, a new app password for Koofr, or your own sign-in at drive.google.com for Google Drive. The key file holds no login on purpose. |
 | **The place's details** | The provider, endpoint, region, bucket and folder (or host, port, user and folder for SFTP). Edit the place on **Backups › Off-server copies** to see them; for SFTP the edit form also shows the host key's fingerprint. Note them beside the key file while the server runs. |
 | **The server's folder** | Each server writes into a folder of its own at the place, `srv-` followed by 10 characters. It is shown under **Details** on the off-server page (**Server**). If you no longer have it, list the place's folder in [step 4](#4-list-and-download): the folder holding `server.json`, `websites/` and `mariadb/` is it. |
 | **Tools** | `age`, `zstd`, OpenSSL 3, Python 3, and rclone (or your provider's own tool or website to download files). |
@@ -119,6 +119,8 @@ cp /path/to/kiwipanel-backup-key-xxxxxx.txt kit.txt && chmod 600 kit.txt
 **Dropbox, pCloud or Box.** Sign in on the computer you recover on: `rclone authorize "dropbox"`, `rclone authorize "pcloud"` or `rclone authorize "box"`. A browser opens; sign in and allow rclone's access. rclone then prints a token starting with `{"access_token"`. For pCloud, also note your account's region (US or EU). For Box, make a new sign-in this way: do not reuse a token another program uses.
 
 **Koofr.** Make a new app password at Koofr (**Preferences → Passwords**).
+
+**Google Drive.** No rclone and no Google app of your own: sign in at [drive.google.com](https://drive.google.com) with the account that holds the copies. Open KiwiPanel's folder (`KiwiPanel` unless you named it otherwise), then the server's folder, select what you need, each copy with its sidecar, and **Download**. Drive packs several files or a folder into a zip, and may split a large download into several zips: unzip them all into one folder, keep the folder names (`websites/8/`, `mariadb/…`), and go on at [step 5](#5-check-each-sidecar-and-copy). Steps 3 and 4 are not needed.
 
 **Without rclone.** For Dropbox, pCloud, Koofr and Box you can also download the server's folder from the provider's website, then go to step 4's table and work on the local files.
 
@@ -293,7 +295,7 @@ On the new server, install KiwiPanel, then use **Migrate**. Both pages read the 
 - **Migrate › Move a server here** brings the old server's owners, plans and websites. Only the root administrator can run it.
 - **Migrate › Import a website** brings one website, as a new website of an owner you choose.
 
-They create each website, put its files and databases back, and check the result. Nothing that already exists on the new server is changed. See [Move a server here](/migrate/move-server-here/) and [Import a website](/migrate/import-website/). While the old server still runs, a [direct move](/migrate/direct-move/) needs no place at all.
+They create each website, put its files and databases back, and check the result. For Google Drive, add a Google Drive place on the new server signed in to the **same Google account**: it sees the old server's folder, because both were made by KiwiPanel's app. Nothing that already exists on the new server is changed. See [Move a server here](/migrate/move-server-here/) and [Import a website](/migrate/import-website/). While the old server still runs, a [direct move](/migrate/direct-move/) needs no place at all.
 
 ### A website by hand
 
