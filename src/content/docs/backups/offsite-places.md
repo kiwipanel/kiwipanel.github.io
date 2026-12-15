@@ -18,6 +18,8 @@ For what is backed up in the first place, see [Backups and Restore](/features/ba
 
 Cloudflare R2 is marked **recommended**: it is free up to 10 GB and charges nothing to download, so the weekly check and a recovery cost nothing extra.
 
+![The Off-server copies page once it works: the headline Up to date at 2 places, with Copy now and Check now; under Places, a Dropbox place and a Box place, each marked up to date with its last copy, its files stored, its last check and how long it keeps copies, and the buttons Edit, Copy now and Pause](/static/offsite_copies.png)
+
 ## Add a place
 
 You can have up to 3 places, each **active** or **paused**. Active places copy one after another. Two places at different providers protect you; a third adds cost, not safety.
