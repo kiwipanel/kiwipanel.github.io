@@ -114,7 +114,7 @@ No rclone needed. At Koofr, open **Preferences**, then **Passwords**, and genera
 
 ### Google Drive
 
-Not in a release yet: it comes once Google has verified KiwiPanel's app. A build without KiwiPanel's Google app says "Google Drive is not available in this build" on the card.
+Comes with v0.9.52. Google verified KiwiPanel's app on 15 December 2026, so its sign-in page shows KiwiPanel's name and logo. A build without KiwiPanel's Google app says "Google Drive is not available in this build" on the card.
 
 No rclone and nothing to paste. KiwiPanel signs in with a short code:
 

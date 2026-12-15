@@ -29,15 +29,16 @@ KiwiPanel is still pre-alpha. The database schema can change between releases, a
 | Websites | PHP, static and reverse-proxy websites; SSL with Let's Encrypt; rewrite rules; password-protected folders; a file manager and a sandboxed terminal per website; [Recently deleted](/website/recently-deleted/) to undo a delete. See [Creating a Website](/website/create/). |
 | WordPress | One-click install, and the [WordPress Toolkit](/wordpress/toolkit/): updates with a backup first and an automatic restore, file checksum checks, a one-time login, hardening, fixing WordPress's address, and [staging copies](/wordpress/staging/) you can refresh from production. |
 | Databases | MariaDB for each website, with backups, imports, and restores that can be undone. See [Database](/website/database/) and [MariaDB](/features/mariadb/). |
-| Backups | Full or files-only website backups, differential backups, a restore page with Undo, and encrypted copies to up to 3 places at once: S3-compatible storage, SFTP, Dropbox, pCloud, Koofr or Box. See [Backups and Restore](/features/backup-restore/). |
+| Backups | Full or files-only website backups, differential backups, a restore page with Undo, and encrypted copies to up to 3 places at once: S3-compatible storage, SFTP, Google Drive, Dropbox, pCloud, Koofr or Box. See [Backups and Restore](/features/backup-restore/). |
 | Migration | Import one website or a whole KiwiPanel server, or bring websites from aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, Virtualmin, WPTangToc OLS, or nginx and Apache set up by hand. See [Migrate](/migrate/). |
 | Users | Administrators and clients, plans with limits, and disk limits per client. See [Users](/users/users/) and [Plans](/users/plans/). |
 | Server | Firewall, SSH settings and keys, Fail2ban, a health scan, service restarts after a crash, updates of KiwiPanel, OpenLiteSpeed, PHP and the system, and a [rescue token](/features/rescue-token/) for root-level changes. |
 
-Two features are on the main branch and not in a release yet:
+Three features are on the main branch and not in a release yet:
 
 - **Cron jobs** per website. Comes with v0.9.52. See [Cron jobs](/website/cron/).
 - **Alerts** by email, Telegram or webhook. Comes with the release after v0.9.51. See [Notifications](/settings/notifications/).
+- **Google Drive** as an off-server place. Comes with v0.9.52. See [Off-server places](/backups/offsite-places/#google-drive).
 
 ## Who it is for
 

@@ -30,7 +30,7 @@ A move always runs on both servers:
 
 The new server reads the copies in one of two ways:
 
-- **Through a place both servers can reach** (S3 storage, SFTP, Dropbox, pCloud, Koofr, or Box, which comes with the release after v0.9.51). This also works when the old server is switched off, sold or compromised: the new server then reads the backups the old server already sent there.
+- **Through a place both servers can reach** (S3 storage, SFTP, Dropbox, pCloud, Koofr, or Box and Google Drive, which come with v0.9.52). This also works when the old server is switched off, sold or compromised: the new server then reads the backups the old server already sent there.
 - **Directly**, with no storage account: the new server logs in to the old one over SSH, read-only. See [Direct move](/migrate/direct-move/).
 
 By default the websites keep serving on the old server while they are copied and imported, and are paused only for a short **switch** at the end. See [The switch](/migrate/move-server-away/#keep-the-websites-online-and-switch-at-the-end).

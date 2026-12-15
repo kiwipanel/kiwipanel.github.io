@@ -74,7 +74,7 @@ Every other action is on the website's own tabs, on **Backups › Restore**, or 
 
 **Backups › Off-server copies** keeps a copy of every backup somewhere else, encrypted, at places you own.
 
-- **Places**: up to 3, each active or paused: an S3-compatible bucket, an SFTP server, or a folder in Dropbox, pCloud, Koofr or Box. Box comes with the release after v0.9.51.
+- **Places**: up to 3, each active or paused: an S3-compatible bucket, an SFTP server, or a folder in Google Drive, Dropbox, pCloud, Koofr or Box. Google Drive and Box come with v0.9.52.
 - **When**: after every backup, every hour, and on **Copy now**. A copy is never overwritten. Removing a place stops copying there and deletes nothing at the place.
 - **What**: website archives and database backups (never safety copies), and KiwiPanel's own copies only while encryption is on.
 - **Proof**: copies are read back and checked. The page's headline is the same verdict as the health check `kiwipanel:offsite_copies`.

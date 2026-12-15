@@ -1,11 +1,12 @@
 ---
 title: "Privacy policy"
 description: "What KiwiPanel does with your data, including the Google Drive backup place: which Google data it can reach, what it stores, where, and how to remove its access."
-lastUpdated: 2026-12-13
+lastUpdated: 2026-12-15
 ---
 
 KiwiPanel is software you install and run on your own server. This page says what it does with your data, and what
-its optional Google Drive backup place can reach in your Google account.
+its optional Google Drive backup place can reach in your Google account. The same policy is published at
+[kiwipanel.org/privacy.html](https://kiwipanel.org/privacy.html).
 
 ## Who runs what
 
@@ -40,7 +41,7 @@ your Google account.
 ### What is stored, and where
 
 - **On your server only:** your email address, your Google account ID and the sign-in token Google issues, encrypted
-  in the panel's database. They are not sent to KiwiPanel's developers or anyone else.
+  in the panel's database, and readable only by the server's root account where the backup service uses them. They are not sent to KiwiPanel's developers or anyone else.
 - **In your Google Drive:** your backups, **encrypted on your server before they leave it**, with a key that only you
   hold. Google stores the encrypted files; neither Google nor KiwiPanel's developers can read them.
 - KiwiPanel does not use Google data for advertising, does not sell or transfer it, and does not use it for anything

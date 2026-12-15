@@ -113,7 +113,7 @@ On a website's **Settings** tab, suspend, redirects, directory listing, hotlink 
 ## Phase 4 — Backups off the server, apps and migration (mostly done)
 **Goal:** Keep data safe off the server, run WordPress well, and make moving to KiwiPanel easy.
 
-- [x] Off-server copies to up to three places (S3-compatible, SFTP, Dropbox, pCloud, Koofr, Box), age-encrypted, verified, with retention
+- [x] Off-server copies to up to three places (S3-compatible, SFTP, Dropbox, pCloud, Koofr, Box, Google Drive), age-encrypted, verified, with retention
 - [x] Box as a place, its one-use token kept renewed on the server (tried on a real account: copies, readback, a restore, a renewal across an agent restart)
 - [x] One-click WordPress install
 - [x] Website cron jobs, run as the website's user (tried on Ubuntu, Debian and AlmaLinux)
