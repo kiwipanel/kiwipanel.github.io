@@ -1,7 +1,7 @@
 ---
 title: "Off-Server Copies and Places"
 description: "Keep an encrypted copy of every backup at up to three places you own (an S3 bucket, an SFTP folder, or a Dropbox, pCloud, Koofr, Box or Google Drive folder), and read what the Off-server copies page says about them."
-lastUpdated: 2026-12-14
+lastUpdated: 2026-12-15
 ---
 
 **Backups › Off-server copies** keeps a copy of this server's backups somewhere else, so losing the disk or the VPS does not lose the backups. Each storage you add is a **place**. Every copy is encrypted with your [backup decryption key](/backups/decryption-key/) before it leaves the server.
@@ -121,6 +121,8 @@ No rclone and nothing to paste. KiwiPanel signs in with a short code:
 1. On the **Google Drive** card, click **Sign in with Google**. The card shows an address and a code.
 2. On any phone or computer, open that address and type the code exactly as shown (it is case-sensitive). Sign in to the Google account that will hold the copies and press **Allow**.
 3. Within seconds the card says **Signed in as** your address. Choose a name for KiwiPanel's folder (`KiwiPanel` by default), then **Test connection** and **Save place**.
+
+![The Google Drive card while it waits for you: the steps at Google Drive on the left; on the right the address google.com/device, the code with a Copy button, "Waiting for you to allow KiwiPanel… About 30 min left" and Cancel, then the fields Name of this place, Keep copies here (days) and This server's name](/static/google_drive_sign_in.png)
 
 The code is valid for about 30 minutes; **Cancel** stops waiting. If you refuse on Google's page, nothing is saved.
 
