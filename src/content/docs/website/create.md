@@ -1,7 +1,7 @@
 ---
 title: "Creating a Website"
 description: "Create a PHP, reverse proxy or static website in KiwiPanel, with its domain, owner, optional database and WordPress, and follow its provisioning step by step."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-17
 ---
 
 **Websites › Create Website** makes a new website: an isolated Linux user, the website's folders, the OpenLiteSpeed configuration and, if you ask, a MariaDB database and WordPress.
@@ -24,6 +24,10 @@ Every website belongs to a **client** account, which owns its files and counts i
 
 - **Administrators** choose an existing client. Each one is listed with its plan, and "no room" when the plan allows no more websites. **New Client** creates one without leaving the page: a username (3 to 32 characters: lowercase letters, numbers and underscores), an email, a plan, and a password. Leave the password blank and a strong one is generated. The new client's password is shown **once**, in that dialog: copy it before pressing **Done**.
 - **Clients** create websites for themselves; there is no owner choice. The form shows their plan's limits. When the plan has no room left, the page says so at the top.
+
+Below the owner, **Directory Structure Preview** shows where the website will live: the client's home folder, the website's Linux user (made from the start of the owner's username and the domain), the website's folder, and its document root, `public_html`. The user and the folders are created when the website is provisioned.
+
+![Step 1 of Create Website: the Owner list with a client, its plan and its websites in use, the New Client button, and the Directory Structure Preview with the client home, the Linux user, the full path and the document root](/static/create_website_owner.png)
 
 :::note[An administrator cannot own a website]
 Websites live in a client's home folder on the server, which administrator accounts do not have. Pick or create a client for each website.

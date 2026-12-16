@@ -1,7 +1,7 @@
 ---
 title: "Rescue Token"
 description: "The secret that unlocks root-level changes in the panel: what it guards, how to unlock with it, how long an unlock lasts, and how to make a new one."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-16
 ---
 
 The **rescue token** is a secret that unlocks the changes in the panel that decide how `root` gets into the server, and the tools that act as `root`. Without it, a person logged in to the panel cannot add a key to root's account or open a root shell.
@@ -50,7 +50,11 @@ Only the **root administrator** (the first admin) can enter the rescue token. An
 2. A **Rescue token** dialog says why the change needs it. Paste the token and press **Unlock**. The terminal and file manager show the same field on the page itself.
 3. The change goes on by itself.
 
+![The Rescue token dialog over the SSH Settings page: "This change decides how root gets into this server: enter the rescue token", the token field, the hint to run kiwipanel rescue-token rotate in a root shell if it is lost, and the buttons Cancel and Unlock](/static/rescue_token.png)
+
 One unlock covers your whole session. Unlock in the terminal, and adding a key on **SSH Keys** a minute later asks nothing. The rescue terminal and file manager skip their token field while your session is unlocked.
+
+![The Rescue File Manager before it opens: a warning that it has root access to the whole filesystem, the Rescue Token field with the same hint for a lost token, and the buttons Cancel and Open File Manager](/static/rescue_file_manager.png)
 
 ### How long an unlock lasts
 
