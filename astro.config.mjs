@@ -40,6 +40,7 @@ export default defineConfig({
 					['Upload', 'website/upload'],
 					['Download from a URL', 'website/download'],
 					['Terminal', 'website/terminal'],
+					['SFTP', 'website/sftp'],
 					['Logs', 'website/log'],
 					['SSL', 'website/ssl'],
 					['Domains', 'website/domains'],

@@ -1,7 +1,7 @@
 ---
 title: "Creating a Website"
 description: "Create a PHP, reverse proxy or static website in KiwiPanel, with its domain, owner, optional database and WordPress, and follow its provisioning step by step."
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-18
 ---
 
 **Websites › Create Website** makes a new website: an isolated Linux user, the website's folders, the OpenLiteSpeed configuration and, if you ask, a MariaDB database and WordPress.
@@ -165,7 +165,7 @@ The page says why, and what was written is undone.
 
 - **Point the DNS.** An `A` record (and `AAAA` for IPv6) for each domain and alias, pointing at the server's address. See [Domains](/website/domains/).
 - **Enable HTTPS.** Once the DNS points here, issue a free Let's Encrypt certificate and switch **Force HTTPS** on. See [SSL](/website/ssl/).
-- **Put your files in place** (PHP and static sites) with the **Files** tab: upload, or fetch from a URL. See [File Manager](/features/filemanager/) and [File Upload](/website/upload/). KiwiPanel gives the website's Linux user no password or SSH key, so it does not offer SFTP or SSH logins for it.
+- **Put your files in place** (PHP and static sites) with the **Files** tab: upload, or fetch from a URL. See [File Manager](/features/filemanager/) and [File Upload](/website/upload/). To upload with an SFTP program instead, turn on the website's **SFTP** tab ([SFTP](/website/sftp/), comes with the release after v0.9.52).
 - **Proxy sites:** start your application on the backend address. Change the backend later in the **Proxy Backend** card of the **Settings** tab ([Reverse Proxy](/website/proxy/#the-proxy-backend-card)).
 
 :::caution[Save the passwords]

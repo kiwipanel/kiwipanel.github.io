@@ -1,7 +1,7 @@
 ---
 title: "Plans"
 description: "Set how many websites, domains and databases a client may have, how much disk, and which features their websites may use."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-18
 ---
 
 A plan sets what a client may have and do: how many websites, domains and databases, how much disk, and which features. Every client is on one plan. Administrators are never limited by a plan.
@@ -35,6 +35,7 @@ The switches decide what the plan's clients may do on their own websites. Admini
 - **URL rewrite rules**: the website's **Rewrite Rules** page. On by default. See [Rewrite rules](/website/rewrite-rules/).
 - **Reverse proxy**: creating proxy websites, and viewing or deleting a website's reverse-proxy rules. Off by default. See [Reverse proxy](/website/proxy/).
 - **App installer**: installing WordPress on their own websites (the website's **Apps** tab), and WordPress staging copies. On by default.
+- **SFTP access**: turning on SFTP for their own websites and adding people's keys (the website's **SFTP** tab). Off by default. Turning it off later turns SFTP off for their websites. Comes with the release after v0.9.52. See [SFTP](/website/sftp/).
 
 ### Cron jobs
 

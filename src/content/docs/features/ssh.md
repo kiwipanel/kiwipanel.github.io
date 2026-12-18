@@ -1,7 +1,7 @@
 ---
 title: "SSH Keys and SSH Settings"
 description: "See and manage the keys that let root log in over SSH, change the SSH port and password login safely, and get back in when no key works."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-18
 ---
 
 Two pages, **Security › SSH Keys** and **Security › SSH Settings**, decide who can log in to the server as `root` over SSH:
@@ -10,6 +10,8 @@ Two pages, **Security › SSH Keys** and **Security › SSH Settings**, decide w
 - **SSH Settings** shows the SSH port and password login as sshd runs with them now, moves SSH to another port and turns password login on or off.
 
 Both pages read the server itself (the key files, `sshd -T`, the ports sshd listens on), never a copy kept by the panel.
+
+Website and client users have no SSH login of any kind from the release after v0.9.52: a key placed by hand in a website user's `~/.ssh` stops working, git deploy keys included. People who need a website's files use its [SFTP](/website/sftp/) tab.
 
 ![An image](/static/ssh_setting.png)
 

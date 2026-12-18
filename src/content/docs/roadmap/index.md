@@ -1,15 +1,16 @@
 ---
 title: "Roadmap"
 description: "What KiwiPanel does today and what comes next, phase by phase. Kept equal to the roadmap in KiwiPanel's README."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-18
 ---
 
-What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers. Priorities may change with real-world use and feedback.
+What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers; "in the next release" means it is built and comes with the release after v0.9.52. Nothing below Phase 5 is decided until it is built. Priorities may change with real-world use and feedback.
 
 KiwiPanel is pre-alpha: until the first release that promises to keep users' data, an update that changes the database means reinstalling.
 
-:::note[Saved but not applied yet]
-On a website's **Settings** tab, suspend, redirects, directory listing, hotlink protection, static content (gzip), resource limits and index files are saved but not applied to the web server yet. Suspending a website only marks it as suspended: it stays online. Both are planned in Phase 5 below.
+:::note[The next release]
+- **It changes the database** (it prepares the schema for a long-term freeze). A server on v0.9.52 cannot update to it: the update tries, fails its check and puts v0.9.52 back. To move to it, install it on a fresh server and use **Migrate › Move a server here**. From that release on, the updater refuses such a release before it stops anything.
+- **Website and client users lose every SSH login.** A key placed by hand in a website user's `~/.ssh`, a git deploy key included, stops working: use the website's new [SFTP](/website/sftp/) tab instead.
 :::
 
 ## Phase 0 — Foundation (Pre-Alpha) (complete)
@@ -79,7 +80,7 @@ On a website's **Settings** tab, suspend, redirects, directory listing, hotlink 
 - [x] Security audit via `kiwipanel check` and the health report
 - [x] Firewall management (UFW / firewalld) with preview and auto-rollback
 - [x] Website terminal sandbox (systemd transient service, UID isolation, command guard, PATH restriction, rcfile, PAM limits)
-- [x] Website settings: HTTP auth, rewrite rules, PHP, SSL, danger zone (the security, static content, limits, index files and redirects tabs save their values but do not apply them yet: see Phase 5)
+- [x] Website settings: HTTP auth, rewrite rules, PHP, SSL, danger zone
 - [x] PHP security: `open_basedir`, `disable_functions` presets, global hardening, audit trail
 - [x] Fail2ban integration
 - [x] SSH hardening (port, password login, root's keys) with rollback timer
@@ -107,14 +108,16 @@ On a website's **Settings** tab, suspend, redirects, directory listing, hotlink 
 - [x] Panel on its own domain with Let's Encrypt
 - [x] Rescue token for root-level changes
 - [x] Recently deleted websites
+- [x] Alerts by email, Telegram and webhooks (Slack, Discord, ntfy), with a heartbeat to an outside monitor
 
 ---
 
 ## Phase 4 — Backups off the server, apps and migration (mostly done)
 **Goal:** Keep data safe off the server, run WordPress well, and make moving to KiwiPanel easy.
 
-- [x] Off-server copies to up to three places (S3-compatible, SFTP, Dropbox, pCloud, Koofr, Box, Google Drive), age-encrypted, verified, with retention
+- [x] Off-server copies to up to three places (S3-compatible, SFTP, Dropbox, pCloud, Koofr, Box), age-encrypted, verified, with retention
 - [x] Box as a place, its one-use token kept renewed on the server (tried on a real account: copies, readback, a restore, a renewal across an agent restart)
+- [x] Google Drive as a place (v0.9.52, KiwiPanel's own Google app, verified by Google)
 - [x] One-click WordPress install
 - [x] Website cron jobs, run as the website's user (tried on Ubuntu, Debian and AlmaLinux)
 - [x] Imports from other panels name the old server's cron jobs
@@ -129,48 +132,113 @@ On a website's **Settings** tab, suspend, redirects, directory listing, hotlink 
 
 ---
 
-## Phase 5 — Hardening & Operations (planned)
-**Goal:** Fewer surprises for whoever runs the server.
+## Phase 5 — Before the schema freeze (next)
+**Goal:** settle what the frozen database and the on-disk layout must hold, then freeze at the first release that keeps users' data.
 
-- [ ] Schema freeze before the first release that keeps users' data (from then on, upgrades by migration instead of reinstall)
-- [ ] Suspending a website takes it offline (today the switch only marks it as suspended)
-- [ ] Apply the website settings that are saved but not applied yet (directory listing, gzip, limits, index files, redirects, hotlink protection)
-- [x] Alerts by email, Telegram and webhooks (Slack, Discord, ntfy), with a heartbeat to an outside monitor
-- [ ] Two-factor authentication
-- [ ] A weekly fresh-install and update drill on every supported distribution
-- [ ] Test that backups really restore, not only that their bytes match
-- [ ] Protect the off-server storage account from a hacked server
-- [ ] Fail2ban for the panel and websites, not only SSH
+- [x] The updater refuses a release whose database would not start on this server, before it stops anything (built; in the next release)
+- [x] Suspending a website takes it offline: every address answers 403, its cron jobs stop, only an administrator suspends or resumes, a move keeps it suspended (built; in the next release)
+- [x] The website settings that were saved but never applied now really apply: compression, browser caching, index files, directory listing, redirects, hotlink protection, blocked IP addresses and PHP processes, each proven by a request; a backup or move carries them (built; in the next release)
+- [x] PHP websites no longer stall above 10 PHP requests at once on a server with more than one CPU (built; in the next release)
+- [x] Every PHP and static website refuses dot-files (`.git`, `.env`, `.htaccess`) (built; in the next release)
+- [ ] Two-factor authentication designed on paper (built in Phase 6)
+- [x] SFTP folder layout decided and built: an SFTP login is chrooted at its client's folder, made root's (built; in the next release)
+- [ ] Schema freeze (from then on, upgrades by migration instead of reinstall)
+
+---
+
+## Phase 6 — Security, WordPress and operations (planned)
+**Goal:** the panel's own security, people hosting WordPress, and fewer surprises for whoever runs the server.
+
+The panel's security
+- [ ] Two-factor authentication: authenticator app and recovery codes, passkeys later; root can reset it from the CLI
+- [ ] Your sessions: where you are signed in, sign out one or all
+- [ ] Fail2ban for the panel and websites (WordPress logins, xmlrpc), not only SSH, with the real visitor address behind Cloudflare
+
+WordPress and websites
 - [ ] Warn about vulnerable WordPress plugins and themes
-- [ ] A first-run checklist and one "Needs attention" page for the whole server
+- [ ] WordPress hardening rules on by default for new installs
+- [ ] LiteSpeed Cache managed from the panel (install, purge, status)
+- [x] SFTP for each website: its own user, chrooted, keys first, never a shell (built; in the next release)
+- [ ] A database browser (phpMyAdmin or Adminer) on its own address, signed in with a short-lived account
+- [ ] Outgoing mail that works: a local relay to your SMTP provider, with a cap per website
+
+Certificates
+- [ ] Let's Encrypt by DNS (manual TXT record) for wildcards and servers behind a proxy
+- [ ] Cloudflare Origin CA certificates accepted as custom certificates
+- [ ] Check the domain points here before asking Let's Encrypt
+
+Running the server
+- [ ] A first-run checklist and one "Needs attention" page for the whole server, including PHP versions past their security support
+- [ ] Test that backups really restore, not only that their bytes match
+- [ ] A weekly fresh-install and update drill on every supported distribution
+- [ ] Website uptime checks (a site that stops answering raises an alert)
+- [ ] Measure and publish KiwiPanel's own memory and disk footprint on a 1 GB server
+- [ ] Size the server from its RAM and CPUs: MariaDB, PHP workers, kernel settings, applied at install, shown and offered later, a resize noticed
+- [ ] BBR congestion control and Transparent Huge Pages off
+- [ ] Protect the off-server storage account from a hacked server
 - [ ] Install and remove PHP versions and extensions from Settings → Applications
+- [ ] A public demo server and a Proxmox community script (after the next release)
+
+---
+
+## Phase 7 — For developers (planned)
+**Goal:** run more than PHP, and finish what is half there.
+
+- [ ] Config drift detection for the website settings
+- [ ] Limit who can reach the panel's sign-in page (addresses, enforced in the firewall)
+- [ ] Block addresses or countries per website
+- [ ] Node.js and Python apps that KiwiPanel starts and keeps running
+- [ ] Git deploy with a webhook and a deploy script
+- [ ] Remote access to a database (through an administrator's SSH tunnel first; website SFTP logins never tunnel)
+- [ ] Cloudflare DNS: records, DNS-01 certificates and Tunnel
+- [ ] Redis or Valkey object cache, one per website
+- [ ] Traffic per website
+- [ ] Malware scan (plugin and theme files checked against wordpress.org first)
+- [ ] Every panel action available from the CLI, showing its steps before `--apply`
+- [ ] A report after importing from another panel
+- [ ] MariaDB tuning page and slow-query view
+- [ ] Search across the panel
+- [ ] Import from Mini Panel
+
+---
+
+## Phase 8 — Ecosystem (later)
+**Goal:** features that grow the ecosystem.
+
+- [ ] WAF for hosted sites (ModSecurity with the OWASP rules)
+- [ ] JSON API with an OpenAPI spec and scoped tokens
+- [ ] Per-website CPU and memory limits
+- [ ] Prometheus-compatible metrics
+- [ ] A disk limit per website (per client exists)
+- [ ] More one-click apps (Laravel and others)
 - [ ] Strictly typed agent protocol for every route
 - [ ] SELinux policy (KiwiPanel sets SELinux to Permissive today) and AppArmor
-- [ ] Config drift detection
-- [ ] WAF for hosted sites, malware scanning
+- [ ] Docker, with its own security design (after the rest)
+- [ ] Translations (Vietnamese first) — *decide at 1.0*
 
 ---
 
-## Phase 6 — Ecosystem (planned)
-**Goal:** Features that grow the ecosystem.
-
-- [ ] DNS zones and email hosting
-- [ ] More one-click apps (Laravel, Node.js)
-- [ ] JSON API with an OpenAPI spec
-- [ ] Prometheus-compatible metrics
-- [ ] Performance tuning presets (OPcache, MariaDB)
-- [ ] Per-site traffic accounting
-- [ ] phpMyAdmin per database
-- [ ] Per-account CPU and memory limits
-
----
-
-## Phase 7 — KiwiPanel Cloud (planned)
+## Phase 9 — KiwiPanel Cloud (planned)
 **Goal:** Services around the panel, and the commercial license.
 
 - [ ] cloud.kiwipanel.com
 - [ ] Offline license file for the commercial license
 - [ ] KiwiPanel Cloud backups: off-server storage a hacked server cannot delete
+
+---
+
+## Kept for the future
+- [ ] Resellers (WHM, DirectAdmin style): a reseller creates clients and plans within their own allowance, never touching the server
+
+## Left out for now (not decided)
+- DNS server and email hosting: deliverability and blocklists are a permanent job; outgoing mail and Cloudflare DNS cover the need
+- Plain FTP: SFTP instead
+- A choice of web servers or an app store: KiwiPanel is OpenLiteSpeed, MariaDB, PHP
+- PHP versions without security support: the panel names them instead
+- Website templates, for now
+- Several servers in one panel — out of scope
+- A one-time setup link instead of the installer's terminal output: the terminal is safer
+
 
 ## Supported systems
 
