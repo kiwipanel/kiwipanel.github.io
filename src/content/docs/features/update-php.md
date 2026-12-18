@@ -1,6 +1,6 @@
 ---
 title: "Updating PHP"
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-18
 ---
 
 Update each installed PHP version to LiteSpeed's latest packages for it, one version at a time, without touching the others.
@@ -16,6 +16,8 @@ Update each installed PHP version to LiteSpeed's latest packages for it, one ver
 ## Updating and activating are two steps
 
 **Apply Updates** installs the new packages. Your websites keep running the PHP they run now until you press **Activate Workers**. That button reloads OpenLiteSpeed gracefully: requests in progress finish first, new requests use the updated PHP. Activation does not check your websites for you: open one afterwards.
+
+![The PHP Updates page after an activation: the message "PHP 8.5 activated: OpenLiteSpeed reloaded gracefully", and the installed versions PHP 8.3, 8.4 and 8.5, each with its package version, its modules, its status and a Check Updates button](/static/php_updates.jpg)
 
 An update changes only the packages of that one version (for example `lsphp83`). The other PHP versions, MariaDB and OpenLiteSpeed are not changed. It installs no new extension; it updates the packages already installed.
 
