@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 description: "What KiwiPanel does today and what comes next, phase by phase. Kept equal to the roadmap in KiwiPanel's README."
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-19
 ---
 
 What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers; "in the next release" means it is built and comes with the release after v0.9.52. Nothing below Phase 5 is decided until it is built. Priorities may change with real-world use and feedback.
@@ -151,7 +151,7 @@ KiwiPanel is pre-alpha: until the first release that promises to keep users' dat
 
 The panel's security
 - [ ] Two-factor authentication: authenticator app and recovery codes, passkeys later; root can reset it from the CLI
-- [ ] Your sessions: where you are signed in, sign out one or all
+- [x] Your sessions: where you are signed in, sign out one or all; a history of panel sign-ins, and an alert when an administrator signs in from a browser the account has never used (built; in the next release)
 - [ ] Fail2ban for the panel and websites (WordPress logins, xmlrpc), not only SSH, with the real visitor address behind Cloudflare
 
 WordPress and websites
