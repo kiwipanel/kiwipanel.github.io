@@ -12,7 +12,7 @@ Comes with the release after v0.9.52.
 
 1. Open **Websites**, open the website and choose the **SFTP** tab.
 2. Press **Turn on SFTP**.
-3. Under **Keys**, enter the person's name and paste their **public** key (the contents of their `.pub` file), then press **Add key**.
+3. Under **Keys**, enter the person's name and paste their **public** key (the contents of their `.pub` file). To give the same person the owner's other websites too, tick them under **Also add this key to**. Press **Add key**.
 4. Give that person the **Host**, **Port** and **User** shown under **Connect**, or the command line shown there.
 
 ## Who can turn it on
@@ -31,6 +31,12 @@ sftp -P <port> <user>@<host>
 ```
 
 (`-P` only when the port is not 22.) The tab shows the port SSH listens on. On a server behind a NAT (some low-cost VPS offers), the outside port is another one, forwarded by the provider: use that one.
+
+## One login per website
+
+Each website has its own SFTP login (its own user name), even websites of the same owner: a key added to one website reaches only that website.
+
+To use one key on several websites, tick them under **Also add this key to** when you add it. The list shows the same owner's other websites; one marked **(turns SFTP on)** gets SFTP turned on with the key. The page names each website the key was added to, and any it could not be added to, with the reason. In FileZilla, make one site entry per website.
 
 ## Keys first, one per person
 
