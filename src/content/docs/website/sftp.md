@@ -32,6 +32,8 @@ sftp -P <port> <user>@<host>
 
 (`-P` only when the port is not 22.) The tab shows the port SSH listens on. On a server behind a NAT (some low-cost VPS offers), the outside port is another one, forwarded by the provider: use that one.
 
+![FileZilla connected over SFTP as a website's user: the remote side shows the website's folder with logs, public_html and tmp, the public_html listing open, and the transfer list showing an upload and two downloads that succeeded](/static/sftp_filezilla.jpg)
+
 ## One login per website
 
 Each website has its own SFTP login (its own user name), even websites of the same owner: a key added to one website reaches only that website.
