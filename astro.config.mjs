@@ -80,6 +80,7 @@ export default defineConfig({
 					['Users', 'users/users'],
 					['Plans', 'users/plans'],
 					['Disk limits', 'users/disk-limits'],
+					['My sessions', 'users/sessions'],
 				]),
 				group('Settings', [
 					['General', 'settings/general'],
