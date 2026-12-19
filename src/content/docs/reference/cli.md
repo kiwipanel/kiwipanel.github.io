@@ -53,6 +53,15 @@ When the service has failed, `kiwipanel status` prints "Last failure logs:" but 
 
 To read the passcode, use `cat /opt/kiwipanel/meta/passcode`. The address `passcode rotate` prints starts with `http://`; the panel answers on `https://`. See [First login](/introduction/web/) and [Reset Admin Password](/features/resetpassword/).
 
+## Two-factor sign-in
+
+| Command | What it does |
+|---|---|
+| `kiwipanel 2fa status [username]` | Who has two-factor sign-in on, how many recovery codes are left, any lock, and accounts whose secret this server cannot read. Never a secret. |
+| `kiwipanel 2fa reset <username>` | Turns two-factor sign-in off for that account after you type the username again, and signs out its sessions. When its codes were locked, or a right password was stopped by its code in the last day, it also sets a new password and prints it once; `--keep-password` is refused then. It needs an interactive terminal. |
+
+Both work with the panel stopped. `kiwipanel password` leaves two-factor sign-in on and says so. Comes with the release after v0.9.53. See [Two-factor sign-in](/users/two-factor/).
+
 ## Rescue token
 
 | Command | What it does |

@@ -140,7 +140,7 @@ KiwiPanel is pre-alpha: until the first release that promises to keep users' dat
 - [x] The website settings that were saved but never applied now really apply: compression, browser caching, index files, directory listing, redirects, hotlink protection, blocked IP addresses and PHP processes, each proven by a request; a backup or move carries them (built; in the next release)
 - [x] PHP websites no longer stall above 10 PHP requests at once on a server with more than one CPU (built; in the next release)
 - [x] Every PHP and static website refuses dot-files (`.git`, `.env`, `.htaccess`) (built; in the next release)
-- [ ] Two-factor authentication designed on paper (built in Phase 6)
+- [x] Two-factor authentication designed on paper, and built (see Phase 6)
 - [x] SFTP folder layout decided and built: an SFTP login is chrooted at its client's folder, made root's (built; in the next release)
 - [ ] Schema freeze (from then on, upgrades by migration instead of reinstall)
 
@@ -150,7 +150,7 @@ KiwiPanel is pre-alpha: until the first release that promises to keep users' dat
 **Goal:** the panel's own security, people hosting WordPress, and fewer surprises for whoever runs the server.
 
 The panel's security
-- [ ] Two-factor authentication: authenticator app and recovery codes, passkeys later; root can reset it from the CLI
+- [x] Two-factor authentication: an authenticator app and 10 recovery codes, a lock on wrong codes, an alert when a right password is stopped by its code; an administrator or root (`kiwipanel 2fa reset`) can turn it off for a lost phone; passkeys later (built; in the release after v0.9.53, which changes the database)
 - [x] Your sessions: where you are signed in, sign out one or all; a history of panel sign-ins, and an alert when an administrator signs in from a browser the account has never used (built; in the next release)
 - [ ] Fail2ban for the panel and websites (WordPress logins, xmlrpc), not only SSH, with the real visitor address behind Cloudflare
 

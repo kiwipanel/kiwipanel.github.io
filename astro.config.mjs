@@ -81,6 +81,7 @@ export default defineConfig({
 					['Plans', 'users/plans'],
 					['Disk limits', 'users/disk-limits'],
 					['My sessions', 'users/sessions'],
+					['Two-factor sign-in', 'users/two-factor'],
 				]),
 				group('Settings', [
 					['General', 'settings/general'],

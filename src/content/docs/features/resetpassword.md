@@ -1,7 +1,7 @@
 ---
 title: "Reset Admin Password"
 description: "Give the root administrator a new password from the server's command line, or create an administrator when none is left."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-19
 ---
 
 `kiwipanel password` gives the panel's root administrator a new password when nobody can sign in any more. It runs on the server, as root.
@@ -28,6 +28,7 @@ Sign in with them at the panel's usual address. If you lost that address too, se
 - It picks **one** account: the administrator with the highest level, which is the root administrator. When two share that level, the oldest one. Every other account keeps its password.
 - It gives that account a new random password of 16 characters (letters, digits and `!@#$%^&*`), stores only its bcrypt hash, and prints it once. You cannot choose the password; change it afterwards under **My Profile**, tab **Change Password** (see [My Profile](/users/users/#my-profile)).
 - Every session of that account ends: a browser still signed in as it is signed out at its next request.
+- Two-factor sign-in stays as it is. When the account has it on, the command says so: the new password then still needs a code from the app. If the phone and the recovery codes are lost too, run `kiwipanel 2fa reset <username>` (release after v0.9.53; see [Two-factor sign-in](/users/two-factor/#the-root-administrator)).
 - It does not re-enable a suspended account. If the account it picks is suspended, the new password alone does not let you in.
 
 Anything starting with `y` counts as yes, anything starting with `n` as no.
