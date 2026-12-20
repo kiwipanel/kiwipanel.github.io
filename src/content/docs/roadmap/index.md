@@ -1,16 +1,21 @@
 ---
 title: "Roadmap"
 description: "What KiwiPanel does today and what comes next, phase by phase. Kept equal to the roadmap in KiwiPanel's README."
-lastUpdated: 2026-12-19
+lastUpdated: 2026-12-20
 ---
 
-What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers; "in the next release" means it is built and comes with the release after v0.9.52. Nothing below Phase 5 is decided until it is built. Priorities may change with real-world use and feedback.
+What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers; "in the next release" means it is built and comes with the release after v0.9.53. Nothing below Phase 5 is decided until it is built. Priorities may change with real-world use and feedback.
 
 KiwiPanel is pre-alpha: until the first release that promises to keep users' data, an update that changes the database means reinstalling.
 
 :::note[The next release]
-- **It changes the database** (it prepares the schema for a long-term freeze). A server on v0.9.52 cannot update to it: the update tries, fails its check and puts v0.9.52 back. To move to it, install it on a fresh server and use **Migrate › Move a server here**. From that release on, the updater refuses such a release before it stops anything.
-- **Website and client users lose every SSH login.** A key placed by hand in a website user's `~/.ssh`, a git deploy key included, stops working: use the website's new [SFTP](/website/sftp/) tab instead.
+- **It changes the database again** (two-factor sign-in). A server on v0.9.53 cannot update to it: the updater refuses before it stops anything. Install it on a fresh server and use **Migrate › Move a server here**.
+- It brings installing and removing PHP versions and extensions from [Settings › Applications](/settings/applications/).
+:::
+
+:::note[Since v0.9.53]
+- v0.9.53 changed the database: a server on v0.9.52 cannot update to it (install it fresh and use **Migrate › Move a server here**). From v0.9.53 on, the updater refuses such a release before it stops anything.
+- Website and client users have no SSH login. A key placed by hand in a website user's `~/.ssh`, a git deploy key included, no longer works: use the website's [SFTP](/website/sftp/) tab instead.
 :::
 
 ## Phase 0 — Foundation (Pre-Alpha) (complete)
@@ -135,13 +140,13 @@ KiwiPanel is pre-alpha: until the first release that promises to keep users' dat
 ## Phase 5 — Before the schema freeze (next)
 **Goal:** settle what the frozen database and the on-disk layout must hold, then freeze at the first release that keeps users' data.
 
-- [x] The updater refuses a release whose database would not start on this server, before it stops anything (built; in the next release)
-- [x] Suspending a website takes it offline: every address answers 403, its cron jobs stop, only an administrator suspends or resumes, a move keeps it suspended (built; in the next release)
-- [x] The website settings that were saved but never applied now really apply: compression, browser caching, index files, directory listing, redirects, hotlink protection, blocked IP addresses and PHP processes, each proven by a request; a backup or move carries them (built; in the next release)
-- [x] PHP websites no longer stall above 10 PHP requests at once on a server with more than one CPU (built; in the next release)
-- [x] Every PHP and static website refuses dot-files (`.git`, `.env`, `.htaccess`) (built; in the next release)
+- [x] The updater refuses a release whose database would not start on this server, before it stops anything (in v0.9.53)
+- [x] Suspending a website takes it offline: every address answers 403, its cron jobs stop, only an administrator suspends or resumes, a move keeps it suspended (in v0.9.53)
+- [x] The website settings that were saved but never applied now really apply: compression, browser caching, index files, directory listing, redirects, hotlink protection, blocked IP addresses and PHP processes, each proven by a request; a backup or move carries them (in v0.9.53)
+- [x] PHP websites no longer stall above 10 PHP requests at once on a server with more than one CPU (in v0.9.53)
+- [x] Every PHP and static website refuses dot-files (`.git`, `.env`, `.htaccess`) (in v0.9.53)
 - [x] Two-factor authentication designed on paper, and built (see Phase 6)
-- [x] SFTP folder layout decided and built: an SFTP login is chrooted at its client's folder, made root's (built; in the next release)
+- [x] SFTP folder layout decided and built: an SFTP login is chrooted at its client's folder, made root's (in v0.9.53)
 - [ ] Schema freeze (from then on, upgrades by migration instead of reinstall)
 
 ---
@@ -151,14 +156,15 @@ KiwiPanel is pre-alpha: until the first release that promises to keep users' dat
 
 The panel's security
 - [x] Two-factor authentication: an authenticator app and 10 recovery codes, a lock on wrong codes, an alert when a right password is stopped by its code; an administrator or root (`kiwipanel 2fa reset`) can turn it off for a lost phone; passkeys later (built; in the release after v0.9.53, which changes the database)
-- [x] Your sessions: where you are signed in, sign out one or all; a history of panel sign-ins, and an alert when an administrator signs in from a browser the account has never used (built; in the next release)
-- [ ] Fail2ban for the panel and websites (WordPress logins, xmlrpc), not only SSH, with the real visitor address behind Cloudflare
+- [x] Your sessions: where you are signed in, sign out one or all; a history of panel sign-ins, and an alert when an administrator signs in from a browser the account has never used (in v0.9.53)
+- [x] Password guessing on the panel: an alert when an account or the whole panel gets many failed sign-ins, and a Fail2ban ban, on the panel's port only, for an address that keeps guessing (in v0.9.53)
+- [ ] Fail2ban for websites (WordPress logins, xmlrpc), with the real visitor address behind Cloudflare
 
 WordPress and websites
 - [ ] Warn about vulnerable WordPress plugins and themes
 - [ ] WordPress hardening rules on by default for new installs
 - [ ] LiteSpeed Cache managed from the panel (install, purge, status)
-- [x] SFTP for each website: its own user, chrooted, keys first, never a shell (built; in the next release)
+- [x] SFTP for each website: its own user, chrooted, keys first, never a shell (in v0.9.53)
 - [ ] A database browser (phpMyAdmin or Adminer) on its own address, signed in with a short-lived account
 - [ ] Outgoing mail that works: a local relay to your SMTP provider, with a cap per website
 
@@ -176,7 +182,7 @@ Running the server
 - [ ] Size the server from its RAM and CPUs: MariaDB, PHP workers, kernel settings, applied at install, shown and offered later, a resize noticed
 - [ ] BBR congestion control and Transparent Huge Pages off
 - [ ] Protect the off-server storage account from a hacked server
-- [ ] Install and remove PHP versions and extensions from Settings → Applications
+- [x] Install and remove PHP versions and extensions from Settings → Applications, each change checked with the package manager first and proven on the websites, an extension the websites cannot use removed again (built; in the next release)
 - [ ] A public demo server and a Proxmox community script (after the next release)
 
 ---

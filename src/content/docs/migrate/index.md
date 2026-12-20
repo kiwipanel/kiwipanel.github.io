@@ -1,7 +1,7 @@
 ---
 title: "Migrate"
 description: "Bring websites to this server from another KiwiPanel server or another panel, or move this server away, and pick the right page for it."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-20
 ---
 
 The **Migrate** menu brings websites to this server from somewhere else: one website, a whole KiwiPanel server with its owners, or websites from another panel. It also prepares this server when it is the one being moved away.
@@ -58,7 +58,7 @@ Each page lists what it carries before you start.
 
 - **Install KiwiPanel on the new server**, at the same version as the old one or newer. A move from a newer KiwiPanel is refused until this server is updated.
 - **Find the old server's backup key file** (`kiwipanel-backup-key-….txt`) for a move or an import from another KiwiPanel server. It opens the old server's encrypted copies. See [The backup decryption key](/backups/decryption-key/).
-- **Install the PHP versions** the old websites use (from a root shell for now: see [Applications](/settings/applications/)). A server move skips a website whose PHP version is missing here; an import offers the newest version installed instead.
+- **Install the PHP versions** the old websites use (see [Applications](/settings/applications/)). A server move skips a website whose PHP version is missing here; an import offers the newest version installed instead.
 
 ## Who can do this
 

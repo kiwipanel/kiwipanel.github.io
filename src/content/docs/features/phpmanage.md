@@ -1,6 +1,6 @@
 ---
 title: "PHP Version Management"
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-20
 ---
 
 Manage each installed PHP version for the whole server: its workers, extensions, php.ini values and LSAPI defaults. A website's own PHP values are on its **PHP** tab: see [PHP Settings](/website/phpsetting/).
@@ -24,14 +24,23 @@ The **Service** tab shows the PHP binary, the number of running workers, the mem
 
 ## Extensions
 
-The **Extensions** tab lists each extension with its status: **Installed**, **Built-in** (part of PHP, cannot be removed) or **Available**, with a **Custom** badge for one you added by name. Filter the list with **All**, **Installed**, **Available** or **Custom**.
+The **Extensions** tab lists this version's extensions. Each version has its own: installing Redis for PHP 8.4 does nothing for PHP 8.5.
 
-- **Install** or **Remove** acts on the package `lsphpXY-<name>` (for example `lsphp84-redis`). The change applies to every website on this version.
-- **Install Custom** (marked **Advanced**) installs a package by name after the `lsphpXY-` prefix. Use lowercase letters, digits, hyphens and underscores.
-- Extensions that come with PHP itself (mbstring, iconv, xml, zip, bz2, zlib, openssl, sodium, bcmath on Debian and Ubuntu) cannot be installed or removed here.
+Each row shows the extension, its package and its status:
 
-:::caution[AlmaLinux and Rocky]
-The tab installs and removes packages with `apt-get` only, so on AlmaLinux and Rocky Linux it cannot install or remove anything today. Install the package from a root shell with `dnf install --disableexcludes=main lsphp84-<name>`, then press **Restart Workers**. Managing extensions from the panel on every distribution is on the [roadmap](/roadmap/).
+- **Installed**: press **Remove** to remove it.
+- **Available**: press **Install** to install it.
+- **Not installable here**: this server's repositories cannot install it; the reason names the missing library.
+- **Built in**: part of PHP on this system, with no package of its own.
+- **Not offered**: LiteSpeed has no package for it on this system.
+- **Checking…**: KiwiPanel is still finding out whether it installs here (about a minute after the page is first opened).
+
+An install or removal works as on [Applications](/settings/applications/#how-an-install-or-removal-runs): checked first, one at a time, its packages listed in the confirmation. When other extensions need the one you remove, they are listed and removed with it. After the change, PHP for this version restarts (requests already running finish first), and KiwiPanel asks up to three websites on the version whether they load the extension. If they cannot, for example because it does not fit in the websites' memory limit, the extension is removed again and the job says why.
+
+Other packages of this version in LiteSpeed's repository are listed below the table, but cannot be installed from the panel.
+
+:::note
+Installing and removing extensions this way comes with the release after v0.9.53. On v0.9.53 and older the tab installs with `apt-get` only, so it does nothing on AlmaLinux and Rocky: install from a root shell with `dnf install --disableexcludes=main lsphp84-<name>`, then press **Restart Workers**.
 :::
 
 ### Extensions that do not exist on AlmaLinux and Rocky
@@ -110,16 +119,11 @@ This tab holds how many PHP workers OpenLiteSpeed may start for a website on thi
 
 ## Add or remove a PHP version
 
-**Settings › Applications** lists PHP 8.1 to 8.5 under **Development**. Its **Install** and **Uninstall** buttons do not work today; install a version from a root shell as shown in [Applications](/settings/applications/). A version needs LiteSpeed's packages:
-
-- Debian and Ubuntu: `lsphpXY`, `-common`, `-mysql`, `-curl`, and for 8.4 and older also `-imap`, `-intl`, `-pgsql`, `-sqlite3`, `-tidy`.
-- AlmaLinux and Rocky: `lsphpXY`, `-common`, `-mysqlnd`, `-process`, `-xml`, and for 8.4 and older also `-pgsql` and `-tidy`.
-
-The installer sets up PHP 8.5, 8.4 and 8.3. A new version gets KiwiPanel's ini files within about a minute. Before removing a version's packages, move its websites to another version.
+PHP versions are installed and removed on [Settings › Applications](/settings/applications/). The installer sets up PHP 8.5, 8.4 and 8.3.
 
 ## Who can do this
 
-Administrators. A demo account can look but not change anything.
+Administrators. Installing and removing extensions is for the root administrator only. A demo account can look but not change anything.
 
 ## Troubleshooting
 
@@ -128,6 +132,6 @@ Administrators. A demo account can look but not change anything.
 | A saved value does not show on a website | The website's own **PHP** tab sets a value for it. Change it there. |
 | `disable_functions` or `expose_php` did not change | Set them on **Settings › PHP Security**. |
 | "OPcache budget exceeded" | Lower OPcache on another PHP version first, or choose a smaller value. |
-| An extension does not install on AlmaLinux or Rocky | Use `dnf install --disableexcludes=main lsphpXY-<name>` as root. mbstring, intl and imap do not exist there. |
+| An extension shows **Not installable here** | LiteSpeed's package needs a library this system does not ship (mbstring, intl and imap on AlmaLinux and Rocky). It cannot be installed. |
 | A php.ini edited by hand is not used | Press **Restart Workers**. |
 | phpinfo shows a different value from a website | phpinfo does not see a website's own values. Use the website's **PHP** tab and its **Verify** button. |
