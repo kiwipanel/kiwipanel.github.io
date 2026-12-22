@@ -1,7 +1,7 @@
 ---
 title: "Website Terminal"
 description: "Open a shell in the browser as a website's own Linux user, inside a sandbox: what you can run, the limits, the idle timeout and who can open it."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-20
 ---
 
 A website's **Terminal** tab opens a shell in the browser, without an SSH client. The shell runs as the website's own Linux user, in a sandbox, and starts in the website's folder. Use it for `git`, `composer`, `npm`, `wp`, archives, a database dump, or to look at a file.
@@ -37,6 +37,16 @@ The shell finds these commands by name, when they are installed on the server:
 - **Small tools:** `echo`, `printf`, `pwd`, `date`, `whoami`, `id`, `groups`, `printenv`, `hostname`, `uname`, `nproc`, `which`, `basename`, `dirname`, `realpath`, `true`, `false`, `clear`, `reset`, `tput`, `test`, `expr`, `seq`, `md5sum`, `sha256sum`, `base64`
 
 Not included: other shells (`bash`, `sh`, `zsh`), `sudo`, `su`, `ssh`, `scp`, `env` and `systemctl`. `PATH` cannot be changed.
+
+### PHP, Composer and WP-CLI
+
+:::note
+Comes with the release after v0.9.53.
+:::
+
+- **`php` is the website's own PHP version**, the one on its **PHP** tab, whatever else is on the server. On the command line it has no list of disabled functions: the terminal is already a shell as the website's user, so the list would protect nothing and would stop Composer.
+- **`composer` and `wp`** run with that PHP once an administrator has installed them on [Settings › Applications](/settings/applications/#command-line-tools). Until then they answer "Composer is not installed on this server" (or WP-CLI).
+- npm keeps its cache in `~/.cache/npm`, which backups leave out, as they leave out Composer's `~/.cache/composer`.
 
 The list makes the shell simpler, but it is not what keeps the server safe: that is the website's own user and the sandbox. Whatever you run, by name or by full path, has only the website user's rights.
 
@@ -108,6 +118,7 @@ Each website terminal is protected by five independent layers. If one fails, the
 | There is no **Terminal** tab | The website terminal is turned off: an administrator turns it on in **Settings › General**. |
 | "The website terminal is turned off" | The same switch. |
 | `command not found` | The command is not in the list above, or not installed on the server. |
+| "Composer is not installed on this server" (or WP-CLI) | An administrator installs it on **Settings › Applications**, under **Command-line tools**. |
 | "kiwipanel: access denied — you cannot navigate outside your home directory" | The shell stays in the website's folder by design. |
 | "Closed after N minutes without typing" | The idle time ran out. Reload the page. |
 | A build stops with "Killed" or cannot start more processes | It reached the memory or process limit. |

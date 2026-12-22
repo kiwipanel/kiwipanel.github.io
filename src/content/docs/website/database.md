@@ -1,7 +1,7 @@
 ---
 title: "The Database tab"
 description: "Create a website's databases, read their logins, import a dump, back them up on a schedule, restore and undo, from the website's Database tab."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-22
 ---
 
 Every website has a **Database** tab. It lists the website's MariaDB databases, each with its own login, and is where they are created, deleted, backed up, imported and restored.
@@ -22,6 +22,10 @@ Each row shows the database, its login (**User**), its status, its size and when
 - The size appears once KiwiPanel has measured it (**Measuring…** until then). It is never estimated.
 - The card's header shows how many databases the owner's plan allows, for example "2 of 3 databases on your plan".
 - While a database is being restored, **Reveal** and **Delete** are unavailable until the restore ends.
+
+## Open it in the database browser
+
+When the root administrator has installed the [database browser](/website/database-browser/) (Adminer), each database's row has **Open**: it signs you in to that one database in a new tab, for 60 minutes at most, with its last backup shown first. Comes with the release after v0.9.53.
 
 ## Create a database
 

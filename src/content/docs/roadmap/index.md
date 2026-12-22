@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 description: "What KiwiPanel does today and what comes next, phase by phase. Kept equal to the roadmap in KiwiPanel's README."
-lastUpdated: 2026-12-20
+lastUpdated: 2026-12-22
 ---
 
 What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers; "in the next release" means it is built and comes with the release after v0.9.53. Nothing below Phase 5 is decided until it is built. Priorities may change with real-world use and feedback.
@@ -165,7 +165,7 @@ WordPress and websites
 - [ ] WordPress hardening rules on by default for new installs
 - [ ] LiteSpeed Cache managed from the panel (install, purge, status)
 - [x] SFTP for each website: its own user, chrooted, keys first, never a shell (in v0.9.53)
-- [ ] A database browser (phpMyAdmin or Adminer) on its own address, signed in with a short-lived account
+- [x] A database browser (Adminer) on its own address, signed in with a short-lived account for one database (built; in the next release)
 - [ ] Outgoing mail that works: a local relay to your SMTP provider, with a cap per website
 
 Certificates
@@ -183,6 +183,9 @@ Running the server
 - [ ] BBR congestion control and Transparent Huge Pages off
 - [ ] Protect the off-server storage account from a hacked server
 - [x] Install and remove PHP versions and extensions from Settings → Applications, each change checked with the package manager first and proven on the websites, an extension the websites cannot use removed again (built; in the next release)
+- [x] Composer and WP-CLI in website terminals and cron jobs, with the website's own PHP version (built; in the next release)
+- [x] A Valkey or Redis object cache for each website, run as the website's own user behind a socket only it can open (built; in the next release)
+- [x] Node.js versions side by side, official builds checked against the Node.js release keys, one chosen per website for its terminal, cron jobs and own programs, updated daily (built; in the next release)
 - [ ] A public demo server and a Proxmox community script (after the next release)
 
 ---
@@ -197,7 +200,6 @@ Running the server
 - [ ] Git deploy with a webhook and a deploy script
 - [ ] Remote access to a database (through an administrator's SSH tunnel first; website SFTP logins never tunnel)
 - [ ] Cloudflare DNS: records, DNS-01 certificates and Tunnel
-- [ ] Redis or Valkey object cache, one per website
 - [ ] Traffic per website
 - [ ] Malware scan (plugin and theme files checked against wordpress.org first)
 - [ ] Every panel action available from the CLI, showing its steps before `--apply`

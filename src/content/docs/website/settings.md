@@ -32,6 +32,8 @@ The menu on the left of the tab depends on the website type:
 | Index Files | Yes | Yes | | No |
 | Static Content | Yes | Yes | | No |
 | Resource Limits | Yes | Yes | | No |
+| Object Cache | Yes | Yes | Yes | Yes (in the release after v0.9.53; see [Object Cache](/website/object-cache/)) |
+| Node.js | Yes | Yes | Yes | Yes (in the release after v0.9.53; see [Node.js](/website/nodejs/)) |
 | Danger Zone | Yes | Yes | Yes | **Delete Website** only |
 
 A static site also shows a **Static site** note with its document root and index files. The index files chosen for a static site when it was created are applied.
