@@ -1,7 +1,7 @@
 ---
 title: "Notifications"
 description: "Send alerts by email, Telegram or webhook when something on the server needs you, with a daily list of what is still open and a heartbeat for when the server itself is down."
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 ---
 
 **Settings › Notifications** tells you when something on the server needs you, without you opening the panel: once when a problem starts, once when it ends, and a daily list of what is still open.
@@ -85,6 +85,7 @@ Each kind of alert has a switch under **What is sent**. Two are always sent: a c
 | Two-factor codes from a wrong clock | Codes from minutes ago, from a browser the account used before (release after v0.9.53) |
 | An administrator's two-factor sign-in used up or turned off | A recovery code used, or two-factor sign-in turned off or reset, on an administrator's account; sent at once (release after v0.9.53) |
 | A database browser account could not be closed | KiwiPanel closed a [database browser](/website/database-browser/) session, but MariaDB did not answer, so its temporary account still exists 10 minutes later; critical; ends once the account is dropped (release after v0.9.53) |
+| The database browser's record is damaged | The agent cannot read the [database browser](/website/database-browser/)'s record, so it refuses every new website and domain change until root repairs it; critical; ends once the record reads again (release after v0.9.53) |
 | The rescue token used | Sent at once, with no waiting |
 | The alert settings changed | Sent at once, always |
 
