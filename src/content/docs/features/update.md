@@ -146,7 +146,7 @@ cat "$STAGE/previous.json"   # from v0.9.55
 journalctl -u kiwipanel-update.service --no-pager | grep 'previous binaries:' | tail -1
 ```
 
-The first `grep` gives the release you were updating to and its two SHA-256s (`checksum` for `kiwipanel`, `agent_checksum` for `kiwipanel-agent`). `previous.json` gives the release you were updating from and its two SHA-256s, written by every update into its stage before it changes anything (from v0.9.55); the same line is in the update's journal, with the step times and the database checks, unless the journal is kept in memory and a reboot cleared it. Its attempt must be the stage's `attempt_id`.
+The first `grep` gives the release you were updating to and its two SHA-256s (`checksum` for `kiwipanel`, `agent_checksum` for `kiwipanel-agent`). `previous.json` gives the release you were updating from and its two SHA-256s, written by every update into its stage before it changes anything (from v0.9.55); the same line is in the update's journal, with the step times and the database checks, unless the journal is kept in memory and a reboot cleared it. Its attempt must be the stage's `attempt_id`; when the newest such line names another attempt, the interrupted update's lines never reached the disk (a power cut loses the last seconds of the journal): use `previous.json`.
 
 ### 1. Did the update in fact work?
 
@@ -176,7 +176,7 @@ journalctl -u kiwipanel-update.service -n 200 --no-pager
 ls -la /opt/kiwipanel/bin/ /opt/kiwipanel/data/ /opt/kiwipanel/data/update-backups/
 ```
 
-The update reached the panel step when the status or the journal says "Installing and verifying new panel binary", or when `/opt/kiwipanel/bin/kiwipanel.bak` exists **and its SHA-256 is the previous release's** (the update moves the running panel there just before it puts the new one in place). A `kiwipanel.bak` of any other SHA-256 is left from an earlier update (a successful update keeps its `.bak` until the next one) and proves nothing. From the panel step on, the database must be put back from this update's backup: the new panel may have changed it. Before it, the database was never touched.
+The update reached the panel step when the status or the journal says "Installing and verifying new panel binary", or when `/opt/kiwipanel/bin/kiwipanel.bak` exists **and its SHA-256 is the previous release's** (the update moves the running panel there just before it puts the new one in place). A `kiwipanel.bak` of any other SHA-256 is left from an earlier update (a successful update keeps its `.bak` until the next one) and proves nothing. From the panel step on, the database must be put back from this update's backup: the new panel may have changed it. Before it, the database was never touched. A `kiwipanel` that is still the previous release's, with no `kiwipanel.bak`, does not prove the new panel never ran: a rollback puts the previous panel back before it restores the database, so a rollback cut there looks the same. Go by the status or the journal.
 
 This update's backup is the newest one with a record beside it, whose `attempt_id` is the stage's:
 
