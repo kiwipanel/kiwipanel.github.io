@@ -6,7 +6,7 @@ lastUpdated: 2026-12-19
 
 With two-factor sign-in on, signing in to the panel needs your password **and** a six-digit code from an app on your phone. Someone who learns your password still cannot sign in without the phone.
 
-Comes with the release after v0.9.53. That release changes the panel's database: a server on v0.9.53 cannot update to it (the updater refuses before it stops anything). Install it on a fresh server and use **Migrate › Move a server here**.
+Since v0.9.54. That release changed the panel's database: a server on v0.9.53 cannot update to it (the updater refuses before it stops anything). Install v0.9.54 or later on a fresh server and use **Migrate › Move a server here**.
 
 ## Quick start
 

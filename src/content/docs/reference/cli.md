@@ -60,7 +60,7 @@ To read the passcode, use `cat /opt/kiwipanel/meta/passcode`. The address `passc
 | `kiwipanel 2fa status [username]` | Who has two-factor sign-in on, how many recovery codes are left, any lock, and accounts whose secret this server cannot read. Never a secret. |
 | `kiwipanel 2fa reset <username>` | Turns two-factor sign-in off for that account after you type the username again, and signs out its sessions. When its codes were locked, or a right password was stopped by its code in the last day, it also sets a new password and prints it once; `--keep-password` is refused then. It needs an interactive terminal. |
 
-Both work with the panel stopped. `kiwipanel password` leaves two-factor sign-in on and says so. Comes with the release after v0.9.53. See [Two-factor sign-in](/users/two-factor/).
+Both work with the panel stopped. `kiwipanel password` leaves two-factor sign-in on and says so. Since v0.9.54. See [Two-factor sign-in](/users/two-factor/).
 
 ## Rescue token
 
@@ -167,7 +167,7 @@ On the server being moved away:
 | `kiwipanel migrate prepare-move` | Holds its WordPress websites, backs every website and KiwiPanel itself up, and waits until a place proves every copy. `--place`, `--only <domains>`, `--yes`, `--status`, `--cancel`, `--wait` (6 hours). |
 | `kiwipanel migrate prepare-move --direct --peer-key <file>` | A move straight to the new server over SSH, with no storage in between. `--host`, `--port`, `--have-key-file`, `--extend` (14 more days). |
 | `… --online`, then `--switch` | Keeps the websites serving during the copy and holds them only at the switch. `--estimate` measures the switch first; `--cancel-switch` ends its holds. |
-| `… --copies-on-request`, `--whole-copies` | Two ways of sending a direct move's copies. Comes with the release after v0.9.51. |
+| `… --copies-on-request`, `--whole-copies` | Two ways of sending a direct move's copies. Since v0.9.52. |
 
 On the new server:
 

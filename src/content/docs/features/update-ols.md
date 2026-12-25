@@ -64,7 +64,7 @@ After an update made outside the panel, the old binary can keep running until a 
 
 OpenLiteSpeed restarts by itself a few seconds after a crash, on every family (on Debian the installer adds this to the service). If it crashes again and again, systemd gives up and KiwiPanel's watchdog starts it again: see [Self-healing](/features/selfheal/).
 
-An alert, **An OpenLiteSpeed update failed**, can tell you when an update fails, by email, Telegram or a webhook: see [Notifications](/settings/notifications/). Comes with the release after v0.9.51.
+An alert, **An OpenLiteSpeed update failed**, can tell you when an update fails, by email, Telegram or a webhook: see [Notifications](/settings/notifications/). Since v0.9.52.
 
 ### Your own holds and exclusions
 

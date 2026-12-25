@@ -77,15 +77,17 @@ When the previous release is back and checked, the update removes its own downlo
 
 When the previous release could not be proven back, or a check refused the downloaded files, they are kept for you to look at, and the next update is refused: see [Operator recovery required](#operator-recovery-required).
 
-An alert, **A KiwiPanel update failed**, can tell you by email or a webhook (Settings › Notifications). Comes with the release after v0.9.51.
+An alert, **A KiwiPanel update failed**, can tell you by email or a webhook (Settings › Notifications). Since v0.9.52.
 
 This is how the Update page looks after a panel update failed and the previous release was put back. **Candidate Verification** failed, **Rollback Verification** passed, and the **Final Boundary Check** did not run. The **Running Build Not Verified** badge is a separate check: it compares the running binary with the last update that installed successfully. It is red here because this server runs a development build. After a rollback to the release the updater last installed, it stays green.
 
 ![Update page after a failed update: "Panel update failed; paired rollback attempted", Candidate Verification FAIL, Rollback Verification PASS, Final Boundary Check NOT RUN](/static/update-rollback.png)
 
-### The database is not rolled back
+### The database
 
-Putting the previous release back puts back the two program files only, never the database. If you need the database as it was before the update, restore the copy of KiwiPanel's state taken just before it:
+From v0.9.55, when the new panel was started before it failed, putting the previous release back also puts the database back from the backup taken just before the update (checked against its record), and keeps the database the new panel left in `/opt/kiwipanel/data/update-backups/failed-<attempt>/`. If that restore fails, neither service is started, so the failure stays visible: see [If an update was interrupted](#if-an-update-was-interrupted). Before anything stops, the release's database changes are also tried on a copy of the database, and the update is refused, with nothing changed, when they fail there.
+
+Up to v0.9.54, putting the previous release back puts back the two program files only, never the database. If you need the database as it was before the update, restore the copy of KiwiPanel's state taken just before it:
 
 ```bash
 kiwipanel panel restore before-update
@@ -122,6 +124,131 @@ sudo systemctl status kiwipanel kiwipanel-agent --no-pager
 5. Update again from **Updates › KiwiPanel Updates**.
 
 Never delete `/run/kiwipanel/update.lock`. It is not a sign that an update is stuck: the system releases the lock when the process holding it ends, and deleting the file can let two updates run at once.
+
+## If an update was interrupted
+
+An update takes a few minutes. If a power cut, a reboot or a killed process stopped it in the middle, nothing finishes it by itself: the update page and `kiwi status` link here once the status has said an update is running for more than 15 minutes. Follow the steps in order, in a root shell. When anything you find is not described here, stop and keep every file: ask for help with the output of each command.
+
+First make sure no update is still running. This must print `inactive` or `failed`:
+
+```bash
+systemctl is-active kiwipanel-update.service
+```
+
+Never delete `/run/kiwipanel/update.lock`.
+
+Collect the names the steps use:
+
+```bash
+STAGE=$(ls -d /var/lib/kiwipanel/update/trusted/stages/run-*)   # exactly one folder; more than one: stop
+grep -E '"(version|checksum|agent_checksum|attempt_id)"' "$STAGE/staged.json"
+cat "$STAGE/previous.json"   # from v0.9.55
+journalctl -u kiwipanel-update.service --no-pager | grep 'previous binaries:' | tail -1
+```
+
+The first `grep` gives the release you were updating to and its two SHA-256s (`checksum` for `kiwipanel`, `agent_checksum` for `kiwipanel-agent`). `previous.json` gives the release you were updating from and its two SHA-256s, written by every update into its stage before it changes anything (from v0.9.55); the same line is in the update's journal, with the step times and the database checks, unless the journal is kept in memory and a reboot cleared it. Its attempt must be the stage's `attempt_id`.
+
+### 1. Did the update in fact work?
+
+```bash
+sha256sum /opt/kiwipanel/bin/kiwipanel /opt/kiwipanel/bin/kiwipanel-agent
+curl -sk -o /dev/null -w '%{http_code}\n' https://localhost:8443/api/ready   # your port if you changed bind_port
+```
+
+If both SHA-256s are the release's and the panel answers `200`, the update worked and only its last bookkeeping was cut off. Finish it, and **do not restore anything** (that would throw away real work):
+
+```bash
+V=<the release's version>
+for f in /opt/kiwipanel/meta/version /opt/kiwipanel/meta/current.version; do
+  rm -f "$f" && printf '%s\n' "$V" > "$f" && chown kiwipanel:kiwisecure "$f" && chmod 644 "$f"
+done
+rm -rf "$STAGE" /var/lib/kiwipanel/update/trusted/ready
+systemctl reset-failed kiwipanel-update.service
+```
+
+Otherwise go on.
+
+### 2. Where did it stop?
+
+```bash
+cat /var/lib/kiwipanel/update/status.json
+journalctl -u kiwipanel-update.service -n 200 --no-pager
+ls -la /opt/kiwipanel/bin/ /opt/kiwipanel/data/ /opt/kiwipanel/data/update-backups/
+```
+
+The update reached the panel step when the status or the journal says "Installing and verifying new panel binary", or when `/opt/kiwipanel/bin/kiwipanel.bak` exists **and its SHA-256 is the previous release's** (the update moves the running panel there just before it puts the new one in place). A `kiwipanel.bak` of any other SHA-256 is left from an earlier update (a successful update keeps its `.bak` until the next one) and proves nothing. From the panel step on, the database must be put back from this update's backup: the new panel may have changed it. Before it, the database was never touched.
+
+This update's backup is the newest one with a record beside it, whose `attempt_id` is the stage's:
+
+```bash
+B=$(ls -t /opt/kiwipanel/data/update-backups/kiwipanel-pre-update-*.db.json | head -1); B=${B%.json}
+cat "$B.json"; sha256sum "$B"   # the SHA-256 must be the record's
+```
+
+A backup without a record was cut off or failed a check: never use it.
+
+### 3. Which database is the right one?
+
+A rollback that was itself cut off can leave the database in between. Stop both services before you change anything here (`systemctl stop kiwipanel kiwipanel-agent`); from v0.9.55 the panel refuses to start anyway while a `kiwipanel.db.restore-A` is beside the database (its journal says "a failed update's database restore was cut off"). Look in `/opt/kiwipanel/data` (`A` is the attempt ID):
+
+| What you find | The right database | What to do |
+|---|---|---|
+| No `kiwipanel.db.restore-A`, no `update-backups/failed-A/` | the backup `$B` if the update reached the panel step, else `kiwipanel.db` | step 4 (the database part only if it reached the panel step) |
+| `kiwipanel.db.restore-A`, and no `update-backups/failed-A/` or an empty one | the backup `$B` (the copy may be cut short) | `rm kiwipanel.db.restore-A`, `rmdir update-backups/failed-A` if it exists, then step 4 |
+| `update-backups/failed-A/kiwipanel.db` and `kiwipanel.db.restore-A` | the copy, when its SHA-256 is the record's | `mv kiwipanel.db-wal kiwipanel.db-shm update-backups/failed-A/` if still beside it, `chown --reference=update-backups/failed-A/kiwipanel.db kiwipanel.db.restore-A && chmod --reference=update-backups/failed-A/kiwipanel.db kiwipanel.db.restore-A && mv kiwipanel.db.restore-A kiwipanel.db && sync`, then step 4 without its database part |
+| `update-backups/failed-A/kiwipanel.db` and no `kiwipanel.db.restore-A` | `kiwipanel.db` (already put back; the previous panel may have started on it since, so its SHA-256 can differ from the record's) | step 4 without its database part |
+| Anything else | unknown | stop and keep every file |
+
+### 4. Put the previous release and its database back
+
+Stop both services:
+
+```bash
+systemctl stop kiwipanel kiwipanel-agent
+cd /opt/kiwipanel/bin && sha256sum kiwipanel kiwipanel.bak kiwipanel-agent kiwipanel-agent.bak
+```
+
+Decide **for each binary on its own**:
+
+- its SHA-256 is the previous release's: leave it (and leave its `.bak`);
+- it is the release's: put its `.bak` back, **only when the `.bak`'s SHA-256 is the previous release's**: `mv kiwipanel.bak kiwipanel` (or `mv kiwipanel-agent.bak kiwipanel-agent`);
+- it is neither, or the `.bak` is missing or of any other SHA-256: stop and keep every file.
+
+Then the database, when step 2 or 3 says so. These are the steps a rollback makes, in its order, so that `kiwipanel.db` always names a whole database:
+
+```bash
+cd /opt/kiwipanel/data
+A=<the attempt ID>
+cp "$B" kiwipanel.db.restore-$A && sync
+sha256sum kiwipanel.db.restore-$A                      # must be the record's
+mkdir update-backups/failed-$A
+ln kiwipanel.db update-backups/failed-$A/kiwipanel.db  # keeps what the new panel wrote
+for s in -wal -shm; do [ -e kiwipanel.db$s ] && mv kiwipanel.db$s update-backups/failed-$A/; done
+chown --reference=kiwipanel.db kiwipanel.db.restore-$A && chmod --reference=kiwipanel.db kiwipanel.db.restore-$A  # the live file's owner and mode
+mv kiwipanel.db.restore-$A kiwipanel.db && sync
+sha256sum kiwipanel.db                                 # must be the record's, before anything starts
+```
+
+Start the agent, then the panel, check that it is ready, and clear the stage:
+
+```bash
+systemctl start kiwipanel-agent && systemctl start kiwipanel
+curl -sk -o /dev/null -w '%{http_code}\n' https://localhost:8443/api/ready   # 200
+rm -rf "$STAGE" /var/lib/kiwipanel/update/trusted/ready
+systemctl reset-failed kiwipanel-update.service
+```
+
+Removing the ready marker starts the update service once (it watches that file). From v0.9.55 it finds nothing to apply and replaces the status the interrupted update left ("installing" and the like) with "The update to X was interrupted and did not finish", so the update page and the panel's background jobs stop waiting for it. Check with `cat /var/lib/kiwipanel/update/status.json`.
+
+### 5. A ready panel does not prove the database is right
+
+Up to v0.9.54, an older panel starts on a database a newer release has already changed and answers ready. From v0.9.55 it refuses to start instead, and its journal says "this database was migrated by a newer KiwiPanel". Either way, ask the panel's binary whether the database is its own:
+
+```bash
+kiwipanel panel update check-schema /opt/kiwipanel/bin/kiwipanel
+```
+
+Exit 0: the database is the binary's. Exit 3: it is not (a newer release changed it): stop the panel and put the database back from `$B` with step 4's database part.
 
 ## Release verification
 

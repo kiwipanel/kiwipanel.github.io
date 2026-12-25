@@ -84,7 +84,7 @@ Suspend a user from the list's row menu, **User Details**, or **Account Status**
 
 Their websites stay online. **Activate** gives the login back.
 
-Comes with v0.9.52: a suspended client's website cron jobs pause, and run again when the client is activated.
+Since v0.9.52: a suspended client's website cron jobs pause, and run again when the client is activated.
 
 The rules:
 

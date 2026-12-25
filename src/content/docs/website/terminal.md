@@ -41,7 +41,7 @@ Not included: other shells (`bash`, `sh`, `zsh`), `sudo`, `su`, `ssh`, `scp`, `e
 ### PHP, Composer and WP-CLI
 
 :::note
-Comes with the release after v0.9.53.
+Since v0.9.54.
 :::
 
 - **`php` is the website's own PHP version**, the one on its **PHP** tab, whatever else is on the server. On the command line it has no list of disabled functions: the terminal is already a shell as the website's user, so the list would protect nothing and would stop Composer.

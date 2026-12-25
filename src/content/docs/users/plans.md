@@ -35,11 +35,11 @@ The switches decide what the plan's clients may do on their own websites. Admini
 - **URL rewrite rules**: the website's **Rewrite Rules** page. On by default. See [Rewrite rules](/website/rewrite-rules/).
 - **Reverse proxy**: creating proxy websites, and viewing or deleting a website's reverse-proxy rules. Off by default. See [Reverse proxy](/website/proxy/).
 - **App installer**: installing WordPress on their own websites (the website's **Apps** tab), and WordPress staging copies. On by default.
-- **SFTP access**: turning on SFTP for their own websites and adding people's keys (the website's **SFTP** tab). Off by default. Turning it off later turns SFTP off for their websites. Comes with the release after v0.9.52. See [SFTP](/website/sftp/).
+- **SFTP access**: turning on SFTP for their own websites and adding people's keys (the website's **SFTP** tab). Off by default. Turning it off later turns SFTP off for their websites. Since v0.9.53. See [SFTP](/website/sftp/).
 
 ### Cron jobs
 
-Comes with v0.9.52.
+Since v0.9.52.
 
 - **WordPress and Laravel jobs**: jobs KiwiPanel writes for WordPress's scheduled tasks and Laravel's scheduler.
 - **Custom commands**: jobs that run a command the client types, as the website's own Linux user.

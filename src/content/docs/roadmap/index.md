@@ -1,16 +1,19 @@
 ---
 title: "Roadmap"
 description: "What KiwiPanel does today and what comes next, phase by phase. Kept equal to the roadmap in KiwiPanel's README."
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-26
 ---
 
-What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers; "in the next release" means it is built and comes with the release after v0.9.53. Nothing below Phase 5 is decided until it is built. Priorities may change with real-world use and feedback.
+What KiwiPanel does today and what comes next. An item is ticked only when it is built and tried on real servers; the release it came with is named beside it, and "in the next release" means it is built and comes with the release after v0.9.56. Nothing below Phase 5 is decided until it is built. Priorities may change with real-world use and feedback.
 
 KiwiPanel is pre-alpha: until the first release that promises to keep users' data, an update that changes the database means reinstalling.
 
-:::note[The next release]
-- **It changes the database again** (two-factor sign-in). A server on v0.9.53 cannot update to it: the updater refuses before it stops anything. Install it on a fresh server and use **Migrate › Move a server here**.
-- It brings installing and removing PHP versions and extensions from [Settings › Applications](/settings/applications/).
+The latest release is **v0.9.56** (25 December 2026).
+
+:::note[The last three releases]
+- **v0.9.56** (25 December 2026): an [update](/features/update/) refuses to start while a backup, restore, import, WordPress job or package job runs, and no such job starts during an update; files that older installs left behind and no release reads are removed; an HSTS switch on each website's [SSL](/website/ssl/) page; the [`kiwi`](/reference/kiwi/) rescue tool gains `verify`, `fix`, `unban`, `space` and `report`. Updates in place from v0.9.54 and v0.9.55.
+- **v0.9.55** (25 December 2026): a safer [update](/features/update/). The new release's database changes are tried on a copy before anything stops; a failed update puts back the previous release and its database; the update page says which step failed; website templates and the scripts root runs travel inside the agent, so an update brings them too; the steps for an update cut off by a power loss are written down. Updates in place from v0.9.54.
+- **v0.9.54** (24 December 2026): [two-factor sign-in](/users/two-factor/), installing and removing PHP versions and extensions, [Node.js](/website/nodejs/) and an [object cache](/website/object-cache/) for each website, Composer and WP-CLI in website terminals, and a [database browser](/website/database-browser/). **It changed the database:** a server on v0.9.53 cannot update to it (the updater refuses before it stops anything). Install v0.9.54 or later on a fresh server and use **Migrate › Move a server here**.
 :::
 
 :::note[Since v0.9.53]
@@ -145,8 +148,17 @@ KiwiPanel is pre-alpha: until the first release that promises to keep users' dat
 - [x] The website settings that were saved but never applied now really apply: compression, browser caching, index files, directory listing, redirects, hotlink protection, blocked IP addresses and PHP processes, each proven by a request; a backup or move carries them (in v0.9.53)
 - [x] PHP websites no longer stall above 10 PHP requests at once on a server with more than one CPU (in v0.9.53)
 - [x] Every PHP and static website refuses dot-files (`.git`, `.env`, `.htaccess`) (in v0.9.53)
-- [x] Two-factor authentication designed on paper, and built (see Phase 6)
+- [x] Two-factor authentication designed on paper, and built (in v0.9.54; see Phase 6)
 - [x] SFTP folder layout decided and built: an SFTP login is chrooted at its client's folder, made root's (in v0.9.53)
+- [x] The web server's configuration is root's: the panel's own account can no longer rewrite what root loads (in v0.9.54)
+- [x] The Let's Encrypt challenge folder moved out of the websites' own files, so an owner deleting it no longer breaks the web server's configuration check (in v0.9.54)
+- [x] Access and error logs written again on OpenLiteSpeed 1.9.6, whose workers run as a new account (in v0.9.54)
+- [x] A release's database changes are tried on a copy before the update stops anything (in v0.9.55)
+- [x] A failed update puts back the previous release and its database; a panel refuses to start on a database a newer release changed (in v0.9.55)
+- [x] The migration code a frozen schema needs, tried with a test migration: fresh install and upgrade end with the same database (in v0.9.55)
+- [x] Website templates, the scripts root runs and unit settings travel inside the agent and reach updated servers (in v0.9.55); files older installs left behind are removed (in v0.9.56)
+- [x] An update waits for running jobs, and no job starts during an update (in v0.9.56)
+- [x] By-hand steps for an update cut off in the middle (in v0.9.55; see [If an update was interrupted](/features/update/#if-an-update-was-interrupted))
 - [ ] Schema freeze (from then on, upgrades by migration instead of reinstall)
 
 ---
@@ -155,7 +167,7 @@ KiwiPanel is pre-alpha: until the first release that promises to keep users' dat
 **Goal:** the panel's own security, people hosting WordPress, and fewer surprises for whoever runs the server.
 
 The panel's security
-- [x] Two-factor authentication: an authenticator app and 10 recovery codes, a lock on wrong codes, an alert when a right password is stopped by its code; an administrator or root (`kiwipanel 2fa reset`) can turn it off for a lost phone; passkeys later (built; in the release after v0.9.53, which changes the database)
+- [x] Two-factor authentication: an authenticator app and 10 recovery codes, a lock on wrong codes, an alert when a right password is stopped by its code; an administrator or root (`kiwipanel 2fa reset`) can turn it off for a lost phone; passkeys later (in v0.9.54, which changed the database)
 - [x] Your sessions: where you are signed in, sign out one or all; a history of panel sign-ins, and an alert when an administrator signs in from a browser the account has never used (in v0.9.53)
 - [x] Password guessing on the panel: an alert when an account or the whole panel gets many failed sign-ins, and a Fail2ban ban, on the panel's port only, for an address that keeps guessing (in v0.9.53)
 - [ ] Fail2ban for websites (WordPress logins, xmlrpc), with the real visitor address behind Cloudflare
@@ -165,7 +177,7 @@ WordPress and websites
 - [ ] WordPress hardening rules on by default for new installs
 - [ ] LiteSpeed Cache managed from the panel (install, purge, status)
 - [x] SFTP for each website: its own user, chrooted, keys first, never a shell (in v0.9.53)
-- [x] A database browser (Adminer) on its own address, signed in with a short-lived account for one database (built; in the next release)
+- [x] A database browser (Adminer) on its own address, signed in with a short-lived account for one database (in v0.9.54)
 - [ ] Outgoing mail that works: a local relay to your SMTP provider, with a cap per website
 
 Certificates
@@ -182,11 +194,11 @@ Running the server
 - [ ] Size the server from its RAM and CPUs: MariaDB, PHP workers, kernel settings, applied at install, shown and offered later, a resize noticed
 - [ ] BBR congestion control and Transparent Huge Pages off
 - [ ] Protect the off-server storage account from a hacked server
-- [x] Install and remove PHP versions and extensions from Settings → Applications, each change checked with the package manager first and proven on the websites, an extension the websites cannot use removed again (built; in the next release)
-- [x] Composer and WP-CLI in website terminals and cron jobs, with the website's own PHP version (built; in the next release)
-- [x] A Valkey or Redis object cache for each website, run as the website's own user behind a socket only it can open (built; in the next release)
-- [x] Node.js versions side by side, official builds checked against the Node.js release keys, one chosen per website for its terminal, cron jobs and own programs, updated daily (built; in the next release)
-- [ ] A public demo server and a Proxmox community script (after the next release)
+- [x] Install and remove PHP versions and extensions from Settings → Applications, each change checked with the package manager first and proven on the websites, an extension the websites cannot use removed again (in v0.9.54)
+- [x] Composer and WP-CLI in website terminals and cron jobs, with the website's own PHP version (in v0.9.54)
+- [x] A Valkey or Redis object cache for each website, run as the website's own user behind a socket only it can open (in v0.9.54)
+- [x] Node.js versions side by side, official builds checked against the Node.js release keys, one chosen per website for its terminal, cron jobs and own programs, updated daily (in v0.9.54)
+- [ ] A public demo server and a Proxmox community script
 
 ---
 

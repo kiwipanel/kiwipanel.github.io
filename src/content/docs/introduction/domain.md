@@ -75,7 +75,7 @@ If renewal keeps failing:
 - the card shows the error and the number of failed tries;
 - **Recent Activities** records **panel_certificate_renewal_failed**, then **panel_certificate_expiring** 14 days before expiry;
 - the health check `kiwipanel:panel_address_certificate` fails;
-- with [Notifications](/settings/notifications/) set up, an alert is sent when about a quarter of the certificate's life is left (comes with the release after v0.9.51).
+- with [Notifications](/settings/notifications/) set up, an alert is sent when about a quarter of the certificate's life is left (since v0.9.52).
 
 The current certificate stays in use until it expires, and the IP address is unaffected.
 

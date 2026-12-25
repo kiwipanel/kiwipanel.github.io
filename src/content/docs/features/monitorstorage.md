@@ -50,7 +50,7 @@ To limit how much each client may use, and to see each client's files and databa
 
 ## Alerts
 
-Comes with the release after v0.9.51.
+Since v0.9.52.
 
 [Notifications](/settings/notifications/) can tell you by email, Telegram or a webhook when a disk is filling up, without opening the panel. KiwiPanel looks every 5 minutes at the filesystems that hold `/`, `/home`, `/var/lib/kiwipanel`, `/opt/kiwipanel`, `/var/lib/mysql` and `/usr/local/lsws`:
 

@@ -108,7 +108,7 @@ Each uses rclone's own app, which reaches your whole account. KiwiPanel writes o
 
 - **Dropbox**: the sign-in renews itself. Revoke it at dropbox.com, Settings, Connected apps.
 - **pCloud**: also choose **Region of your account**, **US** or **EU**. rclone does not print it: if Test connection says pCloud refused the sign-in, choose the other region and test again.
-- **Box**: Comes with the release after v0.9.51. Box renews its token at every use and ends the old one, so KiwiPanel keeps the newest token itself, on the server, root-only. Give the token to this server only: if anything else uses it too, one of the two stops working. A paused Box place is called once a month so its sign-in does not expire. Box's free plan takes files up to 250 MB; a larger backup is named on the place's card instead of being tried every day.
+- **Box**: Since v0.9.52. Box renews its token at every use and ends the old one, so KiwiPanel keeps the newest token itself, on the server, root-only. Give the token to this server only: if anything else uses it too, one of the two stops working. A paused Box place is called once a month so its sign-in does not expire. Box's free plan takes files up to 250 MB; a larger backup is named on the place's card instead of being tried every day.
 
 ### Koofr
 
@@ -116,7 +116,7 @@ No rclone needed. At Koofr, open **Preferences**, then **Passwords**, and genera
 
 ### Google Drive
 
-Comes with v0.9.52. Google verified KiwiPanel's app on 15 December 2026, so its sign-in page shows KiwiPanel's name and logo. A build without KiwiPanel's Google app says "Google Drive is not available in this build" on the card.
+Since v0.9.52. Google verified KiwiPanel's app on 15 December 2026, so its sign-in page shows KiwiPanel's name and logo. A build without KiwiPanel's Google app says "Google Drive is not available in this build" on the card.
 
 No rclone and nothing to paste. KiwiPanel signs in with a short code:
 

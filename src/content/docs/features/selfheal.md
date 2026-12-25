@@ -87,7 +87,7 @@ With alerts set up in **Settings › Notifications**, KiwiPanel tells you when:
 - a service **is down and was not brought back**: the circuit breaker tripped and the service is still down;
 - the restart-policy check fails: a service will not restart by itself after a crash.
 
-An alert is sent once it has lasted 10 minutes, so a single quick restart sends nothing. Alerts come with the release after v0.9.51.
+An alert is sent once it has lasted 10 minutes, so a single quick restart sends nothing. Alerts are there since v0.9.52.
 
 ## PHP
 

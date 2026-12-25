@@ -6,7 +6,7 @@ lastUpdated: 2026-12-18
 
 A website's **SFTP** tab lets people upload and download its files with an SFTP program (FileZilla, WinSCP, Cyberduck, VS Code's SFTP extensions, or `sftp` on the command line).
 
-Comes with the release after v0.9.52.
+Since v0.9.53.
 
 ## Quick start
 

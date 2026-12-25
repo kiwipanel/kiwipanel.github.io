@@ -25,7 +25,7 @@ Each row shows the database, its login (**User**), its status, its size and when
 
 ## Open it in the database browser
 
-When the root administrator has installed the [database browser](/website/database-browser/) (Adminer), each database's row has **Open**: it signs you in to that one database in a new tab, for 60 minutes at most, with its last backup shown first. Comes with the release after v0.9.53.
+When the root administrator has installed the [database browser](/website/database-browser/) (Adminer), each database's row has **Open**: it signs you in to that one database in a new tab, for 60 minutes at most, with its last backup shown first. Since v0.9.54.
 
 ## Create a database
 

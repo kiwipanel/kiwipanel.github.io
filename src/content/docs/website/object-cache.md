@@ -6,7 +6,7 @@ lastUpdated: 2026-12-20
 
 A website's **Settings › Object Cache** turns on a Valkey (or Redis) cache for that website alone. WordPress with the LiteSpeed Cache plugin is pointed at it for you; any other application uses the socket path shown on the card.
 
-Comes with the release after v0.9.53.
+Since v0.9.54.
 
 ## Quick start
 

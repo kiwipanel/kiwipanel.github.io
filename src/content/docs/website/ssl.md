@@ -61,7 +61,15 @@ On a proxy website the switch rewrites the website's configuration. If OpenLiteS
 
 A website imported from another server that had Force HTTPS on shows "It was on before this website was imported: it turns on by itself when the certificate is installed."
 
-The **HSTS** switch under **SSL Settings** is shown but changes nothing.
+## HSTS
+
+**HSTS** under **SSL Settings** makes the website send `Strict-Transport-Security: max-age=31536000`: a browser that sees it uses only `https://` for the domain for a year, without trying `http://` first. It is off by default and needs an active certificate. It covers the domain itself, never its subdomains, because a domain may hold other websites under it.
+
+Think before turning it on. The page asks first: a browser that has seen the header refuses plain `http://` for that domain for a year, even if you turn HSTS off or remove the certificate later. Leave it off if the website or a plugin already sends this header.
+
+Turning it on or off changes only that header in the website's web server configuration. The setting travels with the website's backups and moves.
+
+A proxy website has no switch: add `Strict-Transport-Security: max-age=31536000` to the response headers on its [Proxy Backend](/website/proxy/) page.
 
 ## Download and remove
 

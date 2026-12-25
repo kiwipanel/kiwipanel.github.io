@@ -92,7 +92,7 @@ Typing the token again while you are unlocked, or after the unlock ran out, star
 
 A wrong token gets "That is not the rescue token." From one address, the panel accepts at most 5 tries a minute. After 5 wrong tokens within 15 minutes, that address is blocked for 30 minutes.
 
-If you set up alerts (**Settings › Notifications**, coming in the release after v0.9.51), each unlock sends the alert **The rescue token was used**, with the administrator's name and address. It is on by default. If it was not you, make a new token at once.
+If you set up alerts (**Settings › Notifications**, since v0.9.52), each unlock sends the alert **The rescue token was used**, with the administrator's name and address. It is on by default. If it was not you, make a new token at once.
 
 ## Make a new token
 

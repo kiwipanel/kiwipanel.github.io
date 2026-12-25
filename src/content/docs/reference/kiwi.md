@@ -89,44 +89,50 @@ Every check, restore and undo is logged to `/var/log/kiwipanel/state-restore.log
 
 | Command | What it does |
 |---|---|
-| `kiwi status` | One line, Healthy, Degraded or Unhealthy, then a full report: installation, OS and memory, the panel's service, the wrapper, the configuration, the program, folder owners, ports 8443, 443 and 80 and the firewall, the process, disk space and the tools it needs. |
+| `kiwi status` | One line, Healthy, Degraded or Unhealthy, then a full report: installation, OS and memory, the panel's service, the agent, OpenLiteSpeed, MariaDB and the agent's socket, the wrapper, the configuration, the program, folder owners, ports 8443, 443 and 80 and the firewall, the processes, disk space and the tools it needs. It goes on to the end when something fails. |
 | `kiwi logs [N]` | The panel's last N journal lines (50). |
 | `kiwi errors` | The panel's last 100 error lines from the journal. |
 | `kiwi monitor` | A screen that refreshes every 2 seconds: service state, CPU and memory, connections to port 8443, disk use, the last log lines. Ctrl+C ends it. |
 | `kiwi version` | The installed KiwiPanel version and the tool's own version. |
-| `kiwi paths` | Where KiwiPanel's files are. |
+| `kiwi paths` | Where KiwiPanel's files are: programs, services, configuration, database, data key, logs, the agent's socket, the panel's certificate, update state and backups. |
+| `kiwi users` | The panel's accounts: ID, user name, role, status and when each was made. It reads the database without changing it and works with the panel stopped. The same as `kiwipanel panel users`. |
 | `kiwi wrapper` | Whether `/usr/local/bin/kiwipanel` exists, points at the program and is valid bash. |
-| `kiwi network` | Whether the panel answers on `localhost:8443`, whether `8.8.8.8` answers a ping, whether `google.com` resolves, and the network interfaces. |
-| `kiwi db` | The panel database's size and mode, whether a process has it open, and SQLite's integrity check when `sqlite3` is installed. |
-| `kiwi ssl` | Looks for `/opt/kiwipanel/ssl/cert.pem`, which no installation has, so it says the certificate was not found. |
+| `kiwi network` | Whether the panel answers on its port and is ready, whether `8.8.8.8` answers a ping, whether names resolve, and the network interfaces. |
+| `kiwi db` | The panel database's size and mode, whether a process has it open, and SQLite's integrity check when `sqlite3` is installed. The check reads the database without writing anything beside it. |
+| `kiwi space` | Where the disk space went: each filesystem, then the website and database backups, KiwiPanel's own copies, uploads in progress, MariaDB's data, `/var/log`, the journal and the five largest website folders, with where to free space. A full disk is the usual reason the panel, MariaDB or OpenLiteSpeed stop. |
+| `kiwi verify` | Compares the two binaries with the SHA-256 checksums published with the installed release on GitHub, and prints both. It finds a cut or damaged file, a test build installed by hand, or an update that did not finish. Someone who took root could change `kiwi` too, so to be sure, compare the printed hashes with the release page from another computer. |
+| `kiwi report` | Writes `/root/kiwi-report-<time>.txt` (only root can read it) to send when you ask for help: versions, `kiwi status`, `kiwipanel check`, the update's state and the last 200 lines of the panel and the agent. IP addresses, email addresses, the host name, links (the panel's holds its passcode), support tokens and user names are masked, and request lines are left out. Website names stay: read it before you send it. |
 
-What to know about their output today:
+The panel's certificate is `/opt/kiwipanel/ssl/panel/kiwipanel.crt`. Read its end date with `openssl x509 -enddate -noout -in /opt/kiwipanel/ssl/panel/kiwipanel.crt`. A website's certificate is on its **SSL** tab.
 
-- When the panel is not running, `kiwi status` prints a short verdict (Unhealthy or Degraded) and stops there. Use `kiwi logs` and `kiwi errors`.
-- `kiwi status` stops early, too, when one of `systemctl`, `journalctl`, `ss`, `lsof`, `curl` or `openssl` is missing.
-- Its folder check warns that `/opt/kiwipanel`, `/etc/kiwipanel` and `/var/lib/kiwipanel` are not owned by `kiwipanel:kiwisecure`. They belong to root on purpose: ignore it. See [Locations](/introduction/locations/).
-- `kiwi paths` names the database as `/var/lib/kiwipanel/kiwipanel.db`. It is `/opt/kiwipanel/data/kiwipanel.db`.
-- The panel's certificate is `/opt/kiwipanel/ssl/panel/kiwipanel.crt`. Read its end date with `openssl x509 -enddate -noout -in /opt/kiwipanel/ssl/panel/kiwipanel.crt`.
+## Locked out of the panel
 
-## Starting and stopping
+| Command | When |
+|---|---|
+| `kiwipanel passcode show` | You forgot the end of the panel's address, `https://<server>:8443/<passcode>`. |
+| `kiwipanel password` | You forgot the root administrator's password. |
+| `kiwipanel 2fa reset <user>` | You lost the phone with the two-factor codes. |
+| `kiwi unban <ip>` | Too many wrong passwords got your address banned (fail2ban's `kiwipanel-signin` jail, and `sshd`'s). Without an address it lists who is banned. The panel also refuses an address for 15 minutes on its own; that ends by itself, or at once with `kiwi restart`. |
+| `kiwipanel rescue-token rotate` | You need a new rescue token, which unlocks root-level changes in the panel. |
+
+When the panel does not open, `kiwi status` names what it finds first: the agent not running, a full disk, the panel's port closed in the firewall, each with its command. It also says when the panel was locked with `kiwipanel maintain lock` (`kiwipanel maintain unlock`), when automatic time is off (two-factor codes fail once the clock drifts), and why OpenLiteSpeed or MariaDB is down. If the panel's address name no longer opens (an expired certificate, DNS), `https://<server ip>:8443/<passcode>` always works.
+
+## Ready for a disaster?
+
+`kiwi status` ends with what decides whether this server can be rebuilt elsewhere if it is lost: the age of KiwiPanel's newest own copy, whether off-server copies are on and when each place last copied, and whether those copies are encrypted to your backup decryption key. Keep that key's file away from the server.
+
+## Starting, stopping and repairing
 
 | Command | What it does |
 |---|---|
 | `kiwi start` | Starts the panel's service and shows its state. |
 | `kiwi stop` | Stops the panel's service. |
-| `kiwi restart` | Restarts the panel, then reloads systemd and restarts the agent. |
-| `kiwi fix-service` | Reloads systemd and enables the panel's service. It does not reinstall the unit, although its help says so. |
+| `kiwi restart` | Restarts the agent, which restarts the panel with it, and shows the panel's state. |
+| `kiwi fix-service` | Reloads systemd and enables the panel's service. |
+| `kiwi reinstall` | Restarts the agent, which writes the CLI wrapper, `kiwi` itself and its scripts again from its own release, then checks that `kiwipanel` runs. |
+| `kiwi fix` | For binaries you copied by hand (SFTP, scp) into `/opt/kiwipanel/bin`: checks each one is a Linux program that runs (a cut upload is refused), makes both and their folder `root:root 0755`, points `/usr/local/bin/kiwipanel-agent` at the agent again, puts `/run/kiwipanel` back to `root:kiwisecure`, then restarts the agent and the panel and prints both versions. When a binary fails the check, nothing is restarted. |
 
-## Commands to avoid
-
-These are in `kiwi help` but do harm or do not work today.
-
-| Command | What it does today |
-|---|---|
-| `kiwi fix` | **Do not run it.** It gives the panel's account (`kiwipanel:kiwisecure`) ownership of everything under `/opt/kiwipanel`, `/etc/kiwipanel`, `/var/lib/kiwipanel` and `/var/log/kiwipanel`, including the programs root runs and the MariaDB root password in `/etc/kiwipanel/secrets.env`. That undoes the separation that keeps a compromised panel from becoming root. It also sets those folders to `750`, which shuts website terminals out of `/var/lib/kiwipanel`. It then runs `kiwi cleanup` and restarts the panel and the agent. `kiwi status` suggests it; ignore that. |
-| `kiwi cleanup` | Deletes `.log` files older than 30 days under `/var/log/kiwipanel`, and runs `journalctl --vacuum-time=7d`, which deletes the journal entries older than 7 days of **every** service on the server, including the SSH logins that **Security › Audit Log** reads. |
-| `kiwi reinstall` | Asks first, then rewrites `/usr/local/bin/kiwipanel` with a check that refuses the program's normal owner, `root:root`. Afterwards every `kiwipanel` command fails with `invalid binary ownership: root:root`. |
-| `kiwi users` | Calls `kiwipanel users list`, which does not exist, and fails. List users on **Users › Users List**. |
+Servers on KiwiPanel 0.9.55 or older still have the earlier `kiwi` until they update: there `kiwi fix` gave `/run/kiwipanel` to the panel (and wrote `/etc/tmpfiles.d/kiwipanel.conf` doing so at every boot), `kiwi cleanup` (removed since) deleted every service's journal entries older than 7 days, `kiwi reinstall` wrote a wrapper that refuses the program, and `kiwi users` failed. Update before using them; the new `kiwi fix` removes that tmpfiles entry.
 
 ## Who can do this
 
@@ -138,11 +144,11 @@ Root on the server, in a shell over SSH or the provider's console.
 |---|---|
 | `You should use kiwi as root` | Become root with `su -` and run it again. |
 | `kiwi: command not found` | Restart the agent (`systemctl restart kiwipanel-agent`): at each start it writes the tool back to `/usr/local/bin/kiwi`. |
-| `kiwi status` prints Unhealthy or Degraded and stops | The panel is not running, or not answering on port 8443. Run `kiwi errors`, then `kiwi restart`. |
+| `kiwi status` says Unhealthy or Degraded | The panel is not running, or not answering on its port. Read the rest of the report, run `kiwi errors`, then `kiwi restart`. |
 | `the copy is compressed with zstd, which is not installed` | Install `zstd` with `apt install zstd` or `dnf install zstd`, then run the restore again. |
 | `an earlier kiwi restore was interrupted` | Run `kiwi restore undo`, then the restore again. |
 | `a kiwipanel restore is unfinished` | Run `kiwipanel panel restore undo` or `kiwipanel-agent state recover`. |
 | `kiwi restores copies from … only` | You gave a path. Use `kiwipanel panel restore <path>`. |
 | `the panel did not become ready` | Everything was put back. Read `kiwi errors` and `/var/log/kiwipanel/state-restore.log`. |
-| `invalid binary ownership: root:root` from `kiwipanel` | `kiwi reinstall` rewrote the wrapper. Run `/opt/kiwipanel/bin/kiwipanel <command>` directly until the wrapper is replaced. |
-| You ran `kiwi fix` | The owners must be put back as listed in [Locations](/introduction/locations/). Until then, treat the server as one where the panel's account can act as root. |
+| `invalid binary ownership: root:root` from `kiwipanel` | An earlier `kiwi reinstall` rewrote the wrapper. Run `systemctl restart kiwipanel-agent`: the agent writes its own wrapper back within a minute anyway. |
+| You ran `kiwi fix` on 0.9.55 or older | Update, then run `kiwi fix` again: it puts `/run/kiwipanel` back to `root:kiwisecure` and removes the old tmpfiles entry. |

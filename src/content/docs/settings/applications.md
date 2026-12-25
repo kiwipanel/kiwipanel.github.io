@@ -7,7 +7,7 @@ lastUpdated: 2026-12-22
 **Settings › Applications** installs and removes PHP versions, the command-line tools, the object cache and Node.js, and shows which other server software is installed.
 
 :::note
-Installing and removing PHP versions and extensions from the panel comes with the release after v0.9.53. On v0.9.53 and older, use a root shell: see [On v0.9.53 and older](#on-v0953-and-older).
+Installing and removing PHP versions and extensions from the panel is there since v0.9.54. On v0.9.53 and older, use a root shell: see [On v0.9.53 and older](#on-v0953-and-older).
 :::
 
 ## Quick start: add a PHP version
@@ -42,7 +42,7 @@ Removing a version keeps an edited `php.ini`. On Debian and Ubuntu it is used ag
 ## Command-line tools
 
 :::note
-Comes with the release after v0.9.53.
+Since v0.9.54.
 :::
 
 **Composer** and **WP-CLI** are not installed by default. Press **Install** on their row: KiwiPanel downloads one file (Composer from getcomposer.org, WP-CLI from its GitHub releases) and checks it against the SHA-256 pinned in this KiwiPanel release. Every website's terminal and cron jobs can then run `composer` and `wp` with the website's own PHP version, as `php` always does. Websites cannot change the file.
@@ -56,7 +56,7 @@ Only the root administrator installs or removes them.
 ## Object cache
 
 :::note
-Comes with the release after v0.9.53.
+Since v0.9.54.
 :::
 
 The **Object cache** card installs the program each website's own cache runs on: Valkey, or Redis where the server's system offers no Valkey (Ubuntu 22.04, Debian 12). Nothing is installed by default. Websites then turn their cache on from their own **Settings › Object Cache** (see [Object Cache](/website/object-cache/)).
@@ -79,7 +79,7 @@ Only the root administrator installs or removes the object cache; every full adm
 ## Node.js
 
 :::note
-Comes with the release after v0.9.53.
+Since v0.9.54.
 :::
 
 The **Node.js** card installs Node.js's official builds from nodejs.org, several versions side by side. Nothing is installed by default. The card offers each long-term release line that is still supported (today 22, 24 and 26), with the date its support ends. Each website then chooses its version on its own **Settings › Node.js** (see [Node.js](/website/nodejs/)).
@@ -157,6 +157,6 @@ Only the root administrator installs and removes PHP versions. Other administrat
 | "another package job is running" | Wait for it to end. |
 | **Remove** is greyed out | Websites use the version, or it is OpenLiteSpeed's default (PHP 8.3). Hover over the button to see which. |
 | A version is not in the card | This server's repositories do not offer it, or KiwiPanel does not support it (7.4 and 8.0). |
-| "Node.js 26.15.1 does not run on this server: it needs the system library libatomic.so.1" | Install the library's package (`dnf install libatomic` on AlmaLinux and Rocky, `apt install libatomic1` on Debian and Ubuntu), then install Node.js again. KiwiPanel's installer adds it from the release after v0.9.53; a server installed before may lack it (AlmaLinux 10, Ubuntu 24.04). |
+| "Node.js 26.15.1 does not run on this server: it needs the system library libatomic.so.1" | Install the library's package (`dnf install libatomic` on AlmaLinux and Rocky, `apt install libatomic1` on Debian and Ubuntu), then install Node.js again. KiwiPanel's installer adds it from v0.9.54; a server installed before may lack it (AlmaLinux 10, Ubuntu 24.04). |
 | "Node.js's checksums are not signed by a known Node.js release key" | Nothing was installed. Try again later. If it persists, Node.js's releasers changed their keys and the next KiwiPanel release brings the new ones. |
 | "Node.js 22 is chosen by …" | Choose another version on each named website's **Settings › Node.js**, then remove. |

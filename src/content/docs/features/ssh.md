@@ -11,7 +11,7 @@ Two pages, **Security › SSH Keys** and **Security › SSH Settings**, decide w
 
 Both pages read the server itself (the key files, `sshd -T`, the ports sshd listens on), never a copy kept by the panel.
 
-Website and client users have no SSH login of any kind from the release after v0.9.52: a key placed by hand in a website user's `~/.ssh` stops working, git deploy keys included. People who need a website's files use its [SFTP](/website/sftp/) tab.
+Website and client users have no SSH login of any kind from v0.9.53: a key placed by hand in a website user's `~/.ssh` stops working, git deploy keys included. People who need a website's files use its [SFTP](/website/sftp/) tab.
 
 ![An image](/static/ssh_setting.png)
 

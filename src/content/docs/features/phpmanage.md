@@ -40,7 +40,7 @@ An install or removal works as on [Applications](/settings/applications/#how-an-
 Other packages of this version in LiteSpeed's repository are listed below the table, but cannot be installed from the panel.
 
 :::note
-Installing and removing extensions this way comes with the release after v0.9.53. On v0.9.53 and older the tab installs with `apt-get` only, so it does nothing on AlmaLinux and Rocky: install from a root shell with `dnf install --disableexcludes=main lsphp84-<name>`, then press **Restart Workers**.
+Installing and removing extensions this way is there since v0.9.54. On v0.9.53 and older the tab installs with `apt-get` only, so it does nothing on AlmaLinux and Rocky: install from a root shell with `dnf install --disableexcludes=main lsphp84-<name>`, then press **Restart Workers**.
 :::
 
 ### Extensions that do not exist on AlmaLinux and Rocky

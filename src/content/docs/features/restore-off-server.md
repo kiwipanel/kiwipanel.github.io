@@ -9,7 +9,7 @@ When off-server copies are on, every website backup, database backup and KiwiPan
 This page opens those copies on **any computer**, with **nothing from the server**: no KiwiPanel, no database, no file from the server. If the server still runs, [bring the copy back from the panel](#bring-a-copy-back-while-the-server-still-runs) instead.
 
 :::note[Box]
-Box as a place comes with the release after v0.9.51.
+Box as a place is there since v0.9.52.
 :::
 
 ## What you need

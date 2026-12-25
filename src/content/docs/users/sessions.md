@@ -6,7 +6,7 @@ lastUpdated: 2026-12-19
 
 **My Profile › My sessions** lists every browser where your account is signed in to the panel right now. From there you can sign out one of them, or every one but the browser you are using.
 
-Comes with the release after v0.9.52.
+Since v0.9.53.
 
 ## Quick start
 

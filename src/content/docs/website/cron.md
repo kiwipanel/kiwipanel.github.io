@@ -4,7 +4,7 @@ description: "Run a command, WordPress's scheduled tasks or Laravel's scheduler 
 lastUpdated: 2026-12-20
 ---
 
-Comes with v0.9.52.
+Since v0.9.52.
 
 A cron job runs a command on a schedule. Each website has a **Cron jobs** tab for its own jobs. Administrators see every website's jobs, and the server's own cron jobs, on **System › Cron Jobs**.
 
@@ -20,7 +20,7 @@ A job runs as the website's own Linux user, from the website's folder, never as 
 
 ## The three types
 
-- **A command**: a command you type, run by bash in the website's folder (up to 4,096 bytes). Use full paths, or `~` for the website's folder. `php` is the website's own PHP version; `composer` and `wp` run with it once an administrator has installed them on [Settings › Applications](/settings/applications/#command-line-tools) (comes with the release after v0.9.53).
+- **A command**: a command you type, run by bash in the website's folder (up to 4,096 bytes). Use full paths, or `~` for the website's folder. `php` is the website's own PHP version; `composer` and `wp` run with it once an administrator has installed them on [Settings › Applications](/settings/applications/#command-line-tools) (since v0.9.54).
 - **WordPress's scheduled tasks (wp-cron)**: every 5 minutes, runs the WordPress events that are due, in `public_html`. While this job runs, KiwiPanel sets `DISABLE_WP_CRON` in `wp-config.php`, so WordPress stops starting its tasks on visitors' page views. When the job is off or deleted, KiwiPanel removes that line again, but only if it set it itself.
 - **Laravel's scheduler**: every minute, runs `php artisan schedule:run` in the website's folder, or in `public_html` when `artisan` is there.
 

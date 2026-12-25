@@ -6,7 +6,7 @@ lastUpdated: 2026-12-21
 
 A website's **Settings › Node.js** chooses which Node.js version that website uses: in its terminal, in its cron jobs, and for a program you run yourself. The versions themselves are installed on **Settings › Applications** by the root administrator.
 
-Comes with the release after v0.9.53.
+Since v0.9.54.
 
 ## Quick start
 

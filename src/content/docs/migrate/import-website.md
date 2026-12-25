@@ -19,7 +19,7 @@ Only the old server's encrypted copies whose seal checks out are listed. A diffe
 ## Quick start
 
 1. Open **Migrate › Import a website**.
-2. **Place**: choose one of this server's places, or **Another place: type its details** and fill in its kind (S3 storage, SFTP server, Dropbox, pCloud, Koofr, Box) and login. A typed place is used for this import only and never saved. Box comes with the release after v0.9.51; make a new Box token for the import, because Box's token works once and the old server's own token would stop working there.
+2. **Place**: choose one of this server's places, or **Another place: type its details** and fill in its kind (S3 storage, SFTP server, Dropbox, pCloud, Koofr, Box) and login. A typed place is used for this import only and never saved. Box is there since v0.9.52; make a new Box token for the import, because Box's token works once and the old server's own token would stop working there.
 3. If the old server's folder sits elsewhere in the same storage (another bucket prefix), give it under **Folder at that place**.
 4. Choose the old server's backup key file, or paste the key, and press **List the server folders**.
 5. Pick the old server's folder, then the website, then the backup. Older backups are listed too.

@@ -41,7 +41,7 @@ The panel's scan also checks your data and KiwiPanel's background work. These ch
 | `kiwipanel:storage_hard_limits` | Hard disk limits are on but the kernel does not apply them (passes while they are off) |
 | `kiwipanel:linux_users` | The websites' Linux users in the panel and on the system do not match |
 | `kiwipanel:orphan_vhosts` | A deleted website's web server configuration was left behind |
-| `kiwipanel:alerts` | No alert channel is on, a channel stopped working, or alerts are paused. Comes with the release after v0.9.51 |
+| `kiwipanel:alerts` | No alert channel is on, a channel stopped working, or alerts are paused. Since v0.9.52 |
 
 ## Read the result
 

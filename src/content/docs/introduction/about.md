@@ -34,11 +34,15 @@ KiwiPanel is still pre-alpha. The database schema can change between releases, a
 | Users | Administrators and clients, plans with limits, and disk limits per client. See [Users](/users/users/) and [Plans](/users/plans/). |
 | Server | Firewall, SSH settings and keys, Fail2ban, a health scan, service restarts after a crash, updates of KiwiPanel, OpenLiteSpeed, PHP and the system, and a [rescue token](/features/rescue-token/) for root-level changes. |
 
-Three features are on the main branch and not in a release yet:
+New in the latest releases (v0.9.54 to v0.9.56, December 2026):
 
-- **Cron jobs** per website. Comes with v0.9.52. See [Cron jobs](/website/cron/).
-- **Alerts** by email, Telegram or webhook. Comes with the release after v0.9.51. See [Notifications](/settings/notifications/).
-- **Google Drive** as an off-server place. Comes with v0.9.52. See [Off-server places](/backups/offsite-places/#google-drive).
+- **Two-factor sign-in** with an authenticator app. See [Two-factor sign-in](/users/two-factor/).
+- **PHP versions and extensions** installed and removed from the panel, **Node.js**, an **object cache** per website, Composer and WP-CLI. See [Applications](/settings/applications/).
+- **A database browser** (Adminer) for each website's databases. See [Database browser](/website/database-browser/).
+- **Safer updates**: a failed update puts back the previous release and its database, and an update waits for running backups and restores. See [Updating KiwiPanel](/features/update/).
+- **More in the `kiwi` rescue tool**: `verify`, `fix`, `unban`, `space` and `report`. See [kiwi](/reference/kiwi/).
+
+The [roadmap](/roadmap/) lists every release's changes and what comes next.
 
 ## Who it is for
 

@@ -121,7 +121,7 @@ The [Health Scan](/features/health/) check `kiwipanel:storage_hard_limits` fails
 
 Every 5 minutes KiwiPanel checks every client. When a client reaches 80 % of their disk or backup allowance, an event "*client* is near their plan's storage limit" (or "backup limit") is written to **Recent Activities**, with the figures; at 100 %, "*client* has reached their plan's storage limit". Only administrators see these events. Each is written once, and again only after the client has gone back under that level. They are written whether or not limits are enforced.
 
-Comes with the release after v0.9.51: a client at their limit can also be sent as an alert. It is off by default; turn on "A client over its plan's disk limit" on [Notifications](/settings/notifications/).
+Since v0.9.52: a client at their limit can also be sent as an alert. It is off by default; turn on "A client over its plan's disk limit" on [Notifications](/settings/notifications/).
 
 ## Who can do this
 
