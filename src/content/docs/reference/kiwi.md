@@ -100,7 +100,7 @@ Every check, restore and undo is logged to `/var/log/kiwipanel/state-restore.log
 | `kiwi network` | Whether the panel answers on its port and is ready, whether `8.8.8.8` answers a ping, whether names resolve, and the network interfaces. |
 | `kiwi db` | The panel database's size and mode, whether a process has it open, and SQLite's integrity check when `sqlite3` is installed. The check reads the database without writing anything beside it. |
 | `kiwi space` | Where the disk space went: each filesystem, then the website and database backups, KiwiPanel's own copies, uploads in progress, MariaDB's data, `/var/log`, the journal and the five largest website folders, with where to free space. A full disk is the usual reason the panel, MariaDB or OpenLiteSpeed stop. |
-| `kiwi verify` | Compares the two binaries with the SHA-256 checksums published with the installed release on GitHub, and prints both. It finds a cut or damaged file, a test build installed by hand, or an update that did not finish. Someone who took root could change `kiwi` too, so to be sure, compare the printed hashes with the release page from another computer. |
+| `kiwi verify` | Compares the two binaries, and from kiwi 1.5.0 the installed `kiwi` itself, with the SHA-256 checksums published with the installed release on GitHub, and prints both. It finds a cut or damaged file, a test build installed by hand, or an update that did not finish. Someone who took root could change `kiwi` too, so to be sure, compare the printed hashes with the release page from another computer. |
 | `kiwi report` | Writes `/root/kiwi-report-<time>.txt` (only root can read it) to send when you ask for help: versions, `kiwi status`, `kiwipanel check`, the update's state and the last 200 lines of the panel and the agent. IP addresses, email addresses, the host name, links (the panel's holds its passcode), support tokens and user names are masked, and request lines are left out. Website names stay: read it before you send it. |
 
 The panel's certificate is `/opt/kiwipanel/ssl/panel/kiwipanel.crt`. Read its end date with `openssl x509 -enddate -noout -in /opt/kiwipanel/ssl/panel/kiwipanel.crt`. A website's certificate is on its **SSL** tab.
@@ -120,6 +120,12 @@ When the panel does not open, `kiwi status` names what it finds first: the agent
 ## Ready for a disaster?
 
 `kiwi status` ends with what decides whether this server can be rebuilt elsewhere if it is lost: the age of KiwiPanel's newest own copy, whether off-server copies are on and when each place last copied, and whether those copies are encrypted to your backup decryption key. Keep that key's file away from the server.
+
+From kiwi 1.5.0 it also says whether anyone outside is told when the server goes silent: no heartbeat set, the heartbeat's last call and whether it failed, or that the panel stopped calling it. A heartbeat is set in [Settings › Notifications](/settings/notifications/); it is the one warning that still reaches you when the server is off or cut off.
+
+## A first look after a break-in
+
+`kiwi inspect --save` (kiwi 1.5.0) lists the facts to look at when the server may have been hacked: logins, root's keys, accounts, persistence, changed programs, setuid files, listeners, connections and processes, each with how completely it was read. It changes nothing and never says the server is clean. What to do first, which copy of `kiwi` to run on a suspect server, and how to read the report are on [When you think the server was hacked](/system/hacked/).
 
 ## Starting, stopping and repairing
 

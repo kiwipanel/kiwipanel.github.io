@@ -111,6 +111,7 @@ export default defineConfig({
 					['Security checks', 'features/security'],
 					['Service Health', 'features/selfheal'],
 					['Rescue terminal and file manager', 'system/rescue-terminal'],
+					['When you think the server was hacked', 'system/hacked'],
 					['Metrics, processes, network', 'system/monitoring'],
 					['Storage', 'features/monitorstorage'],
 					['Logs', 'features/log'],

@@ -406,3 +406,4 @@ Delete the decrypted files you no longer need, `box.conf` if you made one, and `
 - [Backups and Restore](/features/backup-restore/)
 - [The backup decryption key](/backups/decryption-key/)
 - [Migrate](/migrate/)
+- [When you think the server was hacked](/system/hacked/)
