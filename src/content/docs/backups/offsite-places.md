@@ -16,7 +16,7 @@ For what is backed up in the first place, see [Backups and Restore](/features/ba
 4. If the headline says **Off**, click **Turn on**.
 5. Click **Copy now**, or wait for the next backup or the hourly run.
 
-Cloudflare R2 is marked **recommended**: it is free up to 10 GB and charges nothing to download, so the weekly check and a recovery cost nothing extra.
+Cloudflare R2 is marked **recommended**: it is free up to 10 GB and charges nothing to download, so checking the copies and a recovery cost nothing extra.
 
 ![The Off-server copies page once it works: the headline Up to date at 2 places, with Copy now and Check now; under Places, a Dropbox place and a Box place, each marked up to date with its last copy, its files stored, its last check and how long it keeps copies, and the buttons Edit, Copy now and Pause](/static/offsite_copies.png)
 
@@ -163,14 +163,16 @@ Each place has its own card under **Places**:
 - A backup that would take more than about 20 hours to upload at the place's speed is not started; the place's card names it. Raise the **Speed limit** on **Backups › Settings**.
 - For Dropbox, pCloud, Koofr, Box and Google Drive, a backup larger than the free space there is not uploaded and is named on the card.
 
+![The Off-server copies page during a copy run: the headline Copying, "1 of 2 places up to date", a progress bar "Copying to the Google Drive place: 26 of 51 backups, 1.1 GB of 4.9 GB, 23%" with the backup being copied now; Details open with Copies, Copies go to, Server, Agent, rclone, Last test, Last copy and Last check; under Places, an S3 place marked up to date and a Google Drive place marked catching up, whose copies are proven by Google Drive's checksum with no download](/static/offsite_copying.jpg)
+
 A failing place is tried again later by itself: the card shows **Next attempt**, and **Copy now** tries at once.
 
 Moving to a new server? Use **Migrate › Move this server away** instead of **Copy now**: a move first takes a fresh full backup of every website and waits until every copy is checked. See [Move this server away](/migrate/move-server-away/).
 
 ## Checking the copies
 
-- **After upload**: every KiwiPanel copy is downloaded and compared with its record.
-- **Every week**: the newest copy of each website, database and KiwiPanel that was not checked yet.
+- **After upload**: every KiwiPanel copy is downloaded and compared with its record. From the release after v0.9.56, so is each new website and database copy, so **Can I restore?** counts last night's backup right away. Your provider may charge for the download.
+- **Every week**: the newest copy of each website, database and KiwiPanel that was not checked yet. Up to v0.9.56 this is the only check of website and database copies, so with daily backups **Can I restore?** can show a website's backup as several days old while a newer copy is stored: press **Check now**.
 - **Check now** downloads the newest copy of each again at every place, even when already checked, and compares it. Nothing is changed. Your provider may charge for the download.
 - **Google Drive** is the exception: its copies are checked by Drive's own SHA-256 of the stored file, with no download (see [Google Drive](#google-drive)).
 
