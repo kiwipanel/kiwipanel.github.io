@@ -8,7 +8,7 @@ A website was defaced, mail you did not send went out, your host sent an abuse n
 
 ## Before anything else
 
-1. **If abuse is happening now** (the server sends mail or attacks others): block it at your provider's firewall and keep your own way in (the provider's console). Do not reboot or power off yet: running processes and open connections are lost, and they are evidence.
+1. **If abuse is happening now** (the server sends spam or attacks others, or your mail provider warned you): block it at your provider's firewall and keep your own way in (the provider's console). Do not reboot or power off yet: running processes and open connections are lost, and they are evidence.
 2. **Keep the evidence:** take a snapshot of the disk at your provider, then run `kiwi inspect --save` (below) and copy the file it writes off the server.
 
 Run `kiwi inspect --save` before you look around by hand or change anything: a second run is a different report.
@@ -111,10 +111,17 @@ The exit code is never a verdict: 0 when every check is complete, 2 when some ch
 | Changed system programs | The package manager's own verification of system programs. |
 | Persistence, whatever its age | Units, timers, cron, sudoers, PAM, profiles, preload files, generators, drop-ins: anything not as its package or KiwiPanel shipped it, whatever its date says. |
 | Setuid, setgid, capabilities | Every such file on the local filesystems, `/tmp`, `/dev/shm` and `/run`. |
-| Listeners, outgoing connections | What listens now and on which address, and connections out now. Nothing on a server records past connections. |
+| Listeners, outgoing connections | What listens now and on which address, and connections out now, connections to port 25 (sending mail directly) named. Nothing on a server records past connections. |
 | Processes | Processes running deleted or unexpected programs, scripts run from `/tmp`, interactive shells on a network socket. |
+| Website files | Each website's document root, as its vhost names it. Listed first, across all websites: files the web server would run inside an uploads folder (`wp-content/uploads` and the like), other PHP-named files and files with the execute bit there, links leading out of the website, and `.htaccess` or `.user.ini` lines that change how files run (`auto_prepend_file`, `SetHandler`, `AddHandler`, a rewrite to another host). Then each website's PHP files changed in the window: a few listed by name, many (an update or an install) as one line with the count and dates, the full list in the saved file. Stock WordPress and LiteSpeed Cache blocks, deny-all files and "Silence is golden" stubs are counted, not listed. A file in uploads is a reason to look, not proof: a few plugins keep PHP there. |
+| Panel accounts | KiwiPanel's administrators made within the window, and how many accounts of each kind exist. An account deleted since is not there; its sign-ins still are. |
+| Panel sign-ins | Every sign-in to the panel in the window by account and address, with the failed attempts from that address; a right password stopped by a wrong two-factor code (the password is known); the busiest failing addresses; totals; and how far back the panel's record reaches. |
 
-In this version these show as `NOT CHECKED`: the websites' files, the panel's accounts and sign-ins, outgoing mail and MariaDB's accounts. It never reads WordPress's administrators: check them in WordPress itself.
+In this version MariaDB's accounts show as `NOT CHECKED`. It never reads WordPress's administrators: check them in WordPress itself.
+
+There is no mail check because KiwiPanel runs no mail server and keeps no mail log: the panel's alerts and the websites send through your own SMTP provider. Mail sent through it with a stolen password shows only in that provider's sending log, so look there. Mail sent straight from the server shows as connections to port 25 in "Outgoing connections".
+
+The panel checks read KiwiPanel's database without changing it, through `kiwipanel panel users` and `kiwipanel panel signins`. On a release without these commands they show as `UNAVAILABLE`, with the reason.
 
 What no run can tell you: whether logs were changed, whether a rootkit hides files or processes, whether the kernel or the tools were changed, which connections happened before the run.
 

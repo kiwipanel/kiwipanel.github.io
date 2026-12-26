@@ -1,7 +1,7 @@
 ---
 title: "The kiwi rescue tool"
 description: "kiwi, the bash tool at /usr/local/bin/kiwi: diagnose the panel and restore KiwiPanel's own state when no KiwiPanel program runs, and which of its commands to avoid."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-26
 ---
 
 `kiwi` is a bash script for the day the `kiwipanel` program or the panel is broken: it shows what is wrong, and it can put KiwiPanel's own state back from a copy on the server without any KiwiPanel program.
@@ -125,7 +125,7 @@ From kiwi 1.5.0 it also says whether anyone outside is told when the server goes
 
 ## A first look after a break-in
 
-`kiwi inspect --save` (kiwi 1.5.0) lists the facts to look at when the server may have been hacked: logins, root's keys, accounts, persistence, changed programs, setuid files, listeners, connections and processes, each with how completely it was read. It changes nothing and never says the server is clean. What to do first, which copy of `kiwi` to run on a suspect server, and how to read the report are on [When you think the server was hacked](/system/hacked/).
+`kiwi inspect --save` (kiwi 1.5.0) lists the facts to look at when the server may have been hacked: logins, root's keys, accounts, persistence, changed programs, setuid files, listeners, connections, processes, the websites' files, and the panel's accounts and sign-ins, each with how completely it was read. It changes nothing and never says the server is clean. What to do first, which copy of `kiwi` to run on a suspect server, and how to read the report are on [When you think the server was hacked](/system/hacked/).
 
 ## Starting, stopping and repairing
 

@@ -1,7 +1,7 @@
 ---
 title: "The kiwipanel command"
 description: "Every kiwipanel command you run as root on the server, grouped by task, with its important flags and the page that explains it."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-26
 ---
 
 `kiwipanel` is the command you run on the server, as root, for checks, repairs, recovery, moves and the few things that must not depend on the panel. Nearly everything else is done in the panel.
@@ -52,6 +52,15 @@ When the service has failed, `kiwipanel status` prints "Last failure logs:" but 
 | `kiwipanel passcode show` | Prints only "Showing KiwiPanel passcode..." today, not the passcode. |
 
 To read the passcode, use `cat /opt/kiwipanel/meta/passcode`. The address `passcode rotate` prints starts with `http://`; the panel answers on `https://`. See [First login](/introduction/web/) and [Reset Admin Password](/features/resetpassword/).
+
+## Accounts and sign-ins
+
+| Command | What it does |
+|---|---|
+| `kiwipanel panel users` | The panel's accounts: ID, user name, role, status and when each was made. `--json` prints one line of JSON with KiwiPanel's Linux accounts too, never a password hash or an email. |
+| `kiwipanel panel signins` | The panel's sign-ins, failed sign-ins and blocked addresses of the last `--days` days (30, from 1 to 90), grouped by account and address, sign-ins first. `--json` prints one line of JSON. |
+
+Both read the panel's database without changing it and work with the panel stopped. [`kiwi inspect`](/system/hacked/) uses them. `--json` and `panel signins` come with the first release after v0.9.56.
 
 ## Two-factor sign-in
 
