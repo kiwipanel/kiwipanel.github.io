@@ -127,7 +127,7 @@ export default defineConfig({
 					'Reference',
 					[
 						['kiwipanel command', 'reference/cli'],
-						['kiwi command', 'reference/kiwi'],
+						['kiwi rescue tool', 'reference/kiwi'],
 						['Lock mode', 'features/lockmode'],
 						['Reset the admin password', 'features/resetpassword'],
 						['Masking', 'features/masking'],
