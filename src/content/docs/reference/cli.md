@@ -151,7 +151,7 @@ See [Updating KiwiPanel](/features/update/) and [PHP updates](/features/update-p
 | `kiwipanel panel restore <copy>` | Puts KiwiPanel's own state back. `--only <path>` (repeatable) for single files or folders, `--yes` (`-y`) to skip typing `restore`. |
 | `kiwipanel panel restore undo` | Puts back what the last restore replaced. |
 
-`<copy>` is a name from the list, a unique start of one, `newest`, `newest-daily`, `before-update`, or the path of a copy brought back from elsewhere. When this command does not run, `kiwipanel-agent state restore <copy>` does the same restore, and after it [`kiwi restore`](/reference/kiwi/). See [Restore KiwiPanel](/features/backup-restore/#restore-kiwipanel).
+`<copy>` is a name from the list, a unique start of one, `newest`, `newest-daily`, `before-update`, or the path of a copy brought back from elsewhere. When this command does not run, `kiwipanel-agent state restore <copy>` does the same restore; when neither runs, put the release's binaries back and run [`kiwi fix`](/reference/kiwi/). See [Restore KiwiPanel](/features/backup-restore/#restore-kiwipanel).
 
 ## Off-server copies
 

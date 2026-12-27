@@ -1,7 +1,7 @@
 ---
 title: "Locations"
 description: "Where KiwiPanel keeps its programs, settings, websites, certificates, backups, logs and runtime state on the server, and what is safe to delete."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-26
 ---
 
 This page lists the folders and files KiwiPanel uses on the server, what each one is for, and whether you may delete it.
@@ -244,7 +244,7 @@ KiwiPanel's own backups do not hold this file: after `kiwipanel panel restore` o
 All of it is root's and is managed on the **Backups** pages. A differential backup's name ends with `_d` and the time of the full backup it needs. A website's undo point after a restore (`.pre_restore_<time>/`) lives in its `websites/<id>/` folder. See [Backups and Restore](/features/backup-restore/).
 
 :::caution[A KiwiPanel copy holds every secret]
-`backups/panel/` holds the panel's database **with** `data.key` and the MariaDB root password. No page can download it; restore it with `kiwipanel panel restore` or `kiwi restore`.
+`backups/panel/` holds the panel's database **with** `data.key` and the MariaDB root password. No page can download it; restore it with `kiwipanel panel restore` (or `kiwipanel-agent state restore` when that binary is broken).
 :::
 
 ### What is safe to delete
@@ -299,7 +299,7 @@ Emptied at every boot and made again by the services:
 |---|---|
 | `/usr/local/bin/kiwipanel` | A small bash wrapper that checks and runs `/opt/kiwipanel/bin/kiwipanel` (passcode, support tokens, `panel backup`/`restore`, `repair`, ...). See [The kiwipanel command](/reference/cli/). |
 | `/usr/local/bin/kiwipanel-agent` | A link to `/opt/kiwipanel/bin/kiwipanel-agent`. Started by systemd only. |
-| `/usr/local/bin/kiwi` | The diagnostic tool, in bash: `kiwi status`, `kiwi logs`, `kiwi backup list`, `kiwi restore` (see [The kiwi command](/reference/kiwi/)). It works even when the panel does not; the agent rewrites it at each start. |
+| `/usr/local/bin/kiwi` | The diagnostic tool, in bash: `kiwi status`, `kiwi logs`, `kiwi fix`, `kiwi inspect` (see [The kiwi command](/reference/kiwi/)). It works even when the panel does not; the agent writes it back at each start and every minute. |
 
 ## Logs
 

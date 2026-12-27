@@ -1,7 +1,7 @@
 ---
 title: "First login"
 description: "Open the panel for the first time, find the passcode and password again, and the few commands you need in a root shell."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-26
 ---
 
 How to open the panel after installation, and how to get back in when you have lost the passcode or the password.
@@ -80,7 +80,7 @@ Nearly everything is done in the panel. The `kiwipanel` command, run as root on 
 | `kiwipanel support generate` | A 4-hour token for someone helping you to read the full health report. |
 | `kiwipanel maintain lock`, `unlock` | Turns the web interface off, then on again. |
 
-The `kiwi` command is a small diagnostic tool that works even when the panel does not: `kiwi status`, `kiwi logs`, `kiwi backup list`, `kiwi restore`. See [the `kiwi` command](/reference/kiwi/), and [The kiwipanel command](/reference/cli/) for every command.
+The `kiwi` command is a small diagnostic tool that works even when the panel does not: `kiwi status`, `kiwi logs`, `kiwi fix`, `kiwi inspect`. See [the `kiwi` command](/reference/kiwi/), and [The kiwipanel command](/reference/cli/) for every command.
 
 ## Troubleshooting
 

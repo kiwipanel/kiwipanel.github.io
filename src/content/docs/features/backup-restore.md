@@ -1,7 +1,7 @@
 ---
 title: "Backups and Restore"
 description: "What KiwiPanel backs up, where each backup lives, and the four Backups pages: This server, Off-server copies, Restore and Settings."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-26
 ---
 
 This page is the overview of backups on a KiwiPanel server: what is backed up, where it is kept, and how to bring it back. One website's **Backups** tab has its own page: [The Backups tab](/website/backup/).
@@ -167,7 +167,7 @@ Use the first that runs:
 
 1. `kiwipanel panel restore <copy>`, normally.
 2. `kiwipanel-agent state restore <copy>`: the same restore built into the agent, for when the `kiwipanel` binary is broken. The updater installs and checks the agent first, so it is the likelier one to work after a failed update.
-3. `kiwi restore <copy>`: the same steps in bash, for copies on this server. Also `kiwi backup list`, `kiwi backup check <copy>` and `kiwi restore undo`.
+3. When neither program runs: put the release's binaries back (download them into `/opt/kiwipanel/bin`, then [`kiwi fix`](/reference/kiwi/)), then step 1. kiwi 1.4.0 and older also had a `kiwi restore`; it was removed in kiwi 1.5.0.
 4. The manual steps in `README-RESTORE.txt` inside every copy:
 
    ```bash
