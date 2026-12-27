@@ -1,7 +1,7 @@
 ---
 title: "Creating a Website"
 description: "Create a PHP, reverse proxy or static website in KiwiPanel, with its domain, owner, optional database and WordPress, and follow its provisioning step by step."
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-27
 ---
 
 **Websites › Create Website** makes a new website: an isolated Linux user, the website's folders, the OpenLiteSpeed configuration and, if you ask, a MariaDB database and WordPress.
@@ -194,9 +194,7 @@ Open the website from **Websites › All Websites**. Which tabs it has depends o
 | **Activity** | yes | yes | yes | [Activity](/website/activity/) |
 | **Settings** | yes | yes | yes | [Settings](/website/settings/) |
 
-:::note[Some website settings are not applied yet]
-Several cards of the **Settings** tab are saved but change nothing on the web server yet: suspending a website only marks it, and it stays online. [The Settings tab](/website/settings/) says which cards work. This is planned; see the [roadmap](/roadmap/). The index files chosen for a static site at creation are applied.
-:::
+To take a website offline without deleting it, an administrator can suspend it: see [Suspend](/website/settings/#suspend).
 
 ## Deleting a website
 
