@@ -136,9 +136,9 @@ Only the root administrator.
 
 ## From a cPanel hosting account
 
-A shared-hosting account has no root login, so KiwiPanel signs in to cPanel itself and copies the files and databases straight to this server (comes with v0.9.59). Nothing is stored in the cPanel account, so this works even when the account is completely full.
+A shared-hosting account has no root login, so KiwiPanel signs in to cPanel itself and **streams** the files and databases straight to this server (comes with v0.9.59): cPanel sends them while it packs them, and they are saved here as they arrive. No backup is stored in the cPanel account, so this works even when the account is completely full.
 
-### Copy the websites straight from cPanel
+### Stream the websites straight from cPanel
 
 1. Open **Migrate › From another panel** and choose **A cPanel hosting account**.
 2. Give the cPanel address as your browser shows it (usually with port 2083), the user name and the password, and press **Sign in**.
