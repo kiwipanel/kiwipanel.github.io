@@ -1,7 +1,7 @@
 ---
 title: "Migrate"
 description: "Bring websites to this server from another KiwiPanel server or another panel, or move this server away, and pick the right page for it."
-lastUpdated: 2026-12-20
+lastUpdated: 2026-12-30
 ---
 
 The **Migrate** menu brings websites to this server from somewhere else: one website, a whole KiwiPanel server with its owners, or websites from another panel. It also prepares this server when it is the one being moved away.
@@ -19,6 +19,10 @@ Ask where the websites are now.
 | A whole KiwiPanel server, and this is the old server | [Migrate › Move this server away](/migrate/move-server-away/) |
 | A cPanel hosting account, aaPanel, CyberPanel, HestiaCP, FastPanel, CloudPanel, LarVPS, Virtualmin, WPTangToc OLS, or nginx or Apache set up by hand | [Migrate › From another panel](/migrate/other-panel/) |
 | Plesk or DirectAdmin | Not yet: create the website here, upload its files with the file manager and import its database on its **Database** tab. Planned, see the [roadmap](/roadmap/). |
+
+### From cPanel shared hosting
+
+Sign in to cPanel on **From another panel** and KiwiPanel copies the account's websites and databases straight here. It needs no root login and no backup in the account, so a full hosting account works too. See [From a cPanel hosting account](/migrate/other-panel/#from-a-cpanel-hosting-account).
 
 ### Moving a whole KiwiPanel server
 

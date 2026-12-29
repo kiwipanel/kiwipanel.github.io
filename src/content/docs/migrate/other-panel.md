@@ -1,7 +1,7 @@
 ---
 title: "From Another Panel"
 description: "Import websites from cPanel, aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, LarVPS, Virtualmin, WPTangToc OLS or a hand-built nginx or Apache server, checked against the old site before they open."
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-30
 ---
 
 **Migrate › From another panel** brings websites from a server that does not run KiwiPanel: one website, or several one after another. This server connects to the old server over SSH, exports each website there, brings it back, imports it as a new website of a client you choose, compares it with what the old server answered, and opens it. Each website gets a report of what is left for you to do.
@@ -20,7 +20,7 @@ From another KiwiPanel server, use [Import a website](/migrate/import-website/) 
 | FastPanel | |
 | HestiaCP | |
 | LarVPS | Websites that only redirect and Node.js apps are listed but not ticked. |
-| cPanel | A hosting account, from its own full backup file: no root needed. See [From a cPanel hosting account](#from-a-cpanel-hosting-account). |
+| cPanel | A hosting account: sign in, and its websites are copied straight here. No root, no SSH, and no free room in the account needed. See [From a cPanel hosting account](#from-a-cpanel-hosting-account). |
 | Virtualmin | Apache or nginx, sub-servers and alias servers. A disabled server is listed but not ticked. |
 | WPTangToc OLS | |
 | nginx or Apache set up by hand | Websites are found from the web server's configuration. A website it misses can be given by hand. |
@@ -136,30 +136,47 @@ Only the root administrator.
 
 ## From a cPanel hosting account
 
-A shared-hosting account has no root login, so KiwiPanel reads the full backup cPanel makes.
+A shared-hosting account has no root login, so KiwiPanel signs in to cPanel itself and copies the files and databases straight to this server (comes with v0.9.59). Nothing is stored in the cPanel account, so this works even when the account is completely full.
 
-### Sign in to cPanel
+### Copy the websites straight from cPanel
 
 1. Open **Migrate › From another panel** and choose **A cPanel hosting account**.
-2. Give the cPanel address as your browser shows it (usually with port 2083), the user name and the password.
-3. Choose **Use this backup** beside one the account already has, or **Make a new backup** and wait until cPanel has finished it.
+2. Give the cPanel address as your browser shows it (usually with port 2083), the user name and the password, and press **Sign in**.
+3. Press **Copy all websites to this server**. The page shows how much has come. No website is created yet.
+4. The account's websites are listed: the main domain, addon domains and subdomains, each with its databases. Tick the ones you want, choose the client, type the number of websites and press **Import**.
+5. Open each website's **Report**, do its next steps, then point DNS here.
 
-KiwiPanel downloads the backup, signs out and lists the account's websites. The password is held in memory until then and never stored. KiwiPanel deletes nothing in the account: a backup it had made stays there until you remove it in cPanel.
+The password is held in memory until the copy is done and never stored. The account is only read: the old websites keep running, unchanged.
 
-- cPanel cannot send only the rest of a cut download, so it starts again, up to three times.
-- A new backup is refused when the account has less room left than it holds: a full account stops its own websites.
-- An account with two-factor sign-in cannot be used this way yet. Give the backup file instead.
+Good to know:
 
-### Or give the backup file yourself
+- **Room on this server**: it holds the compressed copy and the imported websites side by side for a while. KiwiPanel checks the room first, and deletes the copy once its websites are in, when you close it, or after a day.
+- **Time**: it depends on the hosting company's line. cPanel always sends the whole home folder, so mail, caches and old backups add to the time even though KiwiPanel does not keep them.
+- **A cut connection**: cPanel cannot send only the rest, so the home folder or database being copied starts again, up to three times.
+- **Changes during the copy**: what a website writes after its files or database were copied does not come. For a shop or a busy site, pause it first.
+- **Two-factor sign-in** is not supported yet: give the backup file instead.
+- **Some hosts turn cPanel's backup page off.** Then this copy is not available: ask the host for a full backup.
+
+cPanel's websites are not compared with the old ones, as those from a server are. Look through each website here before you change DNS.
+
+### Use a full backup stored in cPanel
+
+After signing in, open **Or use a full backup stored in cPanel**. Press **Use this backup** beside one the account already has, or **Make a new backup** and wait until cPanel has finished it. This way needs free room in the account: a new backup is refused when there is less room left than the account holds, because a full account stops its own websites.
+
+KiwiPanel deletes nothing in the account: a backup it had made stays there until you remove it in cPanel.
+
+### Upload a backup file
 
 1. In cPanel, open **Backup** (or **Backup Wizard**) and choose **Download a Full Account Backup**. Some hosts turn this off: ask them for one. A home folder or database backup alone is not enough.
 2. When it is ready, download `backup-….tar.gz`. Do not unpack it.
-3. Here, open **Migrate › From another panel**, choose **A cPanel hosting account**, open **Or give the backup file yourself**, and choose the file. A file over 50 GB can be copied by root into the folder the page names.
+3. Here, open **Migrate › From another panel**, choose **A cPanel hosting account**, open **Or upload a backup file**, and choose the file. A file over 50 GB can be copied by root into the folder the page names.
 4. Its websites are listed: the main domain, addon domains and subdomains, each with its databases. Tick the ones you want and import them.
 
-What comes: files, databases, the certificate when it is still valid, passwords on folders, and folders the website's `.htaccess` kept private. WordPress is pointed at its new database for you. Mail and cron jobs do not come: the report says what to set up.
+### What comes from cPanel
 
-The file holds the whole account, mail and password hashes included. KiwiPanel deletes the uploaded copy once its websites are in, when you close it, or after a day.
+Files, databases, the certificate when it is still valid, passwords on folders, and folders the website's `.htaccess` kept private. WordPress is pointed at its new database for you. Mail and cron jobs do not come: the report says what to set up.
+
+An uploaded file holds the whole account, mail and password hashes included. KiwiPanel deletes the uploaded copy once its websites are in, when you close it, or after a day.
 
 ## Related
 

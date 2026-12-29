@@ -133,7 +133,7 @@ The latest release is **v0.9.56** (25 December 2026).
 - [x] WordPress staging copies with refresh from production
 - [x] Import one website from another KiwiPanel
 - [x] Move a whole KiwiPanel server, through a backup place or directly over SSH (streamed)
-- [x] Import from cPanel (sign in, or an account's full backup), aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, LarVPS, Virtualmin, WPTangToc OLS and servers set up by hand (nginx or Apache)
+- [x] Import from cPanel (copied straight from the account, even a full one, or from its full backup), aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, LarVPS, Virtualmin, WPTangToc OLS and servers set up by hand (nginx or Apache)
 - [ ] DirectAdmin import, then Plesk
 - [ ] Push a staging copy back to production
 - [ ] An attached disk as a backup place
