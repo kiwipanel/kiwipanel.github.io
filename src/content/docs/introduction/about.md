@@ -30,7 +30,7 @@ KiwiPanel is still pre-alpha. The database schema can change between releases, a
 | WordPress | One-click install, and the [WordPress Toolkit](/wordpress/toolkit/): updates with a backup first and an automatic restore, file checksum checks, a one-time login, hardening, fixing WordPress's address, and [staging copies](/wordpress/staging/) you can refresh from production. |
 | Databases | MariaDB for each website, with backups, imports, and restores that can be undone. See [Database](/website/database/) and [MariaDB](/features/mariadb/). |
 | Backups | Full or files-only website backups, differential backups, a restore page with Undo, and encrypted copies to up to 3 places at once: S3-compatible storage, SFTP, Google Drive, Dropbox, pCloud, Koofr or Box. See [Backups and Restore](/features/backup-restore/). |
-| Migration | Import one website or a whole KiwiPanel server, or bring websites from aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, Virtualmin, WPTangToc OLS, or nginx and Apache set up by hand. See [Migrate](/migrate/). |
+| Migration | Import one website or a whole KiwiPanel server, or bring websites from cPanel, aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, LarVPS, Virtualmin, WPTangToc OLS, or nginx and Apache set up by hand. See [Migrate](/migrate/). |
 | Users | Administrators and clients, plans with limits, and disk limits per client. See [Users](/users/users/) and [Plans](/users/plans/). |
 | Server | Firewall, SSH settings and keys, Fail2ban, a health scan, service restarts after a crash, updates of KiwiPanel, OpenLiteSpeed, PHP and the system, and a [rescue token](/features/rescue-token/) for root-level changes. |
 

@@ -1,6 +1,6 @@
 ---
 title: "From Another Panel"
-description: "Import websites from aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, Virtualmin, WPTangToc OLS or a hand-built nginx or Apache server, checked against the old site before they open."
+description: "Import websites from cPanel, aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, LarVPS, Virtualmin, WPTangToc OLS or a hand-built nginx or Apache server, checked against the old site before they open."
 lastUpdated: 2026-12-12
 ---
 
@@ -19,11 +19,13 @@ From another KiwiPanel server, use [Import a website](/migrate/import-website/) 
 | CyberPanel | |
 | FastPanel | |
 | HestiaCP | |
+| LarVPS | Websites that only redirect and Node.js apps are listed but not ticked. |
+| cPanel | A hosting account, from its own full backup file: no root needed. See [From a cPanel hosting account](#from-a-cpanel-hosting-account). |
 | Virtualmin | Apache or nginx, sub-servers and alias servers. A disabled server is listed but not ticked. |
 | WPTangToc OLS | |
 | nginx or Apache set up by hand | Websites are found from the web server's configuration. A website it misses can be given by hand. |
 
-The old server must be Linux on x86_64 or aarch64. cPanel, Plesk and DirectAdmin are not read yet (see the [roadmap](/roadmap/)).
+The old server must be Linux on x86_64 or aarch64. Plesk and DirectAdmin are not read yet (see the [roadmap](/roadmap/)).
 
 ## Quick start
 
@@ -69,7 +71,9 @@ A website that fails or is refused is skipped, and the rest go on. While a batch
 - **Dot files and folders** (`.env`, `.git`, `.svn`, `.hg`, `.ht…`) are refused on the website from the moment it is made.
 - Folders the old server protected with a password stay closed (403) here: set their users again on the website's password protection page.
 
-It never brings mail, mailboxes, the DNS zone, the old web server's own settings (kept as text in the report, never applied), a proxy website's backend program, cron jobs, or a certificate. Issue the certificate on the website's **SSL** tab once the domain points here; Force HTTPS stays off until then.
+It never brings mail, mailboxes, the DNS zone, the old web server's own settings (kept as text in the report, never applied), a proxy website's backend program, or cron jobs.
+
+The website's certificate comes with it when it covers the domain, has at least a week left and is not self-signed, so HTTPS works here before you change DNS. Otherwise issue one on the website's **SSL** tab once the domain points here. Force HTTPS stays off until you turn it on.
 
 The old server's cron jobs are listed: those of no website on this page, and each website's own on its **Cron jobs** tab, under **Jobs on the old server**, with **Add as a job** (cron jobs come with v0.9.52). Turn each off on the old server once the domain points here, or it runs twice.
 
@@ -110,7 +114,7 @@ A website the old server does not list can be given by hand under **A website it
 
 ## A compromised old server
 
-An import from another panel never carries a database password or a certificate, so ticking **The old server may have been compromised** changes nothing it does. The website's files still come from the old server: check them before you rely on them.
+An import from another panel never carries a database password. Tick **The old server may have been compromised** and its certificate is left behind too. The website's files still come from the old server: check them before you rely on them.
 
 ## Who can do this
 
@@ -129,6 +133,33 @@ Only the root administrator.
 | A website was skipped: "a website for … already exists here" | A website here already has that domain. It is never touched. If it is in **Recently deleted**, restore it there or delete it permanently there first. |
 | A website the old server does not list | Give it by hand (see above). |
 | The bundle is refused after 7 days | Its key has expired: make a new key and export again. |
+
+## From a cPanel hosting account
+
+A shared-hosting account has no root login, so KiwiPanel reads the full backup cPanel makes.
+
+### Sign in to cPanel
+
+1. Open **Migrate › From another panel** and choose **A cPanel hosting account**.
+2. Give the cPanel address as your browser shows it (usually with port 2083), the user name and the password.
+3. Choose **Use this backup** beside one the account already has, or **Make a new backup** and wait until cPanel has finished it.
+
+KiwiPanel downloads the backup, signs out and lists the account's websites. The password is held in memory until then and never stored. KiwiPanel deletes nothing in the account: a backup it had made stays there until you remove it in cPanel.
+
+- cPanel cannot send only the rest of a cut download, so it starts again, up to three times.
+- A new backup is refused when the account has less room left than it holds: a full account stops its own websites.
+- An account with two-factor sign-in cannot be used this way yet. Give the backup file instead.
+
+### Or give the backup file yourself
+
+1. In cPanel, open **Backup** (or **Backup Wizard**) and choose **Download a Full Account Backup**. Some hosts turn this off: ask them for one. A home folder or database backup alone is not enough.
+2. When it is ready, download `backup-….tar.gz`. Do not unpack it.
+3. Here, open **Migrate › From another panel**, choose **A cPanel hosting account**, open **Or give the backup file yourself**, and choose the file. A file over 50 GB can be copied by root into the folder the page names.
+4. Its websites are listed: the main domain, addon domains and subdomains, each with its databases. Tick the ones you want and import them.
+
+What comes: files, databases, the certificate when it is still valid, passwords on folders, and folders the website's `.htaccess` kept private. WordPress is pointed at its new database for you. Mail and cron jobs do not come: the report says what to set up.
+
+The file holds the whole account, mail and password hashes included. KiwiPanel deletes the uploaded copy once its websites are in, when you close it, or after a day.
 
 ## Related
 
