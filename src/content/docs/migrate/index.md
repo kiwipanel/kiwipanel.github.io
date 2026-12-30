@@ -17,12 +17,16 @@ Ask where the websites are now.
 | One website, in another KiwiPanel server's off-server backups | [Migrate › Import a website](/migrate/import-website/) |
 | A whole KiwiPanel server, and this is the new server | [Migrate › Move a server here](/migrate/move-server-here/) |
 | A whole KiwiPanel server, and this is the old server | [Migrate › Move this server away](/migrate/move-server-away/) |
-| A cPanel hosting account, aaPanel, CyberPanel, HestiaCP, FastPanel, CloudPanel, LarVPS, Virtualmin, WPTangToc OLS, or nginx or Apache set up by hand | [Migrate › From another panel](/migrate/other-panel/) |
-| Plesk or DirectAdmin | Not yet: create the website here, upload its files with the file manager and import its database on its **Database** tab. Planned, see the [roadmap](/roadmap/). |
+| A cPanel or DirectAdmin hosting account, aaPanel, CyberPanel, HestiaCP, FastPanel, CloudPanel, LarVPS, Virtualmin, WPTangToc OLS, or nginx or Apache set up by hand | [Migrate › From another panel](/migrate/other-panel/) |
+| Plesk | Not yet: create the website here, upload its files with the file manager and import its database on its **Database** tab. Planned, see the [roadmap](/roadmap/). |
 
 ### From cPanel shared hosting
 
 Sign in to cPanel on **From another panel** and KiwiPanel copies the account's websites and databases straight here. It needs no root login and no backup in the account, so a full hosting account works too. See [From a cPanel hosting account](/migrate/other-panel/#from-a-cpanel-hosting-account).
+
+### From DirectAdmin shared hosting
+
+Sign in to DirectAdmin with a login key on **From another panel**, tick the websites and databases you want, and KiwiPanel copies them straight here. It needs no root login and stores nothing in the account. See [From a DirectAdmin hosting account](/migrate/other-panel/#from-a-directadmin-hosting-account).
 
 ### Moving a whole KiwiPanel server
 

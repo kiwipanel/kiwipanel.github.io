@@ -1,6 +1,6 @@
 ---
 title: "From Another Panel"
-description: "Import websites from cPanel, aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, LarVPS, Virtualmin, WPTangToc OLS or a hand-built nginx or Apache server, checked against the old site before they open."
+description: "Import websites from cPanel, DirectAdmin, aaPanel, CloudPanel, CyberPanel, FastPanel, HestiaCP, LarVPS, Virtualmin, WPTangToc OLS or a hand-built nginx or Apache server, checked against the old site before they open."
 lastUpdated: 2026-12-30
 ---
 
@@ -21,11 +21,12 @@ From another KiwiPanel server, use [Import a website](/migrate/import-website/) 
 | HestiaCP | |
 | LarVPS | Websites that only redirect and Node.js apps are listed but not ticked. |
 | cPanel | A hosting account: sign in, and its websites are copied straight here. No root, no SSH, and no free room in the account needed. See [From a cPanel hosting account](#from-a-cpanel-hosting-account). |
+| DirectAdmin | A hosting account: sign in with a login key, choose the websites and databases, and they are copied straight here. No root, no SSH. See [From a DirectAdmin hosting account](#from-a-directadmin-hosting-account). |
 | Virtualmin | Apache or nginx, sub-servers and alias servers. A disabled server is listed but not ticked. |
 | WPTangToc OLS | |
 | nginx or Apache set up by hand | Websites are found from the web server's configuration. A website it misses can be given by hand. |
 
-The old server must be Linux on x86_64 or aarch64. Plesk and DirectAdmin are not read yet (see the [roadmap](/roadmap/)).
+The old server must be Linux on x86_64 or aarch64. Plesk is not read yet (see the [roadmap](/roadmap/)).
 
 ## Quick start
 
@@ -68,6 +69,7 @@ A website that fails or is refused is skipped, and the rest go on. While a batch
 - The website's **document folder**. Files and folders beside it (an app's code outside `public_html`, a `.env` in the home folder) stay on the old server: the report names them, and you copy them beside `public_html` yourself.
 - Its **databases**, each with a **new name and password** here. WordPress's `wp-config.php` is rewritten for them; another application's configuration (`.env` or similar) is yours to change.
 - Its other domain names, its PHP version where it is installed here (else the closest), and its **rewrite rules** in `.htaccess`. A WordPress website gets WordPress's own rewrite rules.
+- The **redirects** in its `.htaccess` files (`Redirect`, `RedirectMatch`, `RedirectPermanent`; comes with v0.9.59). This server's web server does not read those lines, so KiwiPanel adds each as a row on the website's **Rewrite rules** page. One it cannot translate is named in the report.
 - **Dot files and folders** (`.env`, `.git`, `.svn`, `.hg`, `.ht…`) are refused on the website from the moment it is made.
 - Folders the old server protected with a password stay closed (403) here: set their users again on the website's password protection page.
 
@@ -151,8 +153,9 @@ The password is held in memory until the copy is done and never stored. The acco
 Good to know:
 
 - **Room on this server**: it holds the compressed copy and the imported websites side by side for a while. KiwiPanel checks the room first, and deletes the copy once its websites are in, when you close it, or after a day.
-- **Time**: it depends on the hosting company's line. cPanel always sends the whole home folder, so mail, caches and old backups add to the time even though KiwiPanel does not keep them.
+- **Time**: it depends on the hosting company's line. cPanel always sends the whole home folder, so mail, caches and old backups add to the time even though KiwiPanel does not keep them. The page says how much that is before the copy starts. An old full backup is often the largest part: delete it in cPanel first if you no longer need it.
 - **A cut connection**: cPanel cannot send only the rest, so the home folder or database being copied starts again, up to three times.
+- **Files the account cannot read**: cPanel leaves them out without saying so. KiwiPanel compares each website with the account's own list, and the website's report names what did not come.
 - **Changes during the copy**: what a website writes after its files or database were copied does not come. For a shop or a busy site, pause it first.
 - **Two-factor sign-in** is not supported yet: give the backup file instead.
 - **Some hosts turn cPanel's backup page off.** Then this copy is not available: ask the host for a full backup.
@@ -177,6 +180,28 @@ KiwiPanel deletes nothing in the account: a backup it had made stays there until
 Files, databases, the certificate when it is still valid, passwords on folders, and folders the website's `.htaccess` kept private. WordPress is pointed at its new database for you. Mail and cron jobs do not come: the report says what to set up.
 
 An uploaded file holds the whole account, mail and password hashes included. KiwiPanel deletes the uploaded copy once its websites are in, when you close it, or after a day.
+
+## From a DirectAdmin hosting account
+
+KiwiPanel signs in to DirectAdmin and copies the websites and databases **you choose** straight to this server (comes with v0.9.59). Only what you tick is downloaded, nothing is stored in the account, and nothing there is changed or deleted.
+
+1. In DirectAdmin, open **Login Keys** and make a key that allows all commands and expires tomorrow. The account's password works too, unless it uses two-factor sign-in.
+2. Here, open **Migrate › From another panel** and choose **A DirectAdmin hosting account**.
+3. Give the address as your browser shows it (usually with port 2222), the user name and the key, and press **Sign in**. A reseller or an administrator writes `reseller|user` as the user name.
+4. Tick the websites. The databases they use are ticked for you. Press **Copy to this server**.
+5. When the copy is here, choose which websites to import and press **Import**.
+6. Delete the login key in DirectAdmin.
+
+Good to know:
+
+- **Room in the account**: none is needed. DirectAdmin sends the files while it packs them, and KiwiPanel does not use its backup feature.
+- **Room on this server**: for a while it holds about three times the size of the largest website you import. The page warns you before the copy when that may not fit.
+- **The key is never stored.** KiwiPanel keeps it in memory until the copy ends. Sign in again for another copy, or if KiwiPanel restarted during one.
+- **A cut connection**: the part being copied starts again, up to three times. A folder over 1 GB comes in parts, so little is repeated.
+- **Files DirectAdmin cannot read**: it leaves them out without saying so. KiwiPanel compares the numbers, and the website's report names what did not come.
+- **Mail is not copied**, nor the websites' logs and statistics. Scheduled jobs and DNS records are listed in the report.
+
+The websites are not compared with the old ones, as those from a server are. Look through each website here before you change DNS, and keep the old hosting until you have.
 
 ## Related
 
