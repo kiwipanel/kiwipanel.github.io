@@ -81,6 +81,12 @@ Scheduled backups run at low disk and CPU priority. The server runs at most two 
 
 With **A full backup every** set to 7, 14 or 30, each scheduled backup between two full ones is a **differential**: it holds only the files changed since the last full backup. With **Full Backup** as the type, it also holds each database in full. A differential of a large website with few changes is small and quick.
 
+![Eight days of backups in three sets. Full X on day 1, then differentials 1 and 2, both pointing to X. Full Y on day 4, then differentials 3 and 4, both pointing to Y. Full Z on day 7, then differential 5, pointing to Z. Below: restoring day 6 reads Full Y and 4 only; backup 5 cannot be used with Full X; deleting 3 loses only day 5, and Full Y is kept while 3 or 4 needs it.](/static/differential_backups.svg)
+
+Each differential holds every change since **its own** full backup, not since the previous differential. So a restore always reads exactly two files: the differential and its full backup. The differentials in between are not needed, and a differential never works with any other full backup.
+
+![Choosing A full backup every. Which number to choose: daily backups of a website that changes every day, 7; daily backups of a website that changes little, 14 or 30; weekly backups of a large website, 7; weekly backups of a small website, or monthly backups, every backup; any website under about 100 MB, every backup. What 14 daily backups take for a website of 284 MB with differentials of about 1.1 MB: every backup full, 4.0 GB; a full backup every 7, about 0.58 GB. Good habits: choose how many to keep by how far back you need to go; copy off the server to two places and bring one copy back once; a downloaded differential is the changes only, so download its full backup too.](/static/differential_backups_choose.svg)
+
 - A differential is restored together with its full backup. Its row says which full backup it needs.
 - A full backup cannot be deleted while a differential still needs it. Its row says how many differentials need it. Delete those first.
 - Because of that, a website can keep more backups than the number to keep, until the full backup's last differential is deleted.

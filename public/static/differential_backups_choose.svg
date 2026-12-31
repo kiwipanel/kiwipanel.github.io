@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 530" width="890" height="530" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Choosing A full backup every</title>
+  <desc id="d">Which number to choose: daily backups of a website that changes every day, 7; daily backups of a website that changes little, 14 or 30; weekly backups of a large website, 7; weekly backups of a small website or monthly backups, every backup; any website under about 100 MB, every backup. What 14 daily backups take for a website of 284 MB: every backup full, 4.0 GB; a full backup every 7, about 0.58 GB. Good habits: choose how many to keep by how far back you need to go; copy off the server to two places and bring one copy back once; a downloaded differential is the changes only.</desc>
+
+  <rect x="0.5" y="0.5" width="889" height="529" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="40" y="38" font-size="19" font-weight="600" fill="#1e293b">Choosing “A full backup every”</text>
+  <text x="40" y="62" font-size="14" fill="#475569">Backups tab › Automatic Backups › Configure. Only scheduled backups use it: Create Backup is always full.</text>
+
+  <!-- left: which number -->
+  <text x="40" y="104" font-size="15" font-weight="600" fill="#1e293b">Which number to choose</text>
+  <g stroke="#e2e8f0">
+    <line x1="40" y1="116" x2="470" y2="116"/>
+    <line x1="40" y1="162" x2="470" y2="162"/>
+    <line x1="40" y1="208" x2="470" y2="208"/>
+    <line x1="40" y1="254" x2="470" y2="254"/>
+    <line x1="40" y1="300" x2="470" y2="300"/>
+    <line x1="40" y1="346" x2="470" y2="346"/>
+  </g>
+  <g font-size="14" fill="#1e293b" font-weight="600">
+    <text x="40" y="136">Daily, changes every day</text>
+    <text x="40" y="182">Daily, changes little</text>
+    <text x="40" y="228">Weekly, large website</text>
+    <text x="40" y="274">Weekly small website, or monthly</text>
+    <text x="40" y="320">Any website under about 100 MB</text>
+  </g>
+  <g font-size="12.5" fill="#64748b">
+    <text x="40" y="153">Shop, forum, news, a site with daily uploads</text>
+    <text x="40" y="199">Company site, blog, documentation</text>
+    <text x="40" y="245">A new full about every 7 weeks</text>
+    <text x="40" y="291">Otherwise a restore needs a full months old</text>
+    <text x="40" y="337">Fulls cost little; nothing depends on another file</text>
+  </g>
+  <g fill="#e7f0fb" stroke="#206bc4" stroke-width="1.2">
+    <rect x="426" y="126" width="44" height="26" rx="13"/>
+    <rect x="384" y="172" width="86" height="26" rx="13"/>
+    <rect x="426" y="218" width="44" height="26" rx="13"/>
+    <rect x="356" y="264" width="114" height="26" rx="13"/>
+    <rect x="356" y="310" width="114" height="26" rx="13"/>
+  </g>
+  <g font-size="13.5" font-weight="600" fill="#1e3a5f" text-anchor="middle">
+    <text x="448" y="144">7</text>
+    <text x="427" y="190">14 or 30</text>
+    <text x="448" y="236">7</text>
+    <text x="413" y="282">Every backup</text>
+    <text x="413" y="328">Every backup</text>
+  </g>
+
+  <!-- right: what it takes -->
+  <text x="510" y="104" font-size="15" font-weight="600" fill="#1e293b">What 14 daily backups take</text>
+  <text x="510" y="126" font-size="12.5" fill="#64748b">A website of 284 MB whose differentials are about</text>
+  <text x="510" y="143" font-size="12.5" fill="#64748b">1.1 MB each, measured on a real server.</text>
+
+  <text x="510" y="176" font-size="13.5" font-weight="600" fill="#1e293b">Every backup full</text>
+  <g fill="#206bc4">
+    <rect x="510" y="186" width="21" height="26" rx="3"/>
+    <rect x="533" y="186" width="21" height="26" rx="3"/>
+    <rect x="556" y="186" width="21" height="26" rx="3"/>
+    <rect x="579" y="186" width="21" height="26" rx="3"/>
+    <rect x="602" y="186" width="21" height="26" rx="3"/>
+    <rect x="625" y="186" width="21" height="26" rx="3"/>
+    <rect x="648" y="186" width="21" height="26" rx="3"/>
+    <rect x="671" y="186" width="21" height="26" rx="3"/>
+    <rect x="694" y="186" width="21" height="26" rx="3"/>
+    <rect x="717" y="186" width="21" height="26" rx="3"/>
+    <rect x="740" y="186" width="21" height="26" rx="3"/>
+    <rect x="763" y="186" width="21" height="26" rx="3"/>
+    <rect x="786" y="186" width="21" height="26" rx="3"/>
+    <rect x="809" y="186" width="21" height="26" rx="3"/>
+  </g>
+  <text x="510" y="232" font-size="13" fill="#475569">14 × 284 MB = <tspan font-weight="600" fill="#1e293b">4.0 GB</tspan></text>
+
+  <text x="510" y="268" font-size="13.5" font-weight="600" fill="#1e293b">A full backup every 7</text>
+  <rect x="510" y="278" width="21" height="26" rx="3" fill="#206bc4"/>
+  <g fill="#e7f0fb" stroke="#206bc4" stroke-width="1">
+    <rect x="534.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="541.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="548.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="555.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="562.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="569.5" y="285.5" width="4" height="18" rx="1"/>
+  </g>
+  <rect x="577" y="278" width="21" height="26" rx="3" fill="#206bc4"/>
+  <g fill="#e7f0fb" stroke="#206bc4" stroke-width="1">
+    <rect x="601.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="608.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="615.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="622.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="629.5" y="285.5" width="4" height="18" rx="1"/>
+    <rect x="636.5" y="285.5" width="4" height="18" rx="1"/>
+  </g>
+  <text x="510" y="324" font-size="13" fill="#475569">2 × 284 MB + 12 × 1.1 MB ≈ <tspan font-weight="600" fill="#1e293b">0.58 GB</tspan></text>
+  <text x="510" y="342" font-size="12" fill="#94a3b8">Differentials drawn larger than their size.</text>
+
+  <line x1="40" y1="372" x2="850" y2="372" stroke="#e2e8f0"/>
+  <text x="40" y="402" font-size="15" font-weight="600" fill="#1e293b">Good habits</text>
+
+  <g font-size="14.5" fill="#1e293b">
+    <circle cx="50" cy="427" r="4" fill="#206bc4"/>
+    <text x="66" y="432"><tspan font-weight="600">Keep:</tspan> choose “Scheduled backups to keep” by how far back you need to go. A full stays while its differentials need it.</text>
+    <circle cx="50" cy="459" r="4" fill="#206bc4"/>
+    <text x="66" y="464"><tspan font-weight="600">Off the server:</tspan> copy to two places, and bring one copy back once to prove your key file opens it.</text>
+    <circle cx="50" cy="491" r="4" fill="#206bc4"/>
+    <text x="66" y="496"><tspan font-weight="600">Download:</tspan> a differential is the changes only. Download its full backup too: the changes alone restore nothing.</text>
+  </g>
+</svg>
