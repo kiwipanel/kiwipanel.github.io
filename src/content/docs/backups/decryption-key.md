@@ -63,7 +63,11 @@ Keep it outside this server: in a password manager, and one printed copy. Never 
 
 ## Check a key file
 
+![The status card on Backups › Off-server copies: Up to date at 2 places, the line Backup decryption key …a1b2c3, set 18 Dec 2026, and the ⋯ menu open with Check my backup decryption key, Change the backup decryption key, Turn encryption off and Turn off](/static/decryption_key_status_menu.png)
+
 To find out whether a file in your password manager is this server's key, open **⋯ › Check my backup decryption key** on the status card. The page answers **Yes: this is this server's backup decryption key.** or **This is NOT this server's backup decryption key.** Nothing is changed.
+
+![The window Check my backup decryption key: choose the key file, or paste the key instead, then click Check](/static/decryption_key_check_dialog.png)
 
 On the server, as root:
 
@@ -76,6 +80,8 @@ The status card shows the key in use: "Backup decryption key …xxxxxx, set <dat
 ## Change the key
 
 Change it if the key may have leaked or is lost. Open **⋯ › Change the backup decryption key** and choose the reason: **The key may have leaked** or **I lost the key**.
+
+![The window Change the backup decryption key: the reasons The key may have leaked and I lost the key, a box for the current key file, the link I don't have the current key, and the button Make a new key](/static/decryption_key_change_dialog.png)
 
 - **With the current key**: give it, click **Make a new key**, then download, give back and confirm the new key as at setup. Any administrator can do this.
 - **I don't have the current key**: the root administrator only. The page warns that copies made with the old key can then never be opened, and asks for the [rescue token](/features/rescue-token/). On the server, as root, the same is `kiwipanel offsite backup-key --replace`.
