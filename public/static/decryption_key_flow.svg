@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 500" width="890" height="500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">A copy's life: backup and restore</title>
+  <desc id="d">Backing up never needs the key file: a backup is made on the server, locked with the public half before it leaves, then sent to each place and checked. Opening a copy always needs it. If the server is still there: choose the copy on the Restore page, give the key file, which is used once and then dropped, and the copy is brought back, opened, checked and restored. If the server is gone: install KiwiPanel on a new server, use Migrate, Move a server here or Import a website, give the key file, and the websites come back. Without KiwiPanel, the standard age tool opens a copy with the key file. After a key change, older copies need the older key file.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <g id="lock">
+      <path d="M-5,-3 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#206bc4" stroke-width="2"/>
+      <rect x="-8" y="-3" width="16" height="12" rx="2" fill="#206bc4"/>
+    </g>
+    <g id="key">
+      <circle cx="-6" cy="0" r="5" fill="none" stroke="#206bc4" stroke-width="2.2"/>
+      <path d="M-1,0 H10 M6,0 v4 M9,0 v3" fill="none" stroke="#206bc4" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="889" height="499" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="40" y="38" font-size="19" font-weight="600" fill="#1e293b">A copy's life: backup and restore</text>
+  <text x="40" y="62" font-size="14" fill="#475569">Backing up never needs your key file. Opening a copy always does.</text>
+
+  <!-- lane: backup -->
+  <text x="40" y="100" font-size="15" font-weight="600" fill="#1e293b">Backup: automatic, no key file needed</text>
+  <g fill="#ffffff" stroke="#cbd5e1">
+    <rect x="40" y="112" width="240" height="56" rx="6"/>
+    <rect x="325" y="112" width="240" height="56" rx="6"/>
+    <rect x="610" y="112" width="240" height="56" rx="6"/>
+  </g>
+  <use href="#lock" x="345" y="141"/>
+  <g font-size="13.5" font-weight="600" fill="#1e293b">
+    <text x="56" y="135">A backup is made here</text>
+    <text x="365" y="135">Locked with the public half</text>
+    <text x="626" y="135">Sent to each place</text>
+  </g>
+  <g font-size="12" fill="#64748b">
+    <text x="56" y="154">on this server, not encrypted</text>
+    <text x="365" y="154">on this server, before it leaves</text>
+    <text x="626" y="154">and checked there</text>
+  </g>
+
+  <line x1="40" y1="194" x2="850" y2="194" stroke="#e2e8f0"/>
+  <text x="40" y="224" font-size="15" font-weight="600" fill="#1e293b">Restore: you give the key file</text>
+
+  <!-- row A -->
+  <text x="40" y="250" font-size="13" fill="#475569">The server is still here</text>
+  <!-- row B -->
+  <text x="40" y="344" font-size="13" fill="#475569">The server is gone</text>
+
+  <g fill="#ffffff" stroke="#cbd5e1">
+    <rect x="40" y="260" width="240" height="56" rx="6"/>
+    <rect x="610" y="260" width="240" height="56" rx="6"/>
+    <rect x="40" y="354" width="240" height="56" rx="6"/>
+    <rect x="610" y="354" width="240" height="56" rx="6"/>
+  </g>
+  <g fill="#e7f0fb" stroke="#206bc4" stroke-width="1.3">
+    <rect x="325" y="260" width="240" height="56" rx="6"/>
+    <rect x="325" y="354" width="240" height="56" rx="6"/>
+  </g>
+  <use href="#key" x="347" y="288"/>
+  <use href="#key" x="347" y="382"/>
+
+  <g font-size="13.5" font-weight="600" fill="#1e293b">
+    <text x="56" y="283">Restore page</text>
+    <text x="367" y="283">Give the key file</text>
+    <text x="626" y="283">Brought back and restored</text>
+    <text x="56" y="377">A new server with KiwiPanel</text>
+    <text x="367" y="377">Give the key file</text>
+    <text x="626" y="377">The websites come back</text>
+  </g>
+  <g font-size="12" fill="#64748b">
+    <text x="56" y="302">choose the website and the copy</text>
+    <text x="367" y="302">used once, then dropped</text>
+    <text x="626" y="302">opened and checked on the way</text>
+    <text x="56" y="396">Migrate › Move a server here</text>
+    <text x="367" y="396">on the Migrate page</text>
+    <text x="626" y="396">one website: Import a website</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M282,140 H321"/>
+    <path d="M567,140 H606"/>
+    <path d="M282,288 H321"/>
+    <path d="M567,288 H606"/>
+    <path d="M282,382 H321"/>
+    <path d="M567,382 H606"/>
+  </g>
+
+  <line x1="40" y1="432" x2="850" y2="432" stroke="#e2e8f0"/>
+  <text x="40" y="458" font-size="13.5" fill="#1e293b"><tspan font-weight="600">No KiwiPanel at all:</tspan> the key file also works with the standard age tool:
+    <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#1e3a5f">age -d -i &lt;key file&gt; &lt;copy&gt;.age</tspan></text>
+  <text x="40" y="482" font-size="13.5" fill="#1e293b"><tspan font-weight="600">After a key change:</tspan> older copies still need the older key file. Keep it until they are gone.</text>
+</svg>

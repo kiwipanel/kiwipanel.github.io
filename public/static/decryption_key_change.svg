@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 430" width="890" height="430" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Changing the key: old copies keep the old key</title>
+  <desc id="d">A timeline. Before the change, copies are made with the old key ending a1b2c3. When the key is changed, every new copy is made with the new key ending d4e5f6; click Copy now so one exists at once. The copies made before stay at the places, still needing the old key, until the last one leaves, 30 days later by default. Keep the old key file until then. If the old key may have leaked, it still opens the old copies until they leave. If it was lost, the old copies can never be opened. On the Restore page, a copy made with the old key shows older key a1b2c3 and asks for that file.</desc>
+  <defs>
+    <g id="keyold">
+      <circle cx="-6" cy="0" r="5" fill="none" stroke="#64748b" stroke-width="2.2"/>
+      <path d="M-1,0 H10 M6,0 v4 M9,0 v3" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="keynew">
+      <circle cx="-6" cy="0" r="5" fill="none" stroke="#206bc4" stroke-width="2.2"/>
+      <path d="M-1,0 H10 M6,0 v4 M9,0 v3" fill="none" stroke="#206bc4" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="889" height="429" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="40" y="38" font-size="19" font-weight="600" fill="#1e293b">Changing the key: old copies keep the old key</text>
+  <text x="40" y="62" font-size="14" fill="#475569">New copies use the new key at once. Copies already at your places stay locked to the old key until they leave.</text>
+
+  <!-- moments -->
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4">
+    <line x1="330" y1="84" x2="330" y2="262"/>
+    <line x1="690" y1="84" x2="690" y2="262"/>
+  </g>
+  <g font-size="13" font-weight="600" fill="#1e293b">
+    <text x="338" y="98">Key changed</text>
+    <text x="698" y="98">Last old copy leaves</text>
+  </g>
+  <g font-size="12" fill="#64748b">
+    <text x="338" y="114">then click Copy now</text>
+    <text x="698" y="114">30 days later by default</text>
+  </g>
+
+  <!-- old key row -->
+  <use href="#keyold" x="52" y="140"/>
+  <text x="70" y="145" font-size="13.5" font-weight="600" fill="#1e293b">Old key …a1b2c3</text>
+  <rect x="40" y="154" width="290" height="28" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="330" y="154" width="360" height="28" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="54" y="173" font-size="12.5" fill="#1e293b">copies made with the old key</text>
+  <text x="344" y="173" font-size="12.5" fill="#475569">no new ones; these stay at the places, locked to it</text>
+
+  <!-- new key row -->
+  <use href="#keynew" x="52" y="212"/>
+  <text x="70" y="217" font-size="13.5" font-weight="600" fill="#1e293b">New key …d4e5f6</text>
+  <rect x="330" y="226" width="520" height="28" rx="5" fill="#e7f0fb" stroke="#206bc4" stroke-width="1.2"/>
+  <text x="344" y="245" font-size="12.5" fill="#1e3a5f">every new copy, from the first Copy now</text>
+
+  <!-- keep the old file -->
+  <path d="M40,268 v6 H690 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <text x="365" y="292" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Keep the old key file until here</text>
+
+  <line x1="40" y1="314" x2="850" y2="314" stroke="#e2e8f0"/>
+  <g font-size="14" fill="#1e293b">
+    <circle cx="50" cy="339" r="4" fill="#206bc4"/>
+    <text x="66" y="344"><tspan font-weight="600">It may have leaked:</tspan> the old key still opens the old copies until they leave the places.</text>
+    <circle cx="50" cy="367" r="4" fill="#206bc4"/>
+    <text x="66" y="372"><tspan font-weight="600">It was lost:</tspan> the old copies can never be opened. Copies made from now on open with the new key.</text>
+    <circle cx="50" cy="395" r="4" fill="#206bc4"/>
+    <text x="66" y="400"><tspan font-weight="600">Restore page:</tspan> a copy made with the old key shows “older key …a1b2c3” and asks for that file.</text>
+  </g>
+</svg>

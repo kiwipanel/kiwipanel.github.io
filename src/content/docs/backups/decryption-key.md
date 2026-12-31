@@ -8,6 +8,8 @@ Every off-server copy is encrypted to the **backup decryption key** before it le
 
 The server keeps only the key's public half. It can encrypt new copies, but it cannot open them, and neither can KiwiPanel or your storage provider. Whoever takes the server cannot read the copies at your places either. If you lose the key, the copies made with it can never be opened.
 
+![Three columns. This server keeps only the public half of the key: it can lock copies but not open them, and its own backups are not encrypted. Every copy is locked, then sent to your places, such as S3 storage and Google Drive, which hold only locked copies. You keep the backup key file in a password manager and one printed copy; only it opens the copies. Who can open the copies: you, with the key file; not this server, not KiwiPanel, not your storage provider, not whoever takes the server. If the key file is lost, the copies made with it can never be opened.](/static/decryption_key_where.svg)
+
 ## Quick start
 
 1. At the end of the install, the installer prints the key and its last six characters (`Its public key ends …`). Save it in a password manager.
@@ -57,6 +59,8 @@ Every line but the key starts with `#`, so the file is also a key file for the s
 
 Keep it outside this server: in a password manager, and one printed copy. Never leave it on the server or in the same storage account as the copies.
 
+![Backup never needs the key file: a backup is made on the server, locked with the public half before it leaves, then sent to each place and checked. Restore always needs it. If the server is still here: choose the copy on the Restore page, give the key file, which is used once and then dropped, and the copy is brought back and restored. If the server is gone: a new server with KiwiPanel, Migrate, Move a server here or Import a website, give the key file, and the websites come back. Without KiwiPanel, the standard age tool opens a copy with the key file. After a key change, older copies still need the older key file.](/static/decryption_key_flow.svg)
+
 ## Check a key file
 
 To find out whether a file in your password manager is this server's key, open **⋯ › Check my backup decryption key** on the status card. The page answers **Yes: this is this server's backup decryption key.** or **This is NOT this server's backup decryption key.** Nothing is changed.
@@ -81,6 +85,8 @@ After a change:
 - New copies use the new key. Copies already at the places stay encrypted to the old key, and the page counts how many each key still opens.
 - **Keep the previous key's file** (its name ends in its last six characters) until every copy made with it is gone from the places.
 - Click **Copy now**, so a copy made with the new key exists at once.
+
+![A timeline. Before the change, copies are made with the old key ending a1b2c3. When the key is changed, every new copy is made with the new key ending d4e5f6; click Copy now so one exists at once. The copies made before stay at the places, still locked to the old key, until the last one leaves, 30 days later by default. Keep the old key file until then. If the old key may have leaked, it still opens the old copies until they leave. If it was lost, the old copies can never be opened. On the Restore page, a copy made with the old key shows older key a1b2c3 and asks for that file.](/static/decryption_key_change.svg)
 
 On the [Restore page](/backups/restore/), a copy made with an older key carries the badge "older key …xxxxxx" and asks for that key's file.
 

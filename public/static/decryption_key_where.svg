@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 440" width="890" height="440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Where the backup decryption key lives</title>
+  <desc id="d">This server keeps only the public half of the key: it can lock copies but not open them. Its own backups are not encrypted. Every copy is locked before it is sent to your places, such as S3 storage and Google Drive, which hold only locked copies. You keep the backup key file in a password manager and one printed copy, never on the server or with the copies; only it opens the copies. Who can open the copies: you, with the key file. Not this server, not KiwiPanel, not your storage provider, not whoever takes the server. If the key is lost, the copies made with it can never be opened.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <g id="lock">
+      <path d="M-5,-3 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#206bc4" stroke-width="2"/>
+      <rect x="-8" y="-3" width="16" height="12" rx="2" fill="#206bc4"/>
+    </g>
+    <g id="key">
+      <circle cx="-6" cy="0" r="5" fill="none" stroke="#206bc4" stroke-width="2.2"/>
+      <path d="M-1,0 H10 M6,0 v4 M9,0 v3" fill="none" stroke="#206bc4" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="box">
+      <rect x="-8" y="-6" width="16" height="13" rx="2" fill="none" stroke="#64748b" stroke-width="1.8"/>
+      <path d="M-8,-1 H8" stroke="#64748b" stroke-width="1.8"/>
+    </g>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="889" height="439" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text x="40" y="38" font-size="19" font-weight="600" fill="#1e293b">Where the backup decryption key lives</text>
+  <text x="40" y="62" font-size="14" fill="#475569">The key has two halves. The server keeps the half that locks. Only the half you keep can open a copy.</text>
+
+  <!-- columns -->
+  <g fill="#f8fafc" stroke="#e2e8f0">
+    <rect x="40" y="86" width="220" height="196" rx="8"/>
+    <rect x="335" y="86" width="220" height="196" rx="8"/>
+    <rect x="630" y="86" width="220" height="196" rx="8"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#1e293b">
+    <text x="56" y="113">This server</text>
+    <text x="351" y="113">Your places</text>
+    <text x="646" y="113">You</text>
+  </g>
+
+  <!-- cards -->
+  <g fill="#ffffff" stroke="#e2e8f0">
+    <rect x="52" y="128" width="196" height="62" rx="6"/>
+    <rect x="52" y="202" width="196" height="62" rx="6"/>
+    <rect x="347" y="128" width="196" height="62" rx="6"/>
+    <rect x="347" y="202" width="196" height="62" rx="6"/>
+    <rect x="642" y="128" width="196" height="62" rx="6"/>
+    <rect x="642" y="202" width="196" height="62" rx="6"/>
+  </g>
+
+  <use href="#lock" x="72" y="160"/>
+  <use href="#box" x="72" y="233"/>
+  <use href="#lock" x="367" y="160"/>
+  <use href="#lock" x="367" y="234"/>
+  <use href="#key" x="664" y="158"/>
+  <use href="#box" x="664" y="233"/>
+
+  <g font-size="13.5" font-weight="600" fill="#1e293b">
+    <text x="92" y="153">Public half</text>
+    <text x="92" y="227">Backups on the server</text>
+    <text x="387" y="153">S3 storage</text>
+    <text x="387" y="227">Google Drive</text>
+    <text x="686" y="153">Backup key file</text>
+    <text x="686" y="227">Where you keep it</text>
+  </g>
+  <g font-size="12" fill="#64748b">
+    <text x="92" y="171">locks copies, cannot open</text>
+    <text x="92" y="245">not encrypted: they never</text>
+    <text x="92" y="260">left the server</text>
+    <text x="387" y="171">locked copies only</text>
+    <text x="387" y="245">locked copies only</text>
+    <text x="686" y="171">the only thing that opens</text>
+    <text x="686" y="186">the copies</text>
+    <text x="686" y="245">password manager, and</text>
+    <text x="686" y="260">one printed copy</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#64748b" stroke-width="1.6">
+    <path d="M262,184 H331" marker-end="url(#arrow)"/>
+    <path d="M626,184 H559" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+  </g>
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="297" y="158">locked,</text>
+    <text x="297" y="172">then sent</text>
+    <text x="592" y="158">opens</text>
+    <text x="592" y="172">them</text>
+  </g>
+
+  <!-- who can open -->
+  <text x="40" y="320" font-size="15" font-weight="600" fill="#1e293b">Who can open the copies at your places?</text>
+
+  <g font-size="13.5" fill="#1e293b">
+    <circle cx="50" cy="346" r="8.5" fill="#2fb344"/>
+    <path d="M45.8,346 l2.8,2.8 l5.6,-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="66" y="351" font-weight="600">You, with the key file</text>
+
+    <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+      <circle cx="250" cy="346" r="8.5" fill="#d63939" stroke="none"/>
+      <path d="M246.3,342.3 l7.4,7.4 M253.7,342.3 l-7.4,7.4"/>
+      <circle cx="370" cy="346" r="8.5" fill="#d63939" stroke="none"/>
+      <path d="M366.3,342.3 l7.4,7.4 M373.7,342.3 l-7.4,7.4"/>
+      <circle cx="483" cy="346" r="8.5" fill="#d63939" stroke="none"/>
+      <path d="M479.3,342.3 l7.4,7.4 M486.7,342.3 l-7.4,7.4"/>
+      <circle cx="660" cy="346" r="8.5" fill="#d63939" stroke="none"/>
+      <path d="M656.3,342.3 l7.4,7.4 M663.7,342.3 l-7.4,7.4"/>
+    </g>
+    <text x="266" y="351">This server</text>
+    <text x="386" y="351">KiwiPanel</text>
+    <text x="499" y="351">Your storage provider</text>
+    <text x="676" y="351">Whoever takes the server</text>
+  </g>
+
+  <line x1="40" y1="378" x2="850" y2="378" stroke="#e2e8f0"/>
+  <path d="M50,394 l9,16 h-18 z" fill="#f59f00"/>
+  <path d="M50,399.5 v5 M50,407.3 v0.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="68" y="408" font-size="14" fill="#1e293b"><tspan font-weight="600">Lose the key file and the copies made with it can never be opened</tspan>, by anyone. Keep two copies of it.</text>
+</svg>
