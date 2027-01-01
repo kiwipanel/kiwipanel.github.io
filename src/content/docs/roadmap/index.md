@@ -104,6 +104,10 @@ The latest release is **v0.9.56** (25 December 2026).
 - [x] Signed release manifests; panel and agent updated together with database backup and rollback
 - [x] Update trust boundary: root-only staging, root-owned binaries, verified after apply
 - [x] Self-healing services and a watchdog that also heals units systemd gave up on
+- [x] Fair CPU sharing: one busy website no longer starves the others (in the next release)
+- [x] CPU and memory used by each website, now and over 24 hours (in the next release)
+- [x] CPU and memory limits for each website, set in the owner's plan (in the next release)
+- [x] Bandwidth per website, and a monthly allowance per client set in the plan (in the next release)
 - [x] Website isolation (`0710` website folders, repaired daily)
 - [x] Website ↔ database relationship, created with the website, removed with it
 - [x] MariaDB management, database backups, restore with safety copy and Undo, large imports
@@ -191,7 +195,7 @@ Running the server
 - [ ] A weekly fresh-install and update drill on every supported distribution
 - [ ] Website uptime checks (a site that stops answering raises an alert)
 - [ ] Measure and publish KiwiPanel's own memory and disk footprint on a 1 GB server
-- [ ] Size the server from its RAM and CPUs: MariaDB, PHP workers, kernel settings, applied at install, shown and offered later, a resize noticed
+- [x] Size the server from its memory: MariaDB's buffer pool set at install, shown and offered later (raise, undo), a resize noticed; PHP's real memory use shown beside an estimate (in the next release)
 - [ ] BBR congestion control and Transparent Huge Pages off
 - [ ] Protect the off-server storage account from a hacked server
 - [x] Install and remove PHP versions and extensions from Settings → Applications, each change checked with the package manager first and proven on the websites, an extension the websites cannot use removed again (in v0.9.54)
@@ -227,7 +231,6 @@ Running the server
 
 - [ ] WAF for hosted sites (ModSecurity with the OWASP rules)
 - [ ] JSON API with an OpenAPI spec and scoped tokens
-- [ ] Per-website CPU and memory limits
 - [ ] Prometheus-compatible metrics
 - [ ] A disk limit per website (per client exists)
 - [ ] More one-click apps (Laravel and others)

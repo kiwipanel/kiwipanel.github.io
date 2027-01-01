@@ -28,6 +28,10 @@ Every website needs at least one domain, so a plan with fewer domains than websi
 
 A new plan starts at 1 website, 1 domain, 1 database and unlimited disk.
 
+### Bandwidth
+
+**Bandwidth per month (GB)** is one allowance for all of a client's websites together (`-1` is no limit). At 80 % and 100 % the client and the administrators are told. With **Take the client's websites offline until the month ends** ticked, the websites answer an error from the limit until the 1st of the next month, or until the plan is raised. See [Bandwidth](/website/bandwidth/). In the next release.
+
 ## Features
 
 The switches decide what the plan's clients may do on their own websites. Administrators may always do all of it.

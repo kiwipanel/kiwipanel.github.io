@@ -44,6 +44,7 @@ export default defineConfig({
 					['Object Cache', 'website/object-cache'],
 					['Node.js', 'website/nodejs'],
 					['Logs', 'website/log'],
+					['Bandwidth', 'website/bandwidth'],
 					['SSL', 'website/ssl'],
 					['Domains', 'website/domains'],
 					['Database', 'website/database'],
