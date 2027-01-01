@@ -55,11 +55,15 @@ They get the plain variables and never a secret, because they run other people's
 |---|---|
 | Running, listening on port … | Visitors reach the program. |
 | Running, but not listening on port … yet | The program runs but does not accept connections on its port: the website answers 503. Check that it reads `PORT`, or its own port. |
-| Not running | The program ended. The card says why: it ended by itself, used more memory than its limit, the command was not found, or it ended 10 times in a row and is no longer started. **Show output** has its last 200 lines. |
+| Not running | The program ended. The card says why: it ended by itself, used more memory than its limit, the command was not found, or it ended 10 times in a row and is no longer started. **Show output** has what it printed. |
 | Stopped | You stopped it. It stays stopped after a reboot. |
 | Stopped: the website is suspended | It starts again when the website is resumed. |
 
 A saved change is used at the next **Restart** (or press **Save and restart**). When a change moves a running App to another port and the program does not listen there within 30 seconds, KiwiPanel puts the previous settings back and says so.
+
+## Output
+
+**Show output** opens the program's output on the card and follows it: new lines appear as the program prints them, without a reload. Scroll up to read earlier lines; scroll back to the end to follow again. The same goes for **Run install** and **Run build** while they run.
 
 ## Memory
 
