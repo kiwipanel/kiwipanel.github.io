@@ -212,7 +212,7 @@ Running the server
 - [ ] Config drift detection for the website settings
 - [ ] Limit who can reach the panel's sign-in page (addresses, enforced in the firewall)
 - [ ] Block addresses or countries per website
-- [ ] Node.js and Python apps that KiwiPanel starts and keeps running
+- [x] [Node.js, Python and Go apps](/website/app/) that KiwiPanel starts and keeps running: one per proxy website, as the website's user, reachable only by that website, with variables and secrets, install and build commands (in the next release)
 - [ ] Git deploy with a webhook and a deploy script
 - [ ] Remote access to a database (through an administrator's SSH tunnel first; website SFTP logins never tunnel)
 - [ ] Cloudflare DNS: records, DNS-01 certificates and Tunnel

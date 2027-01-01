@@ -1,0 +1,82 @@
+---
+title: "App (your own program)"
+description: "Run a Node.js, Python or Go program for a website: KiwiPanel starts it as the website's user, keeps it running, and only that website can reach it."
+lastUpdated: 2027-01-01
+---
+
+A proxy website's **Settings › App** runs the website's own program: a Node.js server, a Next.js site, a Python application, a Go binary, anything that listens on a port. KiwiPanel starts it as the website's Linux user, starts it again when it ends or the server reboots, and the website serves it.
+
+On `main`, in the next release. You do not write a systemd service yourself any more.
+
+## Quick start
+
+1. Create a website of type **Reverse proxy** (any backend address; it is replaced in step 4).
+2. Put your program in the website's `app/` folder: file manager, [SFTP](/website/sftp/) or the [terminal](/website/terminal/).
+3. Open the website's **Settings** tab and choose **App**. Press an example (Node.js, Next.js, Python, Go) or type the **start command**, for example `node server.js`.
+4. Press **Save**. The website's Proxy Backend now points at the App's port.
+5. Press **Start**. The card says **Running, listening on port …** when visitors can reach it.
+
+## The start command
+
+The command runs in the `app/` folder, as the website's user, and must stay in the foreground (no `&`, no `pm2 start`: KiwiPanel is what keeps it running).
+
+| Program | Start command |
+|---|---|
+| Node.js | `node server.js` or `npm start` |
+| Next.js | `npm start` (after **Run install** and **Run build**) |
+| Python (gunicorn) | `venv/bin/gunicorn -b 127.0.0.1:$PORT app:app` |
+| Python (uvicorn) | `venv/bin/uvicorn app:app --port $PORT` |
+| Go or another binary | `./server` |
+
+`node`, `npm` and `npx` are the [Node.js version chosen for the website](/website/nodejs/). Python is the server's own `python3`; on Debian and Ubuntu a virtual environment needs the `python3-venv` package, which the root administrator installs once (`apt install python3-venv`): until then **Run install** fails and its output says so.
+
+## The port
+
+- **A port from KiwiPanel** (the default): the program reads it from the `PORT` variable, as most frameworks do.
+- **The program has its own port**: for a program whose port is fixed in its own settings. Type that port.
+
+Either way, only this website's user, the web server and root can connect to the port. Another website on the same server cannot, and neither can another machine, even when the program listens on every address (`next start` does). A second website cannot be pointed at your App's port either.
+
+## Variables and secrets
+
+Variables are given to the program as environment variables. Tick **Secret** for a password or key: it is stored encrypted, never shown again, and never written into a file the website's user can read. To change a secret, type a new value; leave it empty to keep it.
+
+`PORT`, `HOME` and `PATH` are set by KiwiPanel. `NODE_ENV` is `production` unless you set it.
+
+## Install and build
+
+Under **Memory limit, install and build commands** you can give two optional commands, for example `npm ci` and `npm run build`. They run only when you press **Run install** or **Run build**: as the website's user, in the `app/` folder, with up to 1 GB of memory and 30 minutes, one at a time per website. The card shows whether the last one finished or failed, and its output.
+
+They get the plain variables and never a secret, because they run other people's code (every package's install script).
+
+## What the card tells you
+
+| The card says | What it means |
+|---|---|
+| Running, listening on port … | Visitors reach the program. |
+| Running, but not listening on port … yet | The program runs but does not accept connections on its port: the website answers 503. Check that it reads `PORT`, or its own port. |
+| Not running | The program ended. The card says why: it ended by itself, used more memory than its limit, the command was not found, or it ended 10 times in a row and is no longer started. **Show output** has its last 200 lines. |
+| Stopped | You stopped it. It stays stopped after a reboot. |
+| Stopped: the website is suspended | It starts again when the website is resumed. |
+
+A saved change is used at the next **Restart** (or press **Save and restart**). When a change moves a running App to another port and the program does not listen there within 30 seconds, KiwiPanel puts the previous settings back and says so.
+
+## Memory
+
+Each App has a memory limit (256 MB on a server under 4 GB, 512 MB otherwise; you can change it). At the limit the program is stopped and started again, and the card says so. All Apps on a server share half its memory; their limits may add up to more than that, and then, when the Apps together reach the shared limit, one of them is stopped.
+
+## Who may set up an App
+
+An administrator always may. Website owners may only when the root administrator turns on **Website owners may set up and run an App** at the bottom of the card (off by default): an App is the owner's own program, running all the time.
+
+## Alerts
+
+[Alerts](/settings/notifications/) tell you when a website's App should run and does not.
+
+## Good to know
+
+- The program serves its own static files. OpenLiteSpeed reads nothing in `app/`.
+- Backups copy the whole website folder, so the program's files come back with a restore. The App's settings are not carried to another server by an import or a move: set the start command again there.
+- Removing the App (under **Change**) stops the program and forgets its settings and secrets. The files in `app/` stay.
+- Moving from a service you wrote yourself: stop and disable your own service first (the card refuses to start while another program holds the port), then set up the App with the same command and port.
+- A program that needs to reach another website's App cannot: each App is private to its website.

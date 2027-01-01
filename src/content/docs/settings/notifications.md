@@ -80,6 +80,8 @@ Each kind of alert has a switch under **What is sent**. Two are always sent: a c
 | A KiwiPanel update failed, an OpenLiteSpeed update failed | Until the next update |
 | A health check failing | One of a short list of health checks failed twice in a row (they run every 30 minutes) |
 | A website's cron job keeps failing | Off by default |
+| A website's App is not running | An [App](/website/app/) that should run has ended and is not coming back (in the next release) |
+| The Apps' protection rule is missing | The rule that keeps other websites away from the Apps' ports is not in place, though KiwiPanel puts it back every minute (in the next release) |
 | A client over its plan's disk limit | Off by default |
 | A right password was stopped by two-factor sign-in | An account's codes were locked by wrong codes, or the right password was typed and the sign-in left at the code step for 10 minutes; critical for an administrator; ends when the password is changed, or after 24 hours (since v0.9.54) |
 | Two-factor codes from a wrong clock | Codes from minutes ago, from a browser the account used before (since v0.9.54) |

@@ -50,9 +50,9 @@ KiwiPanel never starts your application. Its place is the website's `app/` folde
 ```
 
 - The folder is made when the website is created, owned by the website's user, mode `700`: only that user can read it. Never put the program in `public_html`.
-- Run the program as the website's user, for example with a systemd service, listening on the backend address.
+- Let KiwiPanel run it: the website's [App](/website/app/) starts the program as the website's user and keeps it running (in the next release). Until then, run it as the website's user yourself, for example with a systemd service.
 - The program serves its own static files (CSS, images): OpenLiteSpeed reads nothing in `app/`.
-- Backups copy the whole website folder, so `app/` comes back with a restore. The service you made to run it does not: set it up again after a restore or a move.
+- Backups copy the whole website folder, so `app/` comes back with a restore. A service you made yourself to run it does not: set it up again after a restore or a move.
 
 The **Proxy Backend** card names the folder. A website created before the folder existed has none: make it yourself as the website's user.
 

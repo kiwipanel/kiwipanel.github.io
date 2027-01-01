@@ -43,6 +43,7 @@ export default defineConfig({
 					['SFTP', 'website/sftp'],
 					['Object Cache', 'website/object-cache'],
 					['Node.js', 'website/nodejs'],
+					['App (your own program)', 'website/app'],
 					['Logs', 'website/log'],
 					['Bandwidth', 'website/bandwidth'],
 					['SSL', 'website/ssl'],
