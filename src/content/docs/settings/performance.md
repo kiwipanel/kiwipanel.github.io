@@ -19,6 +19,8 @@ KiwiPanel works out, from the server's memory, how much MariaDB should keep for 
 | 16 GB | 4 GB |
 | 32 GB | 9 GB |
 
+![The Server size card on Settings › Performance, after an undo: the line Done: MariaDB's buffer pool is 256 MB (without a restart), it was 768 MB; then the rows MariaDB buffer pool, now 256 MB, for a server of this size 768 MB, with the button Raise to 768 MB; MariaDB log file, 96 MB and 192 MB; PHP memory, all websites, highest at one moment 9 MB, about 1.9 GB; Kept for the system, 869 MB](/static/performance_server_size.png)
+
 The card's rows:
 
 - **MariaDB buffer pool** and **MariaDB log file**: what runs now, and the figure for a server of this size.
