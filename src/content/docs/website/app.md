@@ -67,7 +67,9 @@ Each App has a memory limit (256 MB on a server under 4 GB, 512 MB otherwise; yo
 
 ## Who may set up an App
 
-An administrator always may. Website owners may only when the root administrator turns on **Website owners may set up and run an App** at the bottom of the card (off by default): an App is the owner's own program, running all the time.
+An administrator always may. A website's owner may when their **plan** includes it: on the plan's form (**Users › Plans**), tick **Clients may run an App on their proxy websites**. It is off for every plan until you tick it, because an App is the owner's own program, running all the time.
+
+Taking the tick away, or moving a client to a plan without it, stops no App that runs. Its owner can no longer start or change it; an administrator still can.
 
 ## Alerts
 

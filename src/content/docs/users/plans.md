@@ -28,6 +28,10 @@ Every website needs at least one domain, so a plan with fewer domains than websi
 
 A new plan starts at 1 website, 1 domain, 1 database and unlimited disk.
 
+### Apps
+
+**Clients may run an App on their proxy websites** (in the next release) lets the plan's clients set up and run their own program (Node.js, Python, a Go binary) on a proxy website: see [App](/website/app/). Off until you tick it; an administrator can always set one up. Taking the tick away stops no App that runs.
+
 ### Bandwidth
 
 **Bandwidth per month (GB)** is one allowance for all of a client's websites together (`-1` is no limit). At 80 % and 100 % the client and the administrators are told. With **Take the client's websites offline until the month ends** ticked, the websites answer an error from the limit until the 1st of the next month, or until the plan is raised. See [Bandwidth](/website/bandwidth/). In the next release.
