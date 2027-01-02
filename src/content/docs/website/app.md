@@ -1,12 +1,14 @@
 ---
 title: "App (your own program)"
 description: "Run a Node.js, Python or Go program for a website: KiwiPanel starts it as the website's user, keeps it running, and only that website can reach it."
-lastUpdated: 2027-01-01
+lastUpdated: 2027-01-02
 ---
 
 A proxy website's **Settings › App** runs the website's own program: a Node.js server, a Next.js site, a Python application, a Go binary, anything that listens on a port. KiwiPanel starts it as the website's Linux user, starts it again when it ends or the server reboots, and the website serves it.
 
 On `main`, in the next release. You do not write a systemd service yourself any more.
+
+![A visitor asks for shop.example.com; the web server, OpenLiteSpeed, passes the request to the App's port on this server, 127.0.0.1:20003. The App is your program in the website's app folder, running as the website's own user. KiwiPanel starts it, starts it again when it ends or the server reboots, and stops it at its memory limit. Another website on the same server and another machine cannot connect to the App's port: only this website, the web server and root can.](/static/app_how.svg)
 
 ## Quick start
 
@@ -15,6 +17,8 @@ On `main`, in the next release. You do not write a systemd service yourself any 
 3. Open the website's **Settings** tab and choose **App**. Press an example (Node.js, Next.js, Python, Go) or type the **start command**, for example `node server.js`.
 4. Press **Save**. The website's Proxy Backend now points at the App's port.
 5. Press **Start**. The card says **Running, listening on port …** when visitors can reach it.
+
+![The App card of a running program: Running, listening on port 20003, using 92 MB of 256 MB; the buttons Restart, Stop, Run install, Run build, Change and Hide output; Build finished; the start command npm start, the port from KiwiPanel, the memory limit, the install and build commands, the variables by name with secrets marked, the folder app/; and the program's live output](/static/app_card_running.png)
 
 ## The start command
 
@@ -55,6 +59,8 @@ If your program reads a `.env` file from its own folder, it works here as it doe
 | Secrets in every website backup | Yes | No |
 
 Keep the file at mode `600`. When a name is set in both places, the card's variable usually wins, because most `.env` loaders keep a variable that already exists.
+
+![The App card after Change: the start command, the port choice (a port from KiwiPanel read from PORT, or the program's own port), three variables of which two are secrets whose values show only the word kept, the memory limit, the install and build commands, and the buttons Save, Save and restart, Cancel and Remove the App](/static/app_card_change.png)
 
 ## Install and build
 
