@@ -8,6 +8,8 @@ A proxy website's **Settings › App** runs the website's own program: a Node.js
 
 On `main`, in the next release. You do not write a systemd service yourself any more.
 
+**App or Node.js?** This page is about the program KiwiPanel runs for a website, in any language. Which Node.js version that program uses is a separate choice: see [Node.js](/website/nodejs/). On a proxy website it is the last line of the App card (**Node.js for this App … Change**).
+
 ![A visitor asks for shop.example.com; the web server, OpenLiteSpeed, passes the request to the App's port on this server, 127.0.0.1:20003. The App is your program in the website's app folder, running as the website's own user. KiwiPanel starts it, starts it again when it ends or the server reboots, and stops it at its memory limit. Another website on the same server and another machine cannot connect to the App's port: only this website, the web server and root can.](/static/app_how.svg)
 
 ## Quick start

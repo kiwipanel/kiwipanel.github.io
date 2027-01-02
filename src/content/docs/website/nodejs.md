@@ -1,12 +1,16 @@
 ---
 title: "Node.js"
 description: "Choose which of the server's Node.js versions a website's terminal, cron jobs and its own programs use."
-lastUpdated: 2026-12-21
+lastUpdated: 2027-01-02
 ---
 
 A website's **Settings › Node.js** chooses which Node.js version that website uses: in its terminal, in its cron jobs, and for a program you run yourself. The versions themselves are installed on **Settings › Applications** by the root administrator.
 
 Since v0.9.54.
+
+**Node.js or App?** This page is only about the version of `node` and `npm` a website gets. To run a Node.js program and keep it running, see [App](/website/app/).
+
+From the next release a **proxy website** has no separate Node.js tab: the same choice is the last line of its App card, **Node.js for this App**, behind **Change**. PHP and static websites keep the Node.js tab.
 
 ## Quick start
 
