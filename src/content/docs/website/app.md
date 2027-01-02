@@ -82,7 +82,9 @@ Taking the tick away, or moving a client to a plan without it, stops no App that
 ## Good to know
 
 - The program serves its own static files. OpenLiteSpeed reads nothing in `app/`.
-- Backups copy the whole website folder, so the program's files come back with a restore. The App's settings are not carried to another server by an import or a move: set the start command again there.
+- Backups copy the whole website folder, so the program's files come back with a restore.
+- **Moving to another server.** The program's files and the website's databases arrive with the website. The App's settings and its variables do not, and secrets never leave the server this way. The import's summary names what to set up again: the start command, the port, and the names of the variables and secrets to type. Until you do, the website answers 503.
+- **Databases.** The program can use the website's MariaDB database, at `127.0.0.1:3306` or through the socket `/run/mysqld/mysqld.sock`. Create the database on the website's Database tab and give the program its name, user and password as variables (the password as a secret). Install and Build never receive secrets, so run database migrations when the program starts.
 - Removing the App (under **Change**) stops the program and forgets its settings and secrets. The files in `app/` stay.
 - Moving from a service you wrote yourself: stop and disable your own service first (the card refuses to start while another program holds the port), then set up the App with the same command and port.
 - A program that needs to reach another website's App cannot: each App is private to its website.
