@@ -43,6 +43,19 @@ Variables are given to the program as environment variables. Tick **Secret** for
 
 `PORT`, `HOME` and `PATH` are set by KiwiPanel. `NODE_ENV` is `production` unless you set it.
 
+### A `.env` file works too
+
+If your program reads a `.env` file from its own folder, it works here as it does anywhere: put the file in `app/` and leave the card's variables empty. For example `node --env-file=.env server.js`, or a Python or Go program that loads the file itself.
+
+| | `.env` file in `app/` | Variables on the card |
+|---|---|---|
+| Reading the values later | Yes: file manager, SFTP or terminal | Plain values under **Change**; secrets never |
+| Comes with backups and moves | Yes | No: set again on the new server |
+| Secrets stored encrypted | No: plain text in the file | Yes |
+| Secrets in every website backup | Yes | No |
+
+Keep the file at mode `600`. When a name is set in both places, the card's variable usually wins, because most `.env` loaders keep a variable that already exists.
+
 ## Install and build
 
 Under **Memory limit, install and build commands** you can give two optional commands, for example `npm ci` and `npm run build`. They run only when you press **Run install** or **Run build**: as the website's user, in the `app/` folder, with up to 1 GB of memory and 30 minutes, one at a time per website. The card shows whether the last one finished or failed, and its output.
