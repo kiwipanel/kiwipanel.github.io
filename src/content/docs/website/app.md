@@ -104,6 +104,8 @@ Taking the tick away, or moving a client to a plan without it, stops no App that
 - Backups copy the whole website folder, so the program's files come back with a restore.
 - **Moving to another server.** The program's files and the website's databases arrive with the website. The App's settings and its variables do not, and secrets never leave the server this way. The import's summary names what to set up again: the start command, the port, and the names of the variables and secrets to type. Until you do, the website answers 503.
 - **Databases.** The program can use the website's MariaDB database, at `127.0.0.1:3306` or through the socket `/run/mysqld/mysqld.sock`. Create the database on the website's Database tab and give the program its name, user and password as variables (the password as a secret). Install and Build never receive secrets, so run database migrations when the program starts.
+- **WebSockets.** Turn on **WebSocket support** on the website's **Settings › Proxy Backend** (or when creating the website). Without it a WebSocket request reaches the program as an ordinary request and usually gets a 404. Streaming answers (server-sent events) need no switch.
+- **Python.** What the program prints shows in the output at once: KiwiPanel sets `PYTHONUNBUFFERED=1` (set the variable yourself, empty, to turn that off).
 - Removing the App (under **Change**) stops the program and forgets its settings and secrets. The files in `app/` stay.
 - Moving from a service you wrote yourself: stop and disable your own service first (the card refuses to start while another program holds the port), then set up the App with the same command and port.
 - A program that needs to reach another website's App cannot: each App is private to its website.
